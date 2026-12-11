@@ -1,0 +1,49 @@
+# PlatformIO generated files
+.pio/
+.platformio/
+
+# Python environments and caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js dependencies and generated output (if introduced)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+*.secret
+secrets.json
+local-secrets.*
+credentials.*
+wifi-credentials.*
+mqtt-credentials.*
+influxdb-token*
+*.pem
+*.key
+
+# Local logs and temporary/generated files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Preserve deliberately collected test evidence
+!verification/evidence/
+!verification/evidence/**
+
+# Instructor-provided source PDF (keep a local copy out of Git)
+BCA182 - Project 2.pdf
