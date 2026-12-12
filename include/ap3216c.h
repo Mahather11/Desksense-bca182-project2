@@ -19,10 +19,21 @@ typedef enum {
 } Ap3216cResult;
 
 typedef struct {
+#if defined(DESKSENSE_STEP2_INTEGRATED_BUILD)
+    HwI2c2Result (*read)(void *context, uint8_t address7, uint8_t reg,
+                         uint8_t *data, uint16_t len);
+    HwI2c2Result (*write)(void *context, uint8_t address7, uint8_t reg,
+                          const uint8_t *data, uint16_t len);
+    void (*delay_ms)(uint32_t ms);
+    void *context;
+    HwI2c2Result (*begin)(void *context);
+    void (*end)(void *context);
+#else
     HwI2c2Result (*read)(uint8_t address7, uint8_t reg, uint8_t *data, uint16_t len);
     HwI2c2Result (*write)(uint8_t address7, uint8_t reg, const uint8_t *data,
                           uint16_t len);
     void (*delay_ms)(uint32_t ms);
+#endif
 } Ap3216cPort;
 
 typedef struct {
@@ -54,8 +65,9 @@ typedef struct {
     bool object_detected;
 } Ap3216cSample;
 
-/* The caller owns the shared bus for each register sequence and waits
- * AP3216C_POWER_SETTLE_MS after power-up before any probe or initialization. */
+/* The startup owner waits AP3216C_POWER_SETTLE_MS after power-up.
+ * The integrated port brackets each register group with begin/end.
+ * The isolated diagnostic is the sole bus owner. */
 Ap3216cResult Ap3216c_Init(Ap3216c *dev, const Ap3216cPort *port);
 Ap3216cResult Ap3216c_Read(Ap3216c *dev, Ap3216cSample *sample);
 

@@ -149,4 +149,6 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 
 - **Step 2.6E.1 software-verified.** Ordinary mutex contention now reaches the bounded FreeRTOS wait. Target contention and priority inheritance verification remain pending. Step 2.6E.2 now adds the environmental producer. [Verification plan](INTEGRATED_FIRMWARE_DESIGN.md#later-runtime-contention-verification)
 
-- **Step 2.6E.2 software-verified.** The environmental candidate uses its own FreeRTOS task and software I2C bus. It publishes validity, timings and failures through snapshot IPC. Target environmental operation still needs evidence. Step 2.6E.3 awaits authorization. [Integrated design](INTEGRATED_FIRMWARE_DESIGN.md#step-26e2-environmental-acquisition)
+- **Step 2.6E.2 software-verified.** The environmental candidate uses its own FreeRTOS task and software I2C bus. It publishes validity, timings and failures through snapshot IPC. Target environmental operation still needs evidence. [Integrated design](INTEGRATED_FIRMWARE_DESIGN.md#step-26e2-environmental-acquisition)
+
+- **Step 2.6E.3 software-verified.** The AP3216C task uses bounded I2C2 mutex ownership and independent optical channel validity. The environmental task stays on software I2C. Verify single-optical integrated operation and target mutex contention before enabling concurrent IMU use. Motion software integration requires separate authorization. [Integrated design and target checks](INTEGRATED_FIRMWARE_DESIGN.md#step-26e3-optical-acquisition)

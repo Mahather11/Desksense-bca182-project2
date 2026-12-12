@@ -1,4 +1,4 @@
-#if defined(DESKSENSE_STEP2_AP3216C_BUILD)
+#if defined(DESKSENSE_STEP2_AP3216C_BUILD) || defined(DESKSENSE_STEP2_INTEGRATED_BUILD)
 
 #include "ap3216c.h"
 
@@ -34,20 +34,60 @@ enum {
     RETRY_MS = 5U
 };
 
+#if defined(DESKSENSE_STEP2_INTEGRATED_BUILD)
+#define PORT_CONTEXT(dev) (dev)->port.context,
+
+static HwI2c2Result begin_access(Ap3216c *dev, uint8_t reg)
+{
+    dev->last_reg = reg;
+    dev->last_bus_result = dev->port.begin(dev->port.context);
+    return dev->last_bus_result;
+}
+
+static void end_access(Ap3216c *dev)
+{
+    dev->port.end(dev->port.context);
+}
+#else
+#define PORT_CONTEXT(dev)
+#define begin_access(dev, reg) HW_I2C2_OK
+#define end_access(dev) ((void)0)
+#endif
+
 static HwI2c2Result read_byte(Ap3216c *dev, uint8_t reg, uint8_t *byte)
 {
     dev->last_reg = reg;
-    dev->last_bus_result = dev->port.read(AP3216C_ADDRESS7, reg, byte, 1U);
+    dev->last_bus_result = dev->port.read(PORT_CONTEXT(dev) AP3216C_ADDRESS7, reg, byte, 1U);
     return dev->last_bus_result;
 }
+
+#if defined(DESKSENSE_STEP2_INTEGRATED_BUILD)
+static HwI2c2Result read_single(Ap3216c *dev, uint8_t reg, uint8_t *data)
+{
+    const HwI2c2Result acquired = begin_access(dev, reg);
+    if (acquired != HW_I2C2_OK) {
+        return acquired;
+    }
+    const HwI2c2Result result = read_byte(dev, reg, data);
+    end_access(dev);
+    return result;
+}
+#else
+#define read_single read_byte
+#endif
 
 static Ap3216cResult set_mode(Ap3216c *dev, uint8_t mode)
 {
     uint8_t readback;
+    if (begin_access(dev, REG_SYSTEM) != HW_I2C2_OK) {
+        return AP3216C_COMMUNICATION_FAILURE;
+    }
     dev->last_reg = REG_SYSTEM;
-    dev->last_bus_result = dev->port.write(AP3216C_ADDRESS7, REG_SYSTEM, &mode, 1U);
-    if (dev->last_bus_result != HW_I2C2_OK ||
-        read_byte(dev, REG_SYSTEM, &readback) != HW_I2C2_OK) {
+    dev->last_bus_result = dev->port.write(PORT_CONTEXT(dev) AP3216C_ADDRESS7, REG_SYSTEM, &mode, 1U);
+    const bool ok = dev->last_bus_result == HW_I2C2_OK &&
+                    read_byte(dev, REG_SYSTEM, &readback) == HW_I2C2_OK;
+    end_access(dev);
+    if (!ok) {
         return AP3216C_COMMUNICATION_FAILURE;
     }
     dev->mode = readback & MODE_MASK;
@@ -65,18 +105,22 @@ Ap3216cResult Ap3216c_Init(Ap3216c *dev, const Ap3216cPort *port)
     }
     dev->ready = false;
     if (port == NULL || port->read == NULL || port->write == NULL ||
-        port->delay_ms == NULL) {
+        port->delay_ms == NULL
+#if defined(DESKSENSE_STEP2_INTEGRATED_BUILD)
+        || port->begin == NULL || port->end == NULL
+#endif
+    ) {
         return AP3216C_INVALID_ARGUMENT;
     }
     Ap3216cPort callbacks = *port;
     *dev = (Ap3216c){ .port = callbacks };
 
-    if (read_byte(dev, REG_SYSTEM, &mode) != HW_I2C2_OK ||
-        read_byte(dev, REG_ALS_CONFIG, &als_config) != HW_I2C2_OK ||
-        read_byte(dev, REG_ALS_CAL, &dev->als_calibration) != HW_I2C2_OK ||
-        read_byte(dev, REG_PS_CONFIG, &dev->ps_config) != HW_I2C2_OK ||
-        read_byte(dev, REG_PS_MEAN, &dev->ps_mean) != HW_I2C2_OK ||
-        read_byte(dev, REG_PS_WAIT, &dev->ps_wait) != HW_I2C2_OK) {
+    if (read_single(dev, REG_SYSTEM, &mode) != HW_I2C2_OK ||
+        read_single(dev, REG_ALS_CONFIG, &als_config) != HW_I2C2_OK ||
+        read_single(dev, REG_ALS_CAL, &dev->als_calibration) != HW_I2C2_OK ||
+        read_single(dev, REG_PS_CONFIG, &dev->ps_config) != HW_I2C2_OK ||
+        read_single(dev, REG_PS_MEAN, &dev->ps_mean) != HW_I2C2_OK ||
+        read_single(dev, REG_PS_WAIT, &dev->ps_wait) != HW_I2C2_OK) {
         return AP3216C_COMMUNICATION_FAILURE;
     }
     dev->mode = mode & MODE_MASK;
@@ -128,10 +172,15 @@ static bool read_pair(Ap3216c *dev, uint8_t reg, uint8_t bytes[2],
 {
     HwI2c2Result bus = HW_I2C2_OK;
     for (unsigned attempt = 0U; attempt < READ_ATTEMPTS; ++attempt) {
+        bus = begin_access(dev, reg);
+        if (bus != HW_I2C2_OK) {
+            break;
+        }
         bus = read_byte(dev, reg, &bytes[0]);
         if (bus == HW_I2C2_OK) {
             bus = read_byte(dev, (uint8_t)(reg + 1U), &bytes[1]);
         }
+        end_access(dev);
         if (bus == HW_I2C2_OK) {
             channel->result = AP3216C_OK;
             return true;
@@ -202,7 +251,7 @@ Ap3216cResult Ap3216c_Read(Ap3216c *dev, Ap3216cSample *sample)
         result = AP3216C_INVALID_ARGUMENT;
     } else if (!dev->ready) {
         result = AP3216C_NOT_INITIALIZED;
-    } else if ((bus = read_byte(dev, REG_SYSTEM, &mode)) != HW_I2C2_OK) {
+    } else if ((bus = read_single(dev, REG_SYSTEM, &mode)) != HW_I2C2_OK) {
         result = AP3216C_COMMUNICATION_FAILURE;
     } else if ((mode & MODE_MASK) != MODE_CONTINUOUS) {
         dev->ready = false;

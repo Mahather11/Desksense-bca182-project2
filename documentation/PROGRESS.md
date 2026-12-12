@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6E.2 environmental acquisition is software-verified. Integrated target validation and separately authorized Step 2.6E.3 work remain pending.
+**Current milestone** — Step 2.6E.3 optical acquisition is software-verified. Integrated environmental and optical operation and target mutex contention still require evidence.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -8,7 +8,7 @@
 
 - [x] **Phase 0 — Repository creation:** Existing Git repository, branch, remote, starter files, and clean baseline confirmed.
 - [x] **Phase 1 - Diagnostic foundation scope:** Steps 1.2B-1.9A documentation, build/host checks, and startup-to-120-second diagnostic capture are complete. This closure is limited to the diagnostic foundation; assignment-wide hardware/application requirements remain tracked in `PROJECT_REQUIREMENTS.md` and later phase gates.
-- [ ] **Phase 2 — Onboard hardware integration.** Environmental, AP3216C and IMU acquisition have isolated physical evidence. Step 2.5 cold-start evidence and integrated acquisition remain open.
+- [ ] **Phase 2 — Onboard hardware integration.** Environmental, AP3216C and IMU acquisition have isolated physical evidence. Integrated environmental and optical verification, concurrent I2C2 use and remaining Phase 2 peripherals are open.
 - [ ] **Phase 3 — Wi-Fi and MQTT communication:** Not started.
 - [ ] **Phase 4 — Backend and InfluxDB logging:** Not started.
 - [ ] **Phase 5 — Grafana monitoring and control interface:** Not started.
@@ -152,3 +152,9 @@ Confirmed fetched Step 2.6D baseline `8fca8a29cd5e63e3669637e7dc105d5c8f697c9f`,
 Reproduced the fetched Step 2.6E.1 baseline `5b833866d3ac16026b0e021c8ff183e585ff284d`. The integrated environmental task now polls the candidate at 0x38 over PE0/PE1 every 2,000 ms. Its waits block in FreeRTOS, and sensor failures publish invalid snapshots for the existing health task to observe. The absolute acquisition schedule skips expired releases after overruns. The integrated health task remains the single UART owner.
 
 The 2,409 baseline checks and 35 new task checks passed. All nine builds passed, including a clean integrated build at 33,428 B SRAM and 18,040 B flash. Actual integrated measurements, timing, heap and stack headroom and hardware contention still require target tests. [Step 2.6E.2 verification evidence](../verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
+
+## Step 2.6E.3 optical acquisition
+
+The fetched baseline `f03753f694e8b63a56387c15996cbf1cae3599d6` passed 2,444 assertions and nine builds before editing. The integrated AP3216C task now polls hardware I2C2 every 1,000 ms, using the existing mutex, guarded register pairs and scheduler-aware waits. I2C2 startup has one owner and one bounded recovery opportunity. A startup failure leaves optical data unavailable while the environmental and health tasks continue. ALS, proximity and IR validity and freshness are independent.
+
+All 61 new assertions and the baseline passed. Nine builds and a clean integrated rebuild passed at 33,532 B SRAM and 26,004 B flash for the integrated image. Physical timing, restart, bus recovery, priority inheritance and actual memory margins remain open. [Step 2.6E.3 evidence](../verification/evidence/phase2-step2.6e3-optical-task-build.txt)

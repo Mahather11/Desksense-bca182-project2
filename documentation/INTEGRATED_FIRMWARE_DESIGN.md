@@ -1,6 +1,6 @@
 # Step 2.6 integrated firmware foundation
 
-**Status** — Step 2.6E.2 environmental acquisition is software-verified. The integrated image creates the I2C2 mutex, three snapshot queues, one foundation health task and one environmental task. Integrated execution remains unverified.
+**Status** — Step 2.6E.3 is software-verified. The integrated image has a foundation health task, independent environmental and optical tasks, three snapshot queues and one I2C2 mutex. Integrated target execution remains unverified.
 
 ## Environment
 
@@ -27,7 +27,7 @@ ELF evidence confirms:
 - Existing `desksense_hw11`: `ucHeap` size `0x4000` = 16,384 bytes.
 - Integrated environment: `ucHeap` size `0x8000` = 32,768 bytes.
 
-The Step 2.6E.2 build reports 33,428 bytes of PlatformIO SRAM usage. The reserved 32 KiB FreeRTOS heap is included in that figure. Task and queue allocations draw from that reservation at runtime.
+The Step 2.6E.3 build reports 33,532 bytes of PlatformIO SRAM usage. The reserved 32 KiB FreeRTOS heap is included in that figure. Task and queue allocations draw from that reservation at runtime.
 
 ## Implemented foundation
 
@@ -39,12 +39,13 @@ The integrated main performs:
 4. TIM6 HAL timebase initialization.
 5. USART1 initialization.
 6. Startup identification banner.
-7. I2C2 mutex and three snapshot queue allocations.
-8. Foundation health and environmental task creation.
-9. Scheduler startup.
-10. One-second heap, stack, uptime, and fault health reporting.
+7. Shared I2C2 initialization, idle check and recovery if needed.
+8. I2C2 mutex and three snapshot queue allocations.
+9. Foundation health, environmental and optical task creation.
+10. Scheduler startup.
+11. One-second heap, stack, uptime, fault and sensor reporting.
 
-The foundation task owns USART1 reporting. It peeks the environmental snapshot once per report cycle.
+The foundation task owns runtime USART1 reporting. It peeks the environmental and optical snapshots once per report cycle.
 
 Task allocation:
 
@@ -59,7 +60,7 @@ The foundation retains fail-stop fault handling for:
 - HAL initialization.
 - System-clock initialization.
 - HAL timebase initialization.
-- UART initialization/transmit.
+- UART initialization and startup transmission, and non-timeout runtime transmission failure.
 - Task creation.
 - Scheduler return.
 - Heap allocation failure.
@@ -72,7 +73,7 @@ A snapshot allocation error rolls back earlier queues and enters the existing fa
 ## Preserved future constraints
 
 - Environmental acquisition remains on independent PE0/PE1 software I2C.
-- AP3216C and ICM20608 remain hardware I2C2 users and require a later shared-bus policy.
+- AP3216C is the sole integrated runtime hardware I2C2 user. Concurrent use by ICM20608 requires target contention and timing verification.
 - The AHT10/AHT21 model remains unconfirmed.
 - AP3216C lux scaling remains provisional.
 - Physical I2C2 stuck-bus recovery remains INCONCLUSIVE.
@@ -182,7 +183,7 @@ The wrapper now rejects only recursion in this acquire check. A different task c
 
 ISR context is rejected before entering a task critical section. Before scheduler start, creation is permitted and take/release operations are rejected. With the scheduler suspended, a positive wait is rejected. The installed FreeRTOS 10.3.1 `xQueueSemaphoreTake()` explicitly asserts against a nonzero wait in this state. A zero-wait take and other nonblocking task operations remain available. Creation uses `xSemaphoreCreateMutex()` and the bundled `prvInitialiseMutex()` seeds it with a zero-wait send. The Cortex-M4F port resets its startup critical nesting when the scheduler starts and clears BASEPRI on first task entry. Startup has no tick-dependent wait after mutex creation.
 
-The host mocks maintain separate kernel and wrapper owners. One test advances ticks and releases from Task A inside Task B's simulated wait. A separate test lets Task B acquire inside A's mock give, before A returns, and verifies B's metadata survives. Further checks cover busy timeouts and zero-wait failure, recursion, unauthorized and failed releases, tick wrap, and ISR and scheduler guards. The mutex suite has 333 assertions and the full regression has 2,409. All nine builds passed, including a clean integrated build. Integrated memory remains 33,424 B SRAM, 13,336 B flash and a 32 KiB FreeRTOS heap. The current integrated ELF links initialization, with take and release awaiting a production caller. [Step 2.6E.1 evidence](../verification/evidence/phase2-step2.6e1-mutex-contention.txt)
+The host mocks maintain separate kernel and wrapper owners. One test advances ticks and releases from Task A inside Task B's simulated wait. A separate test lets Task B acquire inside A's mock give, before A returns, and verifies B's metadata survives. Further checks cover busy timeouts and zero-wait failure, recursion, unauthorized and failed releases, tick wrap, and ISR and scheduler guards. The mutex suite has 333 assertions and the full regression has 2,409. All nine builds passed, including a clean integrated build. Integrated memory remains 33,424 B SRAM, 13,336 B flash and a 32 KiB FreeRTOS heap. The Step 2.6E.1 ELF linked mutex initialization. Step 2.6E.3 links take and release for the optical task. [Step 2.6E.1 evidence](../verification/evidence/phase2-step2.6e1-mutex-contention.txt)
 
 ### Later runtime contention verification
 
@@ -218,3 +219,29 @@ The new `start_tick` expands the three typed queue payloads to 80, 108 and 124 b
 The host test runs the task loop and real AHT driver with mocked software-I2C transactions, ticks and snapshot publication. It covers successful reads, bounded readiness retries, bad frames, transport failures, stale and never-successful states, sequenced publication, wraparound, and skipped periods after acquisition and publication delays. Integrated SPI/network, AP3216C and ICM20608 production acquisition remain outside this step. Target verification still needs PE0/PE1 waveform and timing under preemption, measured task cadence and deadline margins, UART output, heap/stack headroom, and continued health reporting through sensor failures. [Step 2.6E.2 verification evidence](../verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
 
 The clean integrated build reports 33,428 B SRAM and 18,040 B flash. The integrated heap remains 32 KiB. All eight isolated images retain their baseline sizes. The complete host suite passed 2,444 assertions.
+
+## Step 2.6E.3 optical acquisition
+
+`OpticalTask_Run` polls the AP3216C at seven-bit address `0x1E` on hardware I2C2, PF1 SCL and PF0 SDA, using the existing 100 kHz HAL configuration. It runs at priority 3 with a 512-word stack and a 1,000 ms absolute release grid. The environmental task keeps independent ownership of PE0/PE1. The health task remains the sole runtime USART1 owner. [AP3216C protocol and mappings](AP3216C_DESIGN.md)
+
+Integrated main owns hardware I2C2 startup. Before creating RTOS objects it initializes the controller, waits 20 ms for AP3216C power settling with TIM6 active, and checks actual bus idle. If lines are low or the controller is busy, it calls the existing bounded startup recovery once. That helper may reinitialize the controller after a local I2C2 reset and verifies idle before reporting success. The result is passed to the task in an immutable startup configuration. A failed bus startup yields periodic optical unavailable snapshots with the startup error. Environmental acquisition and health reporting still start. Allocation or synchronization invariant failure retains fail-stop behavior. Runtime optical retries never reinitialize or recover hardware I2C2. Physical bus clear remains INCONCLUSIVE. [Existing startup recovery policy](HARDWARE_I2C2_DESIGN.md#step-25d-startup-recovery)
+
+The integrated AP3216C port takes the existing priority-inheriting mutex for one register operation, each mode write/readback group, or each low-then-high channel pair. Each runtime transaction verifies ownership before using the bus. Read-pair attempts latch the low register again after a retry. Each group has a wait request of at most 50 ticks. Lock timeouts count separately and terminate that group without a HAL transfer or HAL retry. The driver can still read other channels after a pair timeout. The 1 ms STOP guard before the group runs outside the mutex. When a group has a second transaction, the 1 ms STOP guard between its two operations remains under the lock so another caller cannot split the group. The existing 200 ms first conversion and 5 ms transient-error retry waits run outside the mutex, with FreeRTOS blocking and one extra tick to preserve the requested minimum. Ownership ends before publication or USART1 output. The isolated diagnostic keeps its adapter and timing.
+
+The driver reads six configuration registers on initialization. Up to two mode writes with readback add four operations, for a maximum of ten. The first configuration read provides address response evidence for the integrated path. The isolated address-only probe is still available. Normal polling makes one mode read plus six register reads. Each channel pair retries at most once on BUSY, TIMEOUT or NACK, which raises the acquisition ceiling to 13 calls and the first initialization-plus-acquisition ceiling to 23. Failed sensor initialization is retried at the next eligible one-second release. The existing driver validates continuous ALS, proximity and IR mode and the supported PS timing. Clock configuration, HAL timebase and register decoding are unchanged.
+
+The hardware wrapper prechecks the line states, HAL READY, BUSY and pending START/STOP. Each blocking register call supplies a 20 ms data timeout. CubeF4 also has a 25 ms internal BUSY wait and uses one start tick for the relevant HAL memory-operation waits. Using about 26 ms per transfer for timeout and tick granularity and up to 2 ms of in-group STOP guard gives analytical intervals of about 26 ms for one transaction and 54 ms for a two-transaction group. To that estimate add software overhead, preemption and dispatch delays. It excludes the separate lock wait and retries, which each take a fresh lock. Hardware timing and deadline guarantees require target measurements. [STM32F4 HAL I2C implementation](https://github.com/STMicroelectronics/stm32f4xx-hal-driver/blob/master/Src/stm32f4xx_hal_i2c.c)
+
+The task records actual start, completion, release jitter, execution and response. Response over 1,000 ticks increments the deadline count. Expired releases are skipped on the absolute grid. Instrumentation records per-attempt elapsed tick totals for lock waits, lock ownership and hardware wrapper calls, plus the longest single lock hold in that attempt. Wrapper duration includes idle prechecks, HAL execution when reached and scheduler delays, and is distinct from wire time. Communication errors count failed hardware calls, even if a retry succeeds. Acquisition failures count non-OK aggregate driver results. Tick subtraction handles wrap within one tick cycle. [FreeRTOS absolute period API](https://freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/02-vTaskDelayUntil)
+
+Every attempt publishes to the existing length-one optical queue, including startup failures and partially valid samples. ALS, PS and IR keep separate validity, flags and last-success ticks. The health task peeks and applies the 3,000 ms freshness limit to each channel. A successful ALS raw reading can still be saturated, in which case the provisional lux estimate is unavailable. PS and IR overflow invalidate only the affected channel. Object detection is the AP3216C threshold flag and provides no evidence of human occupancy.
+
+The one-second health cycle writes separate health, environmental, optical, optical diagnostics and optical timing records. A temporary host harness formatted wide values into 199, 215, 120, 194 and 84 bytes respectively, each within its 256-byte formatting buffer and the UART's 384-byte per-call cap. There is no combined record buffer. Each transmit uses the existing 50 ms timeout. If a higher-priority transfer stretches runtime reporting enough for HAL to time out, the health task drops the remaining records for that cycle and emits a line boundary before resuming on the next one. The HAL restores UART readiness on timeout. Startup UART errors and non-timeout runtime failures retain the previous fault policy.
+
+The 61 new host assertions and the 2,444-assertion baseline passed. All nine profiles and a clean integrated rebuild passed. The integrated image uses 33,532 B SRAM and 26,004 B flash, with the existing 32 KiB heap and Cortex-M4F hard-float ABI. The optical stack is 2,048 B and the TCB request is 84 B. The task uses an estimated 2,152 B of heap including allocator overhead, with 16 B additional startup heap for the enlarged optical queue. The AP3216C state, port, adapter and snapshots are stack-local and are included in the stack budget. [Build and test evidence](../verification/evidence/phase2-step2.6e3-optical-task-build.txt)
+
+### Target checks before concurrent I2C2 acquisition
+
+1. Verify normal cold boot and warm restart with the single optical user. Capture the startup I2C2 status, independent channel states, environmental continuity, and stack and heap minima while observing a controlled shade change and a target moving near and away. Keep the lux estimate provisional and exclude any forced electrical faults.
+2. Run the bounded RAM-only [mutex contention procedure](#later-runtime-contention-verification) in a separately authorized image. Demonstrate handoff, timeout and priority inheritance including the medium-priority witness. Check owner identity and matching acquisition and release counts.
+3. Measure register-group ownership and wait times with a tick trace and wire timing if available. Compare these data with the future IMU budget for release jitter, bus wait, transfer and response. Gate concurrent optical and IMU execution on those results and separate approval. A 50-tick wait request alone provides no 100 ms deadline assurance.

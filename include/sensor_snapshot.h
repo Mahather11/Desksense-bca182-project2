@@ -4,6 +4,7 @@
 #include "aht_sensor.h"
 #include "ap3216c.h"
 #include "icm20608.h"
+#include "i2c2_bus_mutex.h"
 
 /* Integrated FreeRTOS runs at 1 kHz. These are project freshness limits. */
 #define SENSOR_ENVIRONMENT_STALE_TICKS 6000U
@@ -52,6 +53,13 @@ typedef struct {
     SensorSampleValidity als;
     SensorSampleValidity proximity;
     SensorSampleValidity ir;
+    HwI2c2Result startup_bus_error;
+    HwI2c2Result bus_error;
+    I2c2BusMutexResult mutex_error;
+    uint32_t mutex_wait_ticks;
+    uint32_t mutex_owned_ticks;
+    uint32_t mutex_owned_ticks_max;
+    uint32_t i2c2_transaction_ticks;
 } OpticalSnapshot;
 
 typedef struct {

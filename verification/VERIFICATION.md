@@ -7,7 +7,7 @@
 **Step 2.5E status** — SOFTWARE-VERIFIED and HARDWARE-EVIDENCE-PASS for the isolated diagnostic scope. The separate coldboot diagnostic is implemented and all eight builds pass. The project owner authorized buffered startup evidence; no instructor approval artifact is evidenced. Live startup capture remains the published alternative.
 **Step 2.5E hardware evidence** — Three cold captures supplied. Combined: 183 summaries, 1,812 valid samples, zero invalid/communication errors, six two-dump retrievals and 42 boot entries. The actual Capture C file differs from the previously supplied size/hash expectation and is preserved as-is.
 
-**Step 2.6E.2 status** — SOFTWARE-VERIFIED. The integrated environmental task uses the existing AHT candidate driver and typed IPC. Integrated execution and hardware I2C2 contention remain unverified.
+**Step 2.6E.3 status** — SOFTWARE-VERIFIED. Integrated environmental and optical acquisition, physical mutex contention and IMU deadline compliance remain unverified.
 
 **Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
@@ -252,3 +252,13 @@ python -m platformio run -e desksense_step2_icm20608_readable
 | VER-61 | Integrated environmental acquisition on target | NOT TESTED. Measure release jitter, completion timing, stack/heap margin and serial behavior. Validate PE0/PE1 timing under preemption. |
 
 [Step 2.6E.2 verification evidence](../verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
+
+## Step 2.6E.3 optical acquisition
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-62 | Optical acquisition, mutex boundaries and snapshot validity | PASS in host software. 61 new assertions and 2,505 total. The real AP3216C driver runs with mocked hardware, RTOS ownership and publication. Checks include guarded low/high reads and mode readback, startup and initialization failures, independent channel timestamps and overflow, timeout, skipped releases and tick wrap. |
+| VER-63 | Build all nine profiles, clean integrated image and bounded diagnostics | PASS. 33,532 B SRAM, 26,004 B flash and the existing 32 KiB heap. ELF checks confirm both producers, actual I2C2 acquire/release, startup recovery and scheduler symbols. All eight isolated memory reports match the baseline. The UART host harness checked record sizes, value gating and timeout resynchronization. |
+| VER-64 | Integrated sensors, physical I2C2 and future motion deadline | NOT TESTED. Measure startup, sensor behavior, ownership durations, heap and stack margins. Verify contention, timeout and actual priority inheritance before concurrent use. Physical automatic I2C2 recovery remains INCONCLUSIVE. |
+
+[Step 2.6E.3 evidence](evidence/phase2-step2.6e3-optical-task-build.txt)

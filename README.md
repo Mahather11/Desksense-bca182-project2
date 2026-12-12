@@ -2,7 +2,7 @@
 
 **DeskSense: An IoT-Based Study Workspace Condition Monitoring and Control System Using STM32F407 and FreeRTOS**
 
-> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated FreeRTOS sensing and the remaining Phase 2 peripherals are pending.
+> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated environmental and optical acquisition is software-verified. Target integration and remaining Phase 2 peripherals are pending.
 
 ## Project overview
 
@@ -32,6 +32,8 @@ The end-to-end sensing, communications, backend, and dashboard system remains a 
 The intended data path is onboard sensors → STM32 acquisition and processing → MQTT → ingestion service → InfluxDB → Grafana. Control requests flow from a local input or remote MQTT client through validation and arbitration to an output, with an acknowledgment based on the output's actual state. The proposed architecture is documented in [ARCHITECTURE.md](documentation/ARCHITECTURE.md); all unverified decisions are marked provisional.
 
 ## Current development status
+
+Step 2.6E.3 added the integrated AP3216C task with bounded I2C2 ownership and independent ALS, proximity and IR validity. All 2,505 host checks and nine builds passed. Physical contention and integrated acquisition still require target evidence. [Step 2.6E.3 verification evidence](verification/evidence/phase2-step2.6e3-optical-task-build.txt)
 
 Step 2.6E.2 added the integrated environmental acquisition task on the independent PE0/PE1 software I2C bus. The candidate AHT driver publishes valid or invalid readings through the typed snapshot queue. All 2,444 host checks and nine builds passed. Integrated target operation remains unverified. [Step 2.6E.2 verification evidence](verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
 
