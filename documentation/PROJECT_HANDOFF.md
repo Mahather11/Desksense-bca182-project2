@@ -68,7 +68,7 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 
 ## Next recommended action
 
-Step 2.5C verified isolated IMU operation, the readable image's ST-LINK programming, and 22 qualifying powered resets. Step 2.5F records project-owner authorization for buffered startup evidence; no instructor approval artifact is available. Three cold captures contain 183 summaries and 1,812 valid samples with six complete two-dump boot records. Formal closure is CLOSED for the isolated implementation scope; any instructor-controlled rubric confirmation remains pending. Step 2.6C synchronization foundation is complete; production I2C2 task use and sensor integration await separate authorization. Physical automatic bus clear remains INCONCLUSIVE. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+Step 2.5C verified isolated IMU operation, the readable image's ST-LINK programming, and 22 qualifying powered resets. Step 2.5F records project-owner authorization for buffered startup evidence; no instructor approval artifact is available. Three cold captures contain 183 summaries and 1,812 valid samples with six complete two-dump boot records. Formal closure is CLOSED for the isolated implementation scope; any instructor-controlled rubric confirmation remains pending. Step 2.6D snapshot IPC is software-verified. Begin a separately authorized Step 2.6E with the existing typed queue interfaces. Review the mutex contention behavior before any concurrent I2C2 acquisition tasks. Physical automatic bus clear remains INCONCLUSIVE. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
 
 Evidence limitations: Capture C original size is 17,642 bytes and original SHA-256 is `f07b66f1efeb372e6f26b0dc7ded58043a6956b21d5e91e523ba80f36988b805`; the normalized local copy is 17,564 bytes and SHA-256 `0693d4590e9b7743290c68043d881f3a45eda23a8da6980d8f384d6f84964607`. d0=1 proves PINRST was set but not POR/cold power-on by itself. Operator power-cycle confirmation is separate evidence.
 
@@ -158,7 +158,7 @@ Host validation added 75 checks. All eight PlatformIO environments clean-build; 
 
 ### Step 2.6 planning handoff
 
-**Planning and next implementation milestone only.** Reuse the isolated environmental, AP3216C and ICM20608 drivers and leave the existing diagnostic build profiles available. The environmental AHT10/AHT21 identity discrepancy remains open. Step 2.6B is complete; Step 2.6C may add shared I2C2 ownership, snapshot queues and sensor tasks only after separate authorization. Physical automatic bus recovery remains INCONCLUSIVE.
+**Planning and next implementation milestone only.** Reuse the isolated environmental, AP3216C and ICM20608 drivers and leave the existing diagnostic build profiles available. The environmental AHT10/AHT21 identity discrepancy remains open. The integrated foundation, mutex and snapshot IPC are software-verified through Step 2.6D. Production sensor tasks and reporting await separate authorization. Physical automatic bus recovery remains INCONCLUSIVE.
 
 | Proposed role | Target period | Initial priority | Initial stack budget |
 |---|---:|---:|---:|
@@ -174,3 +174,9 @@ These are starting allocations with 1,792 words (7,168 bytes) of task stack befo
 3. Keep motion confirmation in the 100 ms acquisition path. Carry a monotonic motion event counter with the snapshot so a later overwrite cannot erase a brief confirmed event. Track the latest event timestamp and retain the per-window motion and peak values for the reporter.
 4. Give the reporter sole UART ownership. Poll or peek snapshots at its own one-second cadence. Bound line formatting and transmit time so slow serial output does not delay sensor acquisition. Validate all three cadences, timeout/error/stale handling, retained events, I2C2 mutual exclusion, normal restart, stack headroom and continued operation under load.
 5. Preserve the original diagnostics as regression and evidence entry points. Keep the unresolved genuine SDA-low recovery and post-clear continuity case in Phase 6 reliability verification. Capture it only if it occurs naturally or under a separately approved safe test plan. No instructor requirement changes.
+
+### Step 2.6D implementation handoff
+
+The integrated startup creates its three typed latest-value queues and the existing I2C2 mutex before the scheduler. Each future acquisition task keeps responsibility for its private snapshot, attempt ticks and counters. The next reporter can read peeks, evaluate freshness from the current tick, and commit its per-consumer motion cursor only after successful output. The eight isolated profiles remain available.
+
+All 2,126 host assertions and nine builds passed. On the real target, integrated execution, FreeRTOS timing and priority inheritance remain unverified. The existing I2C2 acquire check returns owner mismatch before entering the kernel wait path when another task owns the wrapper. Gate concurrent hardware-I2C2 use on a review and contention verification. The independent environmental producer can be developed in the next authorized step. [Snapshot design](INTEGRATED_FIRMWARE_DESIGN.md#step-26d-typed-snapshots-and-ipc) · [Step 2.6D build and host evidence](../verification/evidence/phase2-step2.6d-snapshot-ipc-build.txt)

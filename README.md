@@ -33,6 +33,9 @@ The intended data path is onboard sensors → STM32 acquisition and processing �
 
 ## Current development status
 
+Step 2.6D added typed environmental, optical and motion snapshots and three latest-value queues. Freshness is checked at read time, optical channels retain separate last-success ticks, and per-consumer motion cursors acknowledge only successful reports. The integrated image retains its foundation health task. All 2,126 host assertions and nine builds passed, including a clean integrated build at 33,424 bytes SRAM and 13,336 bytes flash. [Snapshot design](documentation/INTEGRATED_FIRMWARE_DESIGN.md#step-26d-typed-snapshots-and-ipc) · [Step 2.6D build and host evidence](verification/evidence/phase2-step2.6d-snapshot-ipc-build.txt)
+
+
 Step 2.5C/2.5E verified isolated IMU acquisition and bench motion response. The coldboot image was programmed and verified. Three hardware cold captures contain 183 summaries and 1,812 valid samples with six complete boot-record dumps. The project owner has approved the buffered-evidence amendment for project-level acceptance; no instructor approval artifact is evidenced. Live UART capture remains the published alternative. Formal closure is CLOSED for the isolated implementation scope and PENDING only any instructor-controlled rubric confirmation. Physical automatic bus clear remains INCONCLUSIVE. Step 2.6C shared-I2C2 synchronization foundation is software-verified; production sensor integration remains pending. [Final report](verification/PHASE2_STEP2.5_FINAL_REPORT.md)
 
 Step 2.4C verified isolated AP3216C candidate acquisition. The operator confirmed repeated light and proximity changes and manual reset recovery. The post-reset capture yielded 130 valid ALS, PS and IR records over 129.129 seconds. Lux remains provisional. [Step 2.4C final report](verification/PHASE2_STEP2.4_FINAL_REPORT.md)

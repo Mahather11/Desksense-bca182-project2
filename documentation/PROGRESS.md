@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6C shared I2C2 synchronization foundation complete for software verification. The isolated Step 2.5 implementation scope is closed under project-owner authorization. Production sensor acquisition and I2C2 task use remain pending Step 2.6D.
+**Current milestone** — Step 2.6D typed snapshot IPC is software-verified. The isolated Step 2.5 scope remains closed under project-owner authorization. The next sensor-task integration step awaits authorization.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -138,3 +138,7 @@ Independently verified 1,298 valid full-rate samples over 130.991 s, controlled 
 The original ST-LINK transcript records programming, verification and reset of the post-fix readable image. Two formal reset logs contain 24 successful powered restarts, of which 22 qualify. These 22 trials have 275 complete summaries and 2,729 valid samples. There were zero startup failures, invalid samples, communication errors or automatic bus-clear activations. Earlier short excerpts remain outside the formal count.
 
 Cold acquisition resumed in all three existing trials. Their startup checks were outside the captures. The only remaining mandatory evidence is three cold boots from banner through identity, initialization and ten complete summaries. The Step 2.6 drivers are technically ready for integration when authorized. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+
+## Step 2.6D typed snapshot IPC
+
+Step 2.6D added typed environmental, optical and motion snapshots and three latest-value queues. Freshness is checked at read time, optical channels retain separate last-success ticks, and per-consumer motion cursors acknowledge only successful reports. The integrated image retains its foundation health task. All 2,126 host assertions and nine builds passed, including a clean integrated build at 33,424 bytes SRAM and 13,336 bytes flash. The previously reported Step 2.6C baseline was reproduced at fetched `425bc175abfd543c37e1a60151e1fce489e43e3b` before editing. All eight isolated images retained baseline memory figures. Before concurrent I2C2 task use, address the existing mutex's early owner-mismatch return under contention and verify actual priority inheritance. Integrated execution and IMU timing remain unverified. [Step 2.6D build and host evidence](../verification/evidence/phase2-step2.6d-snapshot-ipc-build.txt)

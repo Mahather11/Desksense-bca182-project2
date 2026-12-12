@@ -7,7 +7,7 @@
 **Step 2.5E status** — SOFTWARE-VERIFIED and HARDWARE-EVIDENCE-PASS for the isolated diagnostic scope. The separate coldboot diagnostic is implemented and all eight builds pass. The project owner authorized buffered startup evidence; no instructor approval artifact is evidenced. Live startup capture remains the published alternative.
 **Step 2.5E hardware evidence** — Three cold captures supplied. Combined: 183 summaries, 1,812 valid samples, zero invalid/communication errors, six two-dump retrievals and 42 boot entries. The actual Capture C file differs from the previously supplied size/hash expectation and is preserved as-is.
 
-**Step 2.6B status** — SOFTWARE-VERIFIED. The integrated environment has a 32 KiB isolated heap and one foundation health task. No sensor, snapshot, I2C2 mutex, Wi-Fi or MQTT behavior is implemented. Hardware execution remains unverified.
+**Step 2.6D status** — SOFTWARE-VERIFIED. The integrated startup creates a mutex and three typed queues, with one foundation health task and an isolated 32 KiB heap. Hardware execution remains unverified.
 
 **Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
@@ -222,3 +222,13 @@ python -m platformio run -e desksense_step2_icm20608_readable
 | VER-52 | Step 2.6C I2C2 mutex software synchronization | PASS. 50 new mutex assertions pass, including allocation, acquisition, timeout, owner mismatch, recursive attempt, release failure, pre-scheduler rejection, bounded timeout rejection and wrap-safe duration accounting. Final integrated build passes at 33,408 bytes RAM and 13,172 bytes Flash. Mock-only; no real FreeRTOS priority inheritance or hardware timing is claimed. |
 
 [Step 2.5C final report and SHA-256 manifest](PHASE2_STEP2.5_FINAL_REPORT.md)
+
+## Step 2.6D snapshot IPC
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-53 | Host snapshot and latest-value queue semantics | PASS. 163 additional assertions, 2,126 total. Mock coverage includes each partial allocation failure, empty peeks, overwrite, timing and last-success metadata, independent optical channels, wraparound, event retention and failed-report acknowledgment. |
+| VER-54 | Build and inspect all nine profiles | PASS. The integrated clean build uses 33,424 B SRAM and 13,336 B flash. One main, expected handlers, a hard-float ABI, the 32 KiB heap and startup queue/mutex entry points are confirmed. The isolated sizes match baseline. |
+| VER-55 | Integrated on-board execution, concurrent shared I2C2 timing and IMU deadline | NOT TESTED. Queue tests are host mocks. Before concurrent I2C2 task use, review the wrapper's owner-mismatch behavior before the kernel wait. |
+
+[Step 2.6D build and host evidence](../verification/evidence/phase2-step2.6d-snapshot-ipc-build.txt)
