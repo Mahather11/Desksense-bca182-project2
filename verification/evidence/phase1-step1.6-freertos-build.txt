@@ -1,0 +1,61 @@
+DeskSense Phase 1 Step 1.6 - FreeRTOS compile-only evidence
+Date: 2026-12-12 (Asia/Manila)
+
+Scope
+- Compile/link validation only. No upload, flash, erase, reset, debug probe, or physical-board operation.
+- The pre-Step 1.6 working-tree changes were preserved.
+- Framework package was already installed; this task installed/upgraded no packages.
+
+Toolchain/configuration
+- Command: python -m platformio run -e desksense_hw11
+- Clean command: python -m platformio run -t clean -e desksense_hw11
+- Clean rebuild command: python -m platformio run -e desksense_hw11
+- PlatformIO Core 6.2.0; ststm32@20.0.0; STM32CubeF4 1.28.3; GNU ARM 7.2.1.
+- Target manifest: desksense_rtspark_hw11; STM32F407ZGT6, configured 168 MHz, 128 KiB SRAM, 1 MiB Flash.
+- Resolver output: FreeRTOS Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files.
+- Both initial and clean Step 1.6 builds passed. Clean rebuild ended SUCCESS Took 5.08 seconds, with no compiler warnings.
+
+Clean PlatformIO result
+    RAM:   12.8% (used 16788 bytes from 131072 bytes)
+    Flash: 0.7% (used 7156 bytes from 1048576 bytes)
+    ========================= [SUCCESS]
+
+Output files
+- firmware.bin: 7,572 bytes
+- firmware.elf: 144,560 bytes (includes ELF/symbol/debug metadata; not a flash-use metric)
+
+GNU ARM size -A sections
+    .isr_vector          392
+    .text               7092
+    .rodata               48
+    .ARM                   8
+    .init_array            4
+    .fini_array            4
+    .data                 16
+    .bss               16772
+    ._user_heap_stack   1540
+- GNU size summary: text 7540, data 24, bss 18312, dec 25876.
+- PIO RAM is .data + .bss = 16,788 bytes; it excludes ._user_heap_stack (1,540 bytes).
+- Combined SRAM footprint including that linker reservation is 18,328 bytes. The 16 KiB FreeRTOS heap (ucHeap) is contained in .bss. PIO Flash is its parsed .text + .rodata + .data estimate and omits the 392-byte vector section and several small loadable sections; BIN is 7,572 bytes.
+
+Verified linked symbols
+    080005f0 T SVC_Handler
+    08000670 T PendSV_Handler
+    080006d4 T SysTick_Handler
+    080018ec T HAL_InitTick
+    080019dc T TIM6_DAC_IRQHandler
+    08000acc T xTaskCreate
+    08000728 T xPortStartScheduler
+    08000c88 T vTaskStartScheduler
+    08001a7c T main
+    08001b44 T SystemClock_Config
+    20000038 b ucHeap
+- arm-none-eabi-readelf -A confirmed Cortex-M4 Thumb-2, VFPv4-D16, and hard-float VFP register arguments.
+- Vector-table ELF inspection confirmed the linked SVC, PendSV, SysTick, and TIM6_DAC handlers are present.
+- Selected FreeRTOS objects: list, queue, tasks, ARM_CM4F port, heap_4. Timers, event groups, stream buffers, and co-routines are not built by the project resolver.
+
+Interpretation and limits
+- Static diagnostic stack capacity: 2 x 192 words x 4 bytes = 1,536 bytes; idle stack 128 x 4 = 512 bytes. Stacks and TCBs are allocated from the 16 KiB FreeRTOS heap when tasks are created.
+- Stack high-water use, runtime free heap, clock/tick behavior, scheduler execution, and target-specific behavior are not observable from a compile-only build.
+- The configured system clock is 168 MHz; a clock setup failure (including HSI fallback) halts before scheduler start so the FreeRTOS clock setting is not silently inconsistent.
+- No audio/sensor/network drivers, DMA transfers, or peripheral behavior were introduced.

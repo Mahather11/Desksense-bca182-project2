@@ -1,0 +1,66 @@
+DeskSense Phase 1 Step 1.5 Build Evidence
+Status: SOFTWARE-VERIFIED / compile-only
+Physical upload, reset, flash, and execution: NOT PERFORMED
+
+Build command:
+python -m platformio run -e desksense_hw11
+
+Clean rebuild command:
+python -m platformio run -t clean -e desksense_hw11
+python -m platformio run -e desksense_hw11
+
+Resolved packages:
+- PlatformIO Core 6.2.0
+- ststm32 20.0.0
+- framework-stm32cubef4 1.28.3
+- tool-ldscripts-ststm32 0.3.0
+- toolchain-gccarmnoneeabi 1.70201.0
+- Compiler GNU Arm 7.2.1
+
+Framework configuration:
+- board = desksense_rtspark_hw11
+- framework = stm32cube
+- upload_protocol = stlink (provisional; no upload target invoked)
+- Cortex-M4F hard-float ABI: fpv4-sp-d16
+- Startup: startup_stm32f407xx.s
+- CMSIS SystemInit: system_stm32f4xx.c
+- Linker: STM32F407ZGTX_FLASH.ld
+
+Build outcome:
+- Initial build attempts resolved project HAL and hard-float ABI issues.
+- Initial successful build: SUCCESS
+- Clean rebuild: SUCCESS
+- Arduino symbols: none found
+- FreeRTOS symbols: none found
+
+Memory report:
+- PlatformIO Flash usage: 3168 bytes / 1048576 bytes (0.3%)
+- PlatformIO RAM usage: 44 bytes / 131072 bytes (0.0%)
+- ELF text/data/bss/dec: 3556 / 20 / 1572 / 5148 bytes
+- ELF size: 139512 bytes
+- BIN size: 3576 bytes
+
+Key ELF symbols:
+- Reset_Handler
+- SystemInit
+- main
+- SystemClock_Config
+- SysTick_Handler
+
+ELF ABI:
+- Cortex-M4 Thumb-2
+- VFPv4-D16
+- VFP register arguments
+- Hard-FP use confirmed
+
+Warnings:
+- No compiler/linker warnings remained in the successful clean rebuild.
+- Initial builds required correction of HAL assertions/GPIO dependencies and linker FPU ABI flags.
+
+COM5 update:
+- STMicroelectronics STLink Virtual COM Port
+- COM5
+- USB VID:PID=0483:374B
+- Virtual COM enumeration SOFTWARE-VERIFIED
+- SWD target communication NOT TESTED
+- Physical board revision NOT CONFIRMED

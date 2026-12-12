@@ -12,6 +12,9 @@ These instructions apply to future AI-assisted work in this repository.
 ## Engineering constraints
 
 - Do not assume board pin assignments, fitted-module details, or peripheral interfaces. Confirm them from official documentation and record the source.
+- For pin-mapping work, distinguish `SCHEMATIC-DOCUMENTED`, `PHYSICAL-CONFIRMATION-PENDING`, `SOFTWARE-VERIFIED`, `HARDWARE-VERIFIED`, and `UNVERIFIED`. Never mark a schematic-only item hardware-verified.
+- REQ-91 through REQ-97 are derived HW1.1 engineering constraints, not additional official assignment rubric requirements.
+- Preserve documented discrepancies such as assignment AHT10 versus schematic U8 AHT21 and unresolved RW007 firmware/boot/protocol information.
 - Follow the required RT-Spark Spark-1 STM32F407ZGT6, VS Code/PlatformIO, STM32Cube HAL/LL, and FreeRTOS direction. Do not use the Arduino framework.
 - Verify dependency versions, licenses, and compatibility before adoption. Do not install dependencies or alter global development settings without user approval.
 - Keep proposed/unverified design choices distinct from instructor requirements.

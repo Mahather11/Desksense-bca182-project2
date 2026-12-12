@@ -28,8 +28,13 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 - **Requirement IDs:** REQ-01–REQ-19, REQ-28–REQ-32, REQ-77–REQ-90.
 - **Expected deliverables:** Final requirements traceability, approved architecture, verified hardware inventory, sources register, and documented environment/configuration.
 - **Verification:** Page-by-page source-summary audit; manufacturer-source checks; environment/version inventory; clean-clone setup check after configuration is authorized.
-- **Completion gate:** Human-reviewed requirements and design; board details and toolchain compatibility verified; no unresolved target or pin assumptions.
-- **Current status:** Phase 1, Step 1.2B reconciliation complete. Official board-source checks remain pending; stop here for human review before implementation.
+- **Step 1.4 verification:** Completed read-only checks for Git, Python, VS Code, PlatformIO, STM32 platform/framework/toolchain/OpenOCD, board manifests, STM32Cube assets, bundled FreeRTOS availability, PnP devices, and serial ports.
+- **Step 1.5 verification:** Created a project-owned ZGT6 board manifest, PlatformIO STM32Cube environment, HAL clock/initialization foundation, startup/linker selection, and successful initial/clean compile evidence. No upload target was executed.
+- **Step 1.6 verification:** Added a compile-only FreeRTOS V10.3.1 GCC ARM_CM4F bootstrap, two periodic diagnostic tasks, hooks, and TIM6 HAL timebase; initial and clean builds passed. No upload or physical execution occurred. See FREERTOS_DESIGN.md and verification/evidence/phase1-step1.6-freertos-build.txt.
+- **Step 1.7 verification:** Added compile-only active-low PF12/PF11 LED control, USART1 PA9/PA10 diagnostics, startup clock/version banner, periodic runtime telemetry, and hardware-independent formatter/tick-wrap tests. Initial/clean builds and 13 checks passed; no upload or physical execution occurred. See FREERTOS_DESIGN.md and verification/evidence/phase1-step1.7-led-uart-build.txt.
+- **Step 1.8 preparation:** Manual LED/UART hardware procedure and exact PlatformIO upload/COM5 monitor commands are documented in verification/PHASE1_STEP1.8_HARDWARE_TEST.md. Procedure not executed; hardware verification remains pending.
+- **Completion gate:** Human-reviewed requirements and schematic pin mapping; board details and toolchain compatibility remain subject to physical verification; no unresolved target assumptions may become implementation claims.
+- **Current status:** Phase 1, Steps 1.2B-1.7 documentation/software work is complete. The target configuration compiles; Step 1.8 physical validation and board-specific behavior remain pending.
 
 ## Phase 2 — Onboard hardware integration
 

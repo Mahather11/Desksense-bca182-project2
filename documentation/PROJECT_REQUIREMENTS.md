@@ -19,6 +19,8 @@ The current requirements baseline is the architect-reviewed, page-by-page summar
 
 ## Requirements register
 
+**Seven schematic-related constraints:** REQ-91 through REQ-97 are derived engineering constraints from HW1.1 or the DeskSense reconciliation. They are traceability and implementation constraints, not additional wording or point categories in the official assignment rubric. Their classification is still controlled by the existing mandatory/conditional definitions.
+
 | ID | PDF page | Requirement | Classification | Phase | Acceptance criterion | Verification |
 |---|---|---|---|---|---|---|
 | REQ-01 | 1 | Use the actual RT-Spark Spark-1 STM32F407ZGT6 development board. | Mandatory | 1–2 | Exact board revision and MCU identity are confirmed from board/manufacturer evidence. | NOT TESTED |
@@ -111,6 +113,13 @@ The current requirements baseline is the architect-reviewed, page-by-page summar
 | REQ-88 | 5 | A servo motor is not required. | Recommended exclusion | 2–3 | Required fitted onboard output is used; no servo dependency is introduced unless separately approved. | NOT TESTED |
 | REQ-89 | 5 | Do not present fabricated or manually entered readings as actual device measurements. | Mandatory | 4–7 | Data provenance, source, timestamps, and evidence distinguish real readings from examples. | NOT TESTED |
 | REQ-90 | 8 | Required low-level implementation dependencies include HAL/LL, FreeRTOS, PlatformIO, RT-Spark configuration, RTOS port, middleware, and adapted peripheral code. | Mandatory | 1–2 | Installed/selected dependencies and adaptations are source-licensed and board-compatible. | NOT TESTED |
+| REQ-91 | 3–10 | Maintain schematic revision HW1.1 pin mapping and complete fitted-hardware inventory. | Mandatory | 1 | All schematic-derived mappings are source-paged and unknown mappings remain unverified. | NOT TESTED |
+| REQ-92 | 4 | Preserve and document the AHT10/AHT21 discrepancy until physical identification confirms the fitted sensor. | Mandatory | 1–2 | No unsupported final AHT10/AHT21 driver selection occurs before physical confirmation. | NOT TESTED |
+| REQ-93 | 8 | Identify the RW007 firmware and boot-selection/protocol behavior before Wi-Fi driver implementation. | Mandatory | 1–3 | RW007 firmware and transport details are evidenced or implementation remains blocked. | NOT TESTED |
+| REQ-94 | 5, 8 | Protect shared SPI2 access between RW007 and W25Q128 with mutually exclusive chip selects and synchronized bus ownership. | Mandatory | 2–3 | Shared-bus test has no simultaneous CS/bus ownership and recovers cleanly. | NOT TESTED |
+| REQ-95 | 4 | Protect I2C2 access among AP3216C, ICM20608-G, and ES8388. | Mandatory | 2 | Shared-bus access is serialized and timeout/recovery behavior is documented. | NOT TESTED |
+| REQ-96 | 6 | Inventory and evaluate the ST7789V3 FSMC LCD, active control pins, backlight/reset/tearing signals. | Conditional | 2 | LCD mapping and integration/rejection evidence are complete and actual behavior is physically verified if integrated. | NOT TESTED |
+| REQ-97 | 4, 7 | Inventory the ES8388 audio codec and onboard microphone/output circuitry rather than silently excluding it. | Conditional | 1–2 | Audio fitting and integration scope are physically confirmed or a justified exclusion is documented. | NOT TESTED |
 
 ## Conditional and proposed requirements
 

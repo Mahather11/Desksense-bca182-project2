@@ -1,23 +1,50 @@
 # Sources and dependency acknowledgments
 
-Record authoritative sources and adopted dependency details here. Prefer official manufacturer/course documentation and verify the license of every adopted software dependency. A source mentioned as pending is not evidence that it has been obtained or read. No packages were installed for this documentation task.
+Record authoritative sources and adopted dependency details here. Prefer official manufacturer/course documentation and preserve each source license notice. No packages were installed for Steps 1.6-1.7; FreeRTOS and HAL sources are used from the locally installed STM32CubeF4 framework package.
 
 ## Source register
 
 | Source / dependency | Version or revision | Official URL / location | License / terms | Reason for use | Status |
 |---|---|---|---|---|---|
 | Architect-reviewed `BCA182 - Project 2.pdf` summary | Supplied reconciliation summary, eight pages | Pasted source supplied by the project architect; PDF intentionally not stored in the repository | Instructor-provided course material; terms UNVERIFIED | Current requirements baseline, exact page mapping, rubric, and five deliverables | **VERIFIED SUMMARY; PDF not personally inspected by agent** |
+| `RT-Spark-schematic-HW1.1.pdf` | HW1.1; drawing dated June 10, 2023; 10 pages | Architect-reviewed schematic reference supplied to this task; schematic intentionally not stored in the repository | Author: StackYuan; organization: RT-Thread; redistribution license UNVERIFIED | MCU, clocks, buses, fitted hardware, GPIO mappings, memory, LCD, audio, Wi-Fi, expansion, and debugger inventory | **SCHEMATIC-DOCUMENTED; PDF not personally inspected by agent** |
+| PlatformIO Core | 6.2.0 | Locally installed executable package; official source is platformio.org | License/terms for PlatformIO Core; exact package license should be verified when adopted | Project build orchestration | **VERIFIED LOCALLY; desksense_hw11 build verified** |
+| ST STM32 PlatformIO platform | 20.0.0, Apache-2.0 for package metadata | Installed locally under `.platformio/platforms/ststm32`; repository metadata in package platform.json | Apache-2.0 | STM32 board manifests, build integration, ST-Link/OpenOCD support | **VERIFIED LOCALLY** |
+| STM32CubeF4 framework | 1.28.3 | Locally installed under .platformio/packages/framework-stm32cubef4 | ST/third-party components carry component-specific license terms; preserve each source notice and review redistribution terms before bundling | CMSIS, startup, HAL, linker, and bundled FreeRTOS sources | **BUILD INPUT; no package copied into repository** |
+| ARM GNU Toolchain | 1.70201.0; package metadata GPL-2.0-or-later | Locally installed under `.platformio/packages/toolchain-gccarmnoneeabi` | GPL-2.0-or-later package metadata | ARM Cortex-M compilation, assembly, and linking | **VERIFIED LOCALLY** |
+| OpenOCD | 3.1200.7 | Locally installed under `.platformio/packages/tool-openocd` | Component license to be verified for final source acknowledgment | Future ST-LINK/debug probing | **VERIFIED LOCALLY; no device detected** |
+| Bundled FreeRTOS kernel and GCC ARM_CM4F port | V10.3.1 | Middlewares/Third_Party/FreeRTOS/Source in STM32CubeF4 1.28.3; upstream https://www.freertos.org/ | MIT license grant and notice conditions appear in bundled kernel source headers; not vendored | tasks.c, queue.c, list.c, portable/GCC/ARM_CM4F/port.c, portable/MemMang/heap_4 for compile-only diagnostic tasks | **COMPILED; runtime not verified** |
 | RT-Spark Spark-1 board manual / schematic / BOM | Exact revision UNVERIFIED | To be supplied/located from official RT-Spark manufacturer source | Record terms when obtained | Verify board revision, fitted modules, buses, pins, electrical constraints | **PENDING** |
 | STM32F407ZGT6 official datasheet/reference manual | Revision UNVERIFIED | Obtain from official STMicroelectronics source | Record terms/source details when obtained | Verify MCU capabilities, peripherals, electrical constraints, and clocking | **PENDING** |
 | AHT10 official datasheet | Revision UNVERIFIED | Obtain from official AHT manufacturer source | Record terms/source details when obtained | Verify measurement behavior and interface | **PENDING** |
 | AP3216C official datasheet | Revision UNVERIFIED | Obtain from official sensor manufacturer source | Record terms/source details when obtained | Verify light/proximity behavior and interface | **PENDING** |
 | ICM20608 official datasheet | Revision UNVERIFIED | Obtain from official sensor manufacturer source | Record terms/source details when obtained | Verify inertial measurement behavior and interface | **PENDING** |
-| STM32Cube HAL/LL | Version UNVERIFIED; not selected/installed | Official STMicroelectronics source to be recorded | License/terms to be reviewed before adoption | Required MCU hardware abstraction/low-level support | **PLANNED; not installed** |
-| FreeRTOS kernel and STM32F407 portable layer | Version/port UNVERIFIED; not selected/installed | Official FreeRTOS source to be recorded | License to be reviewed before adoption | Required real-time scheduling and target port | **PLANNED; not installed** |
+| STM32CubeF4 HAL | 1.28.3 | Drivers/STM32F4xx_HAL_Driver in STM32CubeF4 package | STMicroelectronics component terms; template source retains copyright and license-file attribution. Review component terms before redistribution | HAL initialization, RCC, GPIO, USART1 polling, TIM timebase, CMSIS/startup, and linker build | **COMPILED; no package copied** |
+| STM32F407xx datasheet | DS8626 Rev 12 | https://www.st.com/resource/en/datasheet/stm32f407ze.pdf (pin alternate-function tables, pp. 57, 64) | STMicroelectronics document; reference only, not redistributed | Confirms PA9 USART1_TX, PA10 USART1_RX, and AF7 USART assignment used by Step 1.7 | **PIN/AF CONFIGURATION VERIFIED FROM OFFICIAL DATASHEET; board wiring still untested** |
+| HAL TIM timebase adaptation | STM32CubeF4 1.28.3 template, copyright 2017 STMicroelectronics | Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_timebase_tim_template.c in local framework package | ST notice preserved in src/hal_timebase_tim.c; governed by framework component LICENSE file | Project-owned TIM6 1 ms HAL timebase, separate from FreeRTOS SysTick | **COMPILED; hardware timer behavior not tested** |
 | PlatformIO Core / VS Code extension | PlatformIO Core 6.2.0; VS Code 1.150.0; extension version UNVERIFIED | Official PlatformIO source to be recorded | License/terms to be recorded | Required development environment | Core works via `python -m platformio`; global packages inventoried; board-target compatibility unverified |
 | MQTT broker/client dependencies | Not selected | To be chosen after architecture approval | Record exact license and version before adoption | Bidirectional telemetry and control | **NOT SELECTED / not installed** |
 | InfluxDB and ingestion dependencies | Not selected | Official source to be recorded | Record exact license and version before adoption | Time-series persistence | **NOT SELECTED / not installed** |
 | Grafana | Not selected/version not verified | Official source to be recorded | Record exact license and version before adoption | Current and historical monitoring | **NOT SELECTED / not installed** |
+
+## RT-Spark schematic page index
+
+The following page index is recorded from the architect-reviewed HW1.1 schematic summary:
+
+| Page | Reconciled schematic area |
+|---|---|
+| 1 | System architecture |
+| 2 | Power distribution |
+| 3 | STM32F407 peripheral mapping |
+| 4 | Onboard devices |
+| 5 | Memory configuration |
+| 6 | FSMC LCD |
+| 7 | Audio codec |
+| 8 | RW007 Wi-Fi |
+| 9 | Expansion interfaces |
+| 10 | ST-LINK debugger |
+
+The schematic redistribution license is not established. The PDF is excluded from Git.
 
 ## Dependency policy
 

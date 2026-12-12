@@ -1,11 +1,11 @@
 # Proposed system architecture
 
-**Status:** Design proposal only. The architect-reviewed eight-page assignment summary is reconciled, while official board documentation remains unavailable. Confirm all fitted parts, pin mappings, interfaces, and tool-compatible targets before implementation. No board pin assignments are proposed here.
+**Status:** Original system architecture proposal with a compile-only Phase 1 Step 1.7 diagnostic bootstrap. The HAL clock foundation, two periodic tasks, active-low LED outputs, and USART1 diagnostics build for the custom target manifest. No board upload, scheduler execution, physical LED/UART behavior, sensor driver, or application behavior has been verified.
 
 ## Design boundaries
 
 - The RT-Spark Spark-1 STM32F407ZGT6 is the specified target in the supplied project brief.
-- STM32Cube HAL/LL and a correctly configured FreeRTOS portable layer are intended; Arduino is excluded.
+- STM32Cube HAL/LL and the FreeRTOS V10.3.1 GCC ARM_CM4F port are compile-configured; scheduler/runtime behavior is unverified on hardware. Arduino is excluded.
 - Sensor and peripheral interfaces, onboard Wi-Fi details, broker, topic schema, task timing, output list, and backend service mechanism are **PROVISIONAL / UNVERIFIED**.
 - The architecture is original project planning and does not reuse LabSentinel code, identifiers, dashboard layout, or documentation.
 
@@ -61,7 +61,7 @@ The planned sensor set includes AHT10 temperature/humidity, AP3216C light/proxim
 
 ## FreeRTOS task responsibilities
 
-Task boundaries are proposed, not final. Priorities, periods, stack sizes, timeouts, and interrupt behavior are **UNVERIFIED** and must be designed for the selected FreeRTOS port and measured on hardware.
+Application task boundaries below remain proposed, not final. The current compile-only bootstrap is the limited exception: DiagnosticTask250ms and DiagnosticTask1000ms use vTaskDelayUntil() at priority 1, each with a configured 192-word stack. These tasks only increment debugger-visible counters; they do not read sensors, communicate, or drive hardware. Timing and stack high-water behavior remain **UNVERIFIED** until run on the board. See FREERTOS_DESIGN.md.
 
 | Proposed responsibility | Work | Coordination and failure behavior |
 |---|---|---|
@@ -162,3 +162,76 @@ This sequence is provisional. Required safe states, boot-time behavior, and watc
 ## Network failure and recovery behavior
 
 During loss of Wi-Fi, broker, or ingestion connectivity, the system should keep safe local sensing/control operating where possible, expose offline status, and avoid representing unsent telemetry as persisted. Reconnect attempts should use a bounded, reviewed policy; on recovery, restore MQTT subscriptions and resume telemetry without claiming delivery for missing samples. Buffering, retention limits, duplicate handling, time synchronization, and command expiry are **PROVISIONAL** design questions. Verify disconnection and recovery with real hardware.
+
+## Schematic-derived hardware topology
+
+```mermaid
+flowchart LR
+    subgraph MCU["STM32F407ZGT6"]
+        SWD["SWD PA13/PA14 + NRST"]
+        U1["USART1 PA9/PA10 diagnostics"]
+        SI2C["Software I2C PE0/PE1"]
+        I2C2["I2C2 PF0/PF1"]
+        SPI2["SPI2 PB13/PC2/PC3"]
+        LCD["FSMC LCD + GPIO control"]
+        SDIO["SDIO PC8-12 + PD2/PF3"]
+        GPIO["Buttons and indicators"]
+        I2S["I2S3 PC7/PB3/PB4/PB5/PA15"]
+    end
+
+    STLINK["ST-LINK V2.1 STM32F103CBT6"]
+    ENV["U8 AHT21/AHT10-discrepant 0x38"]
+    LIGHT["AP3216C 0x1E + PG13"]
+    IMU["ICM20608-G 0x68 + PG12"]
+    AUDIO["ES8388 0x10<br/>mic/output"]
+    WIFI["RW007<br/>CS PF10, busy PG11, reset PG15"]
+    FLASH["W25Q128<br/>CS PB12"]
+    BUTTONS["UP PC5 / DOWN PC1 / LEFT PC0 / RIGHT PC4"]
+    LEDS["Red PF12 / Blue PF11 active-low"]
+    BUZZ["Buzzer PB0"]
+    MATRIX["LED matrix PF2/PA7 SK6805"]
+    LCDDEV["ST7789V3 240x240"]
+    SD["microSD SDIO"]
+
+    STLINK <--> SWD
+    STLINK --> U1
+    SI2C --> ENV
+    I2C2 --> LIGHT
+    I2C2 --> IMU
+    I2C2 --> AUDIO
+    SPI2 --> WIFI
+    SPI2 --> FLASH
+    GPIO --> BUTTONS
+    GPIO --> LEDS
+    GPIO --> BUZZ
+    GPIO --> MATRIX
+    LCD --> LCDDEV
+    SDIO --> SD
+    I2S --> AUDIO
+```
+
+## Shared bus and peripheral design
+
+- **I2C2:** AP3216C `0x1E`, ICM20608-G `0x68`, and ES8388 `0x10` share PF0/PF1. A single mutex/owner must serialize transactions. Timeout and bus-recovery policy must be measured; sensor and audio tasks must not write I2C2 concurrently.
+- **Software I2C:** the temperature/humidity U8 bus PE0/PE1 is separate from I2C2 and has schematic pull-ups. A 7-bit address `0x38` is provisionally documented; physical model and address confirmation remain mandatory.
+- **SPI2:** RW007 and W25Q128 share PB13/PC2/PC3. PF10 and PB12 are separate chip-select owners and must remain mutually exclusive under a mutex. RW007 reset PG15 and busy PG11 need explicit lifecycle handling.
+- **RW007:** boot-selection and SPI multiplexing, firmware version, transport protocol, and timing remain unverified. No network driver implementation is authorized until these details are known.
+- **PA7:** LED-matrix SK6805 data may conflict with alternate peripheral use. The PA7 peripheral mode must be resolved explicitly before firmware initialization.
+- **LCD:** ST7789V3 is FSMC 8-bit, not a direct SPI display. FSMC timings, reset/backlight polarity, and tearing behavior remain hardware-dependent.
+- **I2S3/audio:** ES8388 control shares I2C2, while I2S3 uses PC7/PB3/PB4/PB5/PA15. Audio scope remains conditional on physical microphone/output verification.
+
+## Local inputs and output safety
+
+- UP PC5, DOWN PC1, LEFT PC0, and RIGHT PC4 are active-low and require independent press/release debounce, stable-state filtering, and repeat policy.
+- Red PF12 and blue PF11 are active-low. Safe defaults are proposed as OFF (inactive/high) before remote control is enabled.
+- Buzzer PB0 is transistor-controlled; the active level is unverified. It must default inactive until the driver circuit is confirmed.
+- Local and remote control arbitration will be serialized and priority will be documented in firmware design, but no priority algorithm is implemented in this step.
+- Reset NRST remains a dedicated hardware reset and must never be redefined as a GPIO.
+
+## USART1 diagnostics
+
+Step 1.7 configures USART1 on PA9 TX and PA10 RX, alternate function 7, with 115200 baud, 8 data bits, no parity, one stop bit, and no hardware flow control. The mapping and AF are listed in the official [STM32F407 datasheet](https://www.st.com/resource/en/datasheet/stm32f407ze.pdf#page=57). A bounded polling API caps transmissions at 384 bytes and 50 ms; Task B sends one compact record per second. This diagnostic path is intended only for the startup banner and Task B; physical routing through ST-LINK remains unverified.
+
+The Step 1.7 tasks own only the documented active-low red PF12 and blue PF11 LED outputs. Red toggles every 250 ms and blue every 1000 ms. Both pins are preloaded OFF before output mode. Fatal handling selects red ON/blue OFF when GPIOF was initialized. No sensor, Wi-Fi, or application logic is implemented by these diagnostic outputs.
+
+COM5 is now enumerated as an ST-Link Virtual COM Port at USB VID:PID `0483:374B`; this only verifies virtual COM enumeration. It does not verify SWD target communication or firmware execution.

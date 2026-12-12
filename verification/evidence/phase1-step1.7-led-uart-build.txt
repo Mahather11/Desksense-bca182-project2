@@ -1,0 +1,49 @@
+DeskSense Phase 1 Step 1.7 - compile-only LED/UART diagnostics evidence
+Date: 2026-12-12 (Asia/Manila)
+
+Scope
+- Added active-low red/blue LED output ownership and bounded USART1 diagnostics.
+- Preserved the two-task FreeRTOS architecture and separate TIM6 HAL / SysTick RTOS timebases.
+- No upload, flash, erase, reset, debugger probe, or serial port access was performed.
+- Hardware test procedure is verification/PHASE1_STEP1.8_HARDWARE_TEST.md; all physical results remain NOT TESTED.
+- Existing pre-task working-tree changes were preserved; no commit or push was made.
+
+Build environment
+- PlatformIO Core 6.2.0, ST platform 20.0.0, STM32CubeF4 1.28.3.
+- FreeRTOS Kernel V10.3.1, GCC ARM_CM4F, heap_4; exactly five kernel/port source files selected.
+- GNU ARM toolchain package 1.70201.0, GCC 7.2.1.
+- Target manifest: desksense_rtspark_hw11, STM32F407ZGT6 at 168 MHz.
+
+Commands and results
+- Baseline before Step 1.7 changes: `python -m platformio run -e desksense_hw11` PASS; RAM 16,788 / 131,072 bytes; Flash 7,156 / 1,048,576 bytes.
+- Initial Step 1.7 build: `python -m platformio run -e desksense_hw11` PASS after matching UART configuration to STM32CubeF4 1.28.3.
+- Final normal build after all source edits: `python -m platformio run -e desksense_hw11` PASS in 1.62 seconds (incremental check).
+- Host unit test (PowerShell): `$testExe = Join-Path $env:TEMP 'desksense_diagnostic_status_test.exe'`; `gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src\diagnostic_status.c tests\diagnostic_status_test.c -o $testExe`; `& $testExe` PASS; test output: `diagnostic_status: 13 checks passed`, including uint32 tick wraparound.
+- Clean target: `python -m platformio run -t clean -e desksense_hw11` PASS.
+- Final clean rebuild: `python -m platformio run -e desksense_hw11` PASS in 4.78 seconds; no compiler warnings in captured output.
+- Clean-rebuild PlatformIO report: RAM 17,308 / 131,072 bytes (13.2%); Flash 12,200 / 1,048,576 bytes (1.2%).
+
+ELF inspection
+- firmware.elf: 149,140 bytes; firmware.bin: 12,616 bytes.
+- ELF sections: .isr_vector 392, .text 11,540, .rodata 544, .ARM 8, init/fini arrays 8, .data 116, .bss 17,192, ._user_heap_stack 1,540 bytes.
+- PlatformIO RAM is .data + .bss = 17,308 bytes. The linker-reserved 1,540-byte C heap/MSP stack section is separate; combined static SRAM reservation is 18,848 bytes.
+- GNU `size`: text/data/bss = 12,484 / 124 / 18,732 bytes (decimal total 31,340 includes linker-reserved memory under its BSS classification).
+- ABI: Cortex-M4 Thumb-2, VFPv4-D16, hard-float VFP argument convention.
+- Exactly one definition each found for SVC_Handler, PendSV_Handler, SysTick_Handler, and TIM6_DAC_IRQHandler. FreeRTOS scheduler/task-create and HAL UART init/transmit symbols are present. No Arduino `setup`/`loop` symbols were found.
+- USART1_IRQHandler remains the framework weak default handler; UART uses bounded polling and does not enable an interrupt or DMA path.
+
+Runtime allocation estimates
+- Task A stack: 192 words = 768 bytes.
+- Task B stack: 384 words = 1,536 bytes; increased by 192 words / 768 bytes from the prior 192-word configuration for status formatting and bounded UART diagnostics.
+- Two application task stacks total 2,304 bytes; idle task stack is 128 words / 512 bytes, plus TCBs and allocator overhead.
+- FreeRTOS heap remains configured at 16,384 bytes. Actual remaining/minimum heap and stack high-water marks require hardware runtime measurements and are NOT TESTED.
+
+Implementation checks
+- Active-low LED pins are PF12 red and PF11 blue; both are preloaded OFF/high before configuring only those pins as outputs.
+- USART1 uses PA9/PA10 AF7, 115200 baud, 8 data bits, no parity, one stop bit, and no hardware flow control. The mapping is supported by the ST STM32F407 datasheet; physical wiring remains untested.
+- Task A toggles red every 250 ms. Task B toggles blue and emits one record every 1000 ms using `vTaskDelayUntil()`.
+- Diagnostic formatting and the unsigned 32-bit elapsed-tick helper are hardware-independent; host tests cover wraparound. UART messages are capped at 384 bytes with a 50 ms HAL timeout.
+- Failure paths keep UART silent and request red ON/blue OFF when GPIOF was initialized.
+
+Limitations
+- This evidence proves software compilation/linking and host formatter tests only. It does not prove board identity, pin wiring, oscillator startup, scheduler execution, UART output, LED polarity, or runtime heap/stack margins.
