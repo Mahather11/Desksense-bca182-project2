@@ -2,7 +2,7 @@
 
 **DeskSense: An IoT-Based Study Workspace Condition Monitoring and Control System Using STM32F407 and FreeRTOS**
 
-> **Development status: Phase 1 diagnostic foundation complete; project remains under development.** Step 1.9A validated a new user-provided boot-continuity capture with one startup banner and 120 consecutive one-second records through the 120-second runtime mark. The target build and 13 host checks pass. This closes only the diagnostic foundation; exact MCU and U8 markings, measured LED cadence, independent clock accuracy, sensors, Wi-Fi/MQTT, backend services, dashboards, and later full-system reliability remain unverified or unimplemented.
+> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated FreeRTOS sensing and the remaining Phase 2 peripherals are pending.
 
 ## Project overview
 
@@ -33,7 +33,7 @@ The intended data path is onboard sensors â†’ STM32 acquisition and processing â
 
 ## Current development status
 
-Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.9A capture contains one startup banner followed by 120 consecutive records at one-second intervals, ending at `rtTick=120000`; the prior capture remains preserved and its counts are historical. The `desksense_hw11` build and 13 host formatter/tick checks pass. Broader assignment requirements remain open: exact MCU marking, U8 identity and readings, independent clock accuracy, measured LED timing, other sensor/application behavior, and later full-system testing. Step 2.1 is complete; Step 2.2 remains pending.
+Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.9A capture contains one startup banner followed by 120 consecutive records at one-second intervals, ending at `rtTick=120000`; the prior capture remains preserved and its counts are historical. The `desksense_hw11` build and 13 host formatter/tick checks pass. Broader assignment requirements remain open: exact MCU marking, physical U8 identity and calibrated accuracy, independent clock accuracy, measured LED timing, other sensor/application behavior, and later full-system testing. Step 2.1C is complete for its defined address-probe scope. Step 2.2C passed for physical acquisition in the reported ready state. [Hardware verification report](verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
 ## Documentation
 
@@ -56,8 +56,8 @@ Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.
 
 1. The architect-reviewed user photographs report PCB marking HW: V1.1, but the MCU package marking is unreadable. The recovered Step 2.1 upload transcript records successful ST-LINK programming and verification; the older Phase 1 upload transcript remains unavailable.
 2. Full-system 30-minute reliability belongs to Phase 6 and is not a blocker to diagnostic-foundation closure.
-3. The first Phase 2 sensor milestone is resolving U8 AHT10/AHT21 identity and compatibility before driver selection.
-4. Phase 2 Step 2.1 software and address-only probe are complete; the user-provided serial capture reports one ACK at 0x38. U8 identity and Step 2.2 remain pending.
+3. Step 2.2C verified physical readings. A readable U8 marking or authoritative part record is still needed to resolve the AHT10/AHT21 discrepancy.
+4. The Step 2.1C capture reports one address ACK at 0x38. This does not identify U8; the new diagnostic still reports MODEL=UNCONFIRMED.
 
 
 
@@ -70,3 +70,7 @@ The software I2C protocol core and isolated address-only probe have been impleme
 - [Environmental sensor identity and software I2C design](documentation/ENVIRONMENTAL_SENSOR_DESIGN.md)
 - [Phase 2 Step 2.1 hardware test procedure](verification/PHASE2_STEP2.1_HARDWARE_TEST.md)
 - [Phase 2 Step 2.1 final report](verification/PHASE2_STEP2.1_FINAL_REPORT.md)
+- [Phase 2 Step 2.2 hardware test procedure](verification/PHASE2_STEP2.2_HARDWARE_TEST.md)
+- [Phase 2 Step 2.2 build/test evidence](verification/evidence/phase2-step2.2-environmental-driver-build.txt)
+
+- [Environmental sensor protocol comparison and candidate driver limits](documentation/ENVIRONMENTAL_SENSOR_DESIGN.md)

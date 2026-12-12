@@ -1,7 +1,7 @@
 # Environmental sensor identity and software I2C foundation
 
-**Milestone:** Phase 2, Step 2.1  
-**Status:** Software implementation and tests pass. User-provided serial evidence reports one physical address ACK at 0x38 through the configured PE0/PE1 probe. U8 model, measurements, electrical waveform, and measured bus timing remain unverified.
+**Milestone:** Phase 2, Step 2.2
+**Status** — Step 2.2C verified the candidate measurement path on the fitted board after a calibrated-ready status. The physical model, reference accuracy, bus waveform and actual bus frequency remain unverified. Initialization of an unready device is unsupported.
 
 ## Identity discrepancy
 
@@ -40,8 +40,8 @@ The original HAL-independent protocol core is in include/soft_i2c.h and src/soft
 - The configured clock-stretch limit is 1 ms; an in-flight bus transaction has a 5 ms overall limit. Failure to advance the timing source returns TIMER_UNAVAILABLE. No transaction disables interrupts.
 - Idle checking distinguishes a busy/stuck bus. Explicit recovery releases both lines, waits boundedly for SCL, then issues at most nine SCL pulses when SDA is held low. A STOP is generated if SDA releases; otherwise recovery returns BUS_STUCK with both pins released.
 - Results distinguish invalid arguments/state, bus busy, address NACK, data NACK, transaction timeout, clock-stretch timeout, bus stuck, and timer unavailable.
-- The synchronous core owns no mutex and is not safe for concurrent or ISR callers. The isolated probe is its only current caller. Future acquisition must use one bus-owner task or a caller-owned mutex held across the complete transaction; do not lock through the 75-80 ms sensor conversion wait. This PE0/PE1 bus is separate from future shared hardware I2C2.
-- No sensor conversion, CRC check, model selection, or final environmental sensor driver is implemented.
+- The synchronous core owns no mutex and is not safe for concurrent or ISR callers. The probe and environmental diagnostic each own the bus in their separate images. Future acquisition must use one bus-owner task or a caller-owned mutex held across the complete transaction; do not lock through the 75-80 ms sensor conversion wait. This PE0/PE1 bus is separate from future shared hardware I2C2.
+- The address probe performs no sensor conversion. The environmental diagnostic converts the six-byte frame without requesting optional CRC.
 
 ## Isolated address probe
 
@@ -57,3 +57,19 @@ The result explicitly says model=UNIDENTIFIED for both ACK and NACK. The saved u
 - ARM, DWT cycle counter knowledge article: https://support.arm.com/documentation/ka001406/1-0
 
 The source register records these references. Manufacturer documents are consulted as technical references only; the PDFs are not copied into this repository.
+
+## Phase 2 Step 2.2 candidate driver
+
+The isolated desksense_step2_env target uses the existing PE0/PE1 software-I2C core through an original sensor adapter. It prints PROTOCOL=AHT21_CANDIDATE MODEL=UNCONFIRMED; it does not identify U8 from address or status. This is a guarded diagnostic path, not a final model-qualified production driver.
+
+Protocol policy:
+
+- Wait at least 100 ms after startup, read the status byte at seven-bit address 0x38, and accept only an idle status with (status & 0x18) == 0x18, following the AHT21 V1.0 data sheet.
+- Send no reset or calibration/register initialization writes. If the readiness check fails, return INITIALIZATION_REQUIRED_UNSUPPORTED, print invalid values as NA, and retry the status check on the next two-second cycle.
+- For a ready candidate only, wait 10 ms, write the shared measurement trigger AC 33 00, wait 80 ms, and read at most five status/data frames with 10 ms between busy polls. Each I2C transaction is individually stopped before conversion waits.
+- Read a six-byte total frame: status plus five measurement bytes. The AHT21 data sheet describes CRC as optional; the cited AHT10 measurement sequence does not include a CRC byte. This implementation does not request or validate CRC.
+- Decode 20-bit raw humidity and temperature with the manufacturer formulas and accept only their documented common range of -40..85 C and 0..100 %RH. Invalid status, busy timeout, communication errors, wrong frame length, and out-of-range data never become zero-valued measurements.
+
+This gate intentionally may reject a valid but uncalibrated/otherwise unready sensor. The AHT10 V1.1 manual is internally inconsistent about its calibration bit (procedure says bit 3; status table labels bit 4) and gives an AHT10-specific initialization command. The AHT21 data sheet refers to vendor sample code for initialization register values without supplying those values in its procedure. Consequently, do not add initialization until U8 is identified and exact values are verified from an authoritative source for that part/revision.
+
+The diagnostic runs synchronously in main() and does not start the FreeRTOS scheduler or allocate tasks. It reuses the existing clock, HAL timebase, UART, LEDs, and software-I2C pin mapping; nominal reports are spaced two seconds apart. It is a separate PlatformIO environment, leaving desksense_hw11 and desksense_step2_probe configurations intact. The operator’s captures show the ready-state path succeeded after reset in both runs. Temperature and RH rose and fell in the response trial. Reference accuracy and controlled response time await separate measurement. [Step 2.2C hardware evidence](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)

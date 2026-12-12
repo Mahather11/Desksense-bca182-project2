@@ -1,4 +1,4 @@
-#if !defined(DESKSENSE_STEP2_PROBE_BUILD)
+#if !defined(DESKSENSE_STEP2_PROBE_BUILD) && !defined(DESKSENSE_STEP2_ENV_BUILD)
 #include <stdint.h>
 #include <stdio.h>
 

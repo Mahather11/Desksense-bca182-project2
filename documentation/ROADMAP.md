@@ -36,7 +36,7 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 - **Step 1.9 final review:** Completed documentation review, target build, host tests, and analysis of the earlier raw log.
 - **Step 1.9A final evidence validation:** The new capture passed startup-to-120-second diagnostic continuity; the current target build and 13 host checks were reproduced. Phase 1 is closed for the defined diagnostic-foundation scope only. See `verification/PHASE1_FINAL_REPORT.md`.
 - **Completion gate:** Diagnostic foundation is complete. Assignment-wide hardware/application requirements remain in the traceability matrix and later phase gates; unresolved physical facts are not promoted to implementation claims.
-- **Current status:** Phase 1 diagnostic foundation is complete. Architect-reviewed user photographs identify PCB revision HW: V1.1; MCU marking, independent clock/LED measurements, and broader application behavior remain unresolved. Phase 2 Step 2.1 software and address-only probe are complete; U8 identity and sensor measurements remain pending.
+- **Current status:** Phase 1 diagnostic foundation is complete. Architect-reviewed user photographs identify PCB revision HW: V1.1; MCU marking, independent clock/LED measurements, and broader application behavior remain unresolved. Phase 2 Step 2.1C probe scope is complete. Step 2.2C passed its isolated measurement scope. U8 identity remains open.
 
 ## Phase 2 — Onboard hardware integration
 
@@ -46,7 +46,7 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
   1. Resolve U8 identity before driver selection: schematic labels AHT21 while the assignment requires AHT10. Confirm the physical marking or other reliable model-specific evidence and protocol compatibility.
   2. Preserve connection facts for investigation: 7-bit address `0x38`, software I2C SCL `PE0`, SDA `PE1`. The shared address alone does not identify the model.
   3. Establish the STM32Cube HAL/LL build and verified FreeRTOS portable layer without Arduino.
-  4. Select and test a temperature/humidity driver only after model compatibility is confirmed; then bring up AP3216C light/proximity and ICM20608 acceleration/gyroscope.
+  4. Preserve the verified environmental measurement path. Keep model-specific initialization gated on part identity and authoritative protocol details. Prepare hardware I2C2 for the AP3216C and ICM20608 peripherals.
   5. Define and test a meaningful motion event.
   6. Integrate relevant onboard inputs, indicators, communications, and storage using source-verified mappings.
   7. Define local control behavior and priority.
@@ -130,3 +130,13 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 - **Expected deliverables:** D1 working prototype, D2 GitHub repository, D3 laboratory report, D4 photographs/screenshots, and D5 verification matrix.
 - **Verification:** Clean-clone reproducibility; requirement/rubric/deliverable audit; evidence and secret review.
 - **Completion gate:** All five deliverables are complete and reviewed; rubric total is confirmed as 100; human approves final submission.
+
+
+### Step 2.2C closed for isolated environmental acquisition
+
+- Added isolated `desksense_step2_env`, an original AHT candidate driver/software-I2C adapter, and host tests. It fails closed if the candidate ready mask is absent and sends no model-specific initialization writes.
+- Strict host suites pass 71 AHT checks, 48 software-I2C checks, and 13 diagnostic checks. Clean builds of `desksense_hw11`, `desksense_step2_probe`, and `desksense_step2_env` pass.
+- Both captures report calibrated readiness. Each post-reset sequence was contiguous and valid. U8 identity, electrical characterization and calibrated accuracy remain open. [Closure report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
+
+- **Reproducible Step 2.2 validation (2026-12-12):** Strict GCC host checks: 71 AHT + 48 software-I2C + 13 diagnostic passed. Clean target builds: desksense_hw11 17,308 B RAM / 12,200 B Flash; desksense_step2_probe 636 B / 11,324 B; desksense_step2_env 764 B / 12,824 B. The candidate is software-only and creates no FreeRTOS tasks. Evidence is in verification/evidence/phase2-step2.2-environmental-driver-build.txt.
+- **Next milestone** — Step 2.3 proposes a bounded I2C2 address probe on PF1/PF0 with host tests and shared-bus ownership. Implementation awaits authorization. [Step 2.3 proposal](PROJECT_HANDOFF.md)

@@ -1,0 +1,60 @@
+COMMAND: python -m platformio run -t clean -e desksense_hw11
+EXIT_CODE: 0
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+Removing .pio\build\desksense_hw11
+Done cleaning
+========================= [SUCCESS] Took 1.01 seconds =========================
+desksense_hw11  SUCCESS   00:00:01.009
+COMMAND: python -m platformio run -e desksense_hw11
+EXIT_CODE: 0
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= [SUCCESS] Took 4.97 seconds =========================
+desksense_hw11  SUCCESS   00:00:04.974
+
+COMMAND: python -m platformio run -t clean -e desksense_step2_probe
+EXIT_CODE: 0
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+Removing .pio\build\desksense_step2_probe
+Done cleaning
+========================= [SUCCESS] Took 1.21 seconds =========================
+desksense_step2_probe  SUCCESS   00:00:01.210
+COMMAND: python -m platformio run -e desksense_step2_probe
+EXIT_CODE: 0
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= [SUCCESS] Took 5.11 seconds =========================
+desksense_step2_probe  SUCCESS   00:00:05.108
+
+COMMAND: python -m platformio run -t clean -e desksense_step2_env
+EXIT_CODE: 0
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+Removing .pio\build\desksense_step2_env
+Done cleaning
+========================= [SUCCESS] Took 1.18 seconds =========================
+desksense_step2_env  SUCCESS   00:00:01.182
+COMMAND: python -m platformio run -e desksense_step2_env
+EXIT_CODE: 0
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= [SUCCESS] Took 4.91 seconds =========================
+desksense_step2_env  SUCCESS   00:00:04.914
+
+
+===== AHT candidate and regression host checks =====
+Date: 2026-12-12 (Asia/Manila)
+Scope: strict native host tests only; no board, serial, debugger, upload, reset, or physical I2C access.
+
+PowerShell: $ahtExe=Join-Path $env:TEMP 'desksense_aht_sensor_test.exe'; gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c src/aht_sensor.c src/aht_sensor_soft_i2c.c tests/aht_sensor_test.c -o $ahtExe; & $ahtExe
+Observed: aht_sensor: 71 checks passed; exit code 0.
+
+PowerShell: $softExe=Join-Path $env:TEMP 'desksense_step2_soft_i2c_test.exe'; gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c -o $softExe; & $softExe
+Observed: soft_i2c: 48 checks passed; exit code 0.
+
+PowerShell: $diagExe=Join-Path $env:TEMP 'desksense_diagnostic_status_test.exe'; gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c -o $diagExe; & $diagExe
+Observed: diagnostic_status: 13 checks passed; exit code 0.
+
+All three test executables completed with zero failures. Build summaries above show clean PlatformIO builds for desksense_hw11, desksense_step2_probe, and desksense_step2_env.

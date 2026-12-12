@@ -59,9 +59,17 @@ For each source or dependency added, record: name; manufacturer/project; exact m
 
 | Source | Version/revision | Official URL | Terms | Use and status |
 |---|---|---|---|---|
-| Aosong AHT10 Technical Manual | V1.1 | https://www.aosong.com/userfiles/files/media/aht10%E8%A7%84%E6%A0%BC%E4%B9%A6v1_1%EF%BC%8820191015%EF%BC%89.pdf | Manufacturer technical reference; document redistribution terms not assessed; not copied | Protocol comparison, address, timing, status, conversion, reset. Manual status table and read procedure conflict on calibration bit; driver selection remains blocked. |
-| Aosong AHT21 Data Sheet | V1.0, May 2021 | https://www.aosong.com/userfiles/files/media/Data%20Sheet%20AHT21.pdf | Manufacturer technical reference; document redistribution terms not assessed; not copied | Protocol comparison, address, startup, measurement, status, optional CRC, conversion. Does not provide enough register-init detail in the cited procedure to implement a driver safely. |
+| Aosong AHT10 Technical Manual | V1.1 | https://www.aosong.com/userfiles/files/media/aht10%E8%A7%84%E6%A0%BC%E4%B9%A6v1_1%EF%BC%8820191015%EF%BC%89.pdf | Manufacturer technical reference; document redistribution terms not assessed; not copied | Protocol comparison, address, timing, status, conversion, reset. Its calibration-bit inconsistency remains unresolved; Step 2.2 therefore does not apply AHT10-specific initialization. |
+| Aosong AHT21 Data Sheet | V1.0, May 2021 | https://www.aosong.com/userfiles/files/media/Data%20Sheet%20AHT21.pdf | Manufacturer technical reference; document redistribution terms not assessed; not copied | Candidate-ready mask, startup/measurement timing, six-byte response, optional CRC, and conversion. Its procedure references vendor sample code for unready-state register values; those values are intentionally not guessed. |
 | ST RM0090 Reference Manual | Revision UNVERIFIED | https://www.st.com/resource/en/reference_manual/rm0090-stm32f407-advanced-armbased-32bit-mcus-stmicroelectronics.pdf | ST technical reference; not copied | STM32F407 Cortex-M4/DWT cycle-counter reference for the bounded timer adapter. |
 | ARM DWT cycle counter article | Page version UNVERIFIED | https://support.arm.com/documentation/ka001406/1-0 | ARM technical reference; not copied | Supports elapsed-cycle timing using DWT CYCCNT on Cortex-M3/M4. |
 
 The Step 2.1 software I2C core and STM32 adapter are original project code, not a third-party library. No packages were installed and no framework sources were copied or modified.
+
+## Step 2.2 reference and implementation note
+
+| Source | Version/revision and access | Official URL | Terms and use | Relevance/limit |
+|---|---|---|---|---|
+| RT-Thread Studio STM32F407 Spark SDK environmental sensor example | Repository main branch, reviewed 2026-12-12; mutable branch, exact reviewed commit not established | https://github.com/RT-Thread-Studio/sdk-bsp-stm32f407-spark/tree/main/projects/03_driver_temp_humi | Project reference only; no source code copied | README describes an RT-Thread AHT10 package as compatible with AHT21 and notes the board example; this is not manufacturer identity evidence and does not replace exact U8 marking/BOM verification. |
+
+The Step 2.2 driver and its software-I2C adapter are original project code. The SDK example was consulted as contextual board evidence only. No external source code, sample program, PDF, or dependency was copied into the repository. Reference documents and board SDK were checked on 2026-12-12; the SDK link targets a floating main branch, so the precise revision cannot be reproduced from that URL alone.

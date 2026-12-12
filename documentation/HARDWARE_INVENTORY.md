@@ -18,7 +18,7 @@
 
 | Component | MCU peripheral / interface | GPIO mapping | Polarity / configuration | Shared resources | Proposed DeskSense application | Source page | Schematic status | Physical status | Known uncertainties | Planned test procedure |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Temperature/humidity sensor discrepancy | U8 labeled AHT21 in schematic; assignment requires AHT10 | Software I2C | SDA PE1; SCL PE0; address 0x38, 7-bit; pull-ups shown | Separate software I2C bus | Assignment-required temperature/humidity only after physical model/protocol compatibility is confirmed | 4 | SCHEMATIC-DOCUMENTED | User-provided probe capture reports one ACK at 0x38 through the configured PE0/PE1 bus; U8 marking is unreadable | Assignment AHT10 vs schematic U8 AHT21 remains unresolved. Address ACK does not identify model or establish measurement compatibility. | Obtain legible U8 marking or authoritative part record, then validate documented protocol and real measurements |
+| Temperature/humidity sensor discrepancy | U8 labeled AHT21 in schematic; assignment requires AHT10 | Software I2C | SDA PE1; SCL PE0; address 0x38, 7-bit; pull-ups shown | Separate software I2C bus | Assignment-required temperature/humidity only after physical model/protocol compatibility is confirmed | 4 | SCHEMATIC-DOCUMENTED | Address ACK in Step 2.1 and physical ready-state temperature/humidity acquisition in Step 2.2C | Physical part identity, accuracy, waveform and pull-up resistance remain unresolved | Obtain a legible U8 marking or authoritative board part record |
 | AP3216C | I2C2 | SCL PF1; SDA PF0; interrupt PG13 | Address 0x1E, 7-bit | I2C2 shared with ICM20608 and ES8388 | Light and proximity measurement | 4 | SCHEMATIC-DOCUMENTED | PHYSICAL-CONFIRMATION-PENDING | Interrupt use and sampling/calibration values remain to be tested | Controlled illumination/object changes; verify I2C, interrupt and repeatable readings |
 | ICM20608-G | I2C2 | SCL PF1; SDA PF0; interrupt PG12 | Address 0x68, 7-bit | I2C2 shared with AP3216C and ES8388 | Acceleration, gyroscope, meaningful motion event | 4 | SCHEMATIC-DOCUMENTED | PHYSICAL-CONFIRMATION-PENDING | Axis orientation, ranges, sample rate, calibration, and derived event policy require testing | Exercise stationary and controlled motion; verify axes and derived event |
 | ES8388 audio codec | I2C2, I2S3 | I2C address 0x10, 7-bit; MCK PC7; SCK PB3; SD PB5; extended SD PB4; WS PA15 | Digital audio I2C/I2S | I2C2 shared bus; I2S3 | Onboard microphone and audio output availability | 7 | SCHEMATIC-DOCUMENTED | PHYSICAL-CONFIRMATION-PENDING | Fitted audio implementation, microphone/output behavior, I2S route and assignment scope need physical confirmation | Verify I2C codec, fitted microphone/output, and one local audio path before scoped integration |
@@ -63,7 +63,7 @@
 
 ## Assignment-mandated fitted-sensor disposition
 
-- AHT10/AHT21: the assignment mandates AHT10, while U8 is labeled AHT21 on the schematic. The listed 7-bit address is 0x38 and software I2C is SCL PE0 / SDA PE1; that shared address does not identify the exact model. Do not select a driver until physical marking or reliable model-specific evidence and protocol compatibility are confirmed.
+- AHT10/AHT21 remains an open part-identification item. The assignment names AHT10 and schematic U8 is labeled AHT21. Physical acquisition passed for the calibrated-ready candidate path on PE0/PE1 at 0x38.
 - AP3216C and ICM20608-G are individually inventoried and require physical communication and controlled-change evidence.
 - ES8388 microphone/audio circuitry is fitted in the schematic. It is not silently excluded. DeskSense integration scope depends on physical verification and whether it qualifies as the assignment's all-fitted-sensors requirement. A conservative exclusion requires actual board/fitting evidence and a documented technical justification.
 ## Firmware resource reservations
@@ -80,3 +80,7 @@ The user reports visible red/blue LED operation and USART1 output through the CO
 ## Phase 2 Step 2.1 software disposition
 
 A project-owned software I2C protocol core and isolated address-only probe target only U8's schematic-documented PE0/PE1 bus and address 0x38. The user-provided serial capture reports one address ACK. Architect-reviewed user photographs report PCB HW: V1.1, but the agent did not inspect them and MCU/U8 markings remain unreadable. The ACK does not identify the sensor or establish measurements; no driver is selected.
+
+## Phase 2 Step 2.2 environmental sensor disposition
+
+Both operator captures report I2C initialization, bus idle, calibrated readiness and measured temperature and relative humidity. The environmental capture contained 53 consecutive valid post-banner records and the continuity capture contained 62. Model-specific initialization and measurement accuracy remain unverified. [Hardware report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)

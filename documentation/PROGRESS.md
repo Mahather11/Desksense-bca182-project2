@@ -1,14 +1,14 @@
 # Project progress
 
-**Current milestone:** Phase 2, Step 2.1 - environmental sensor identification and software I2C foundation.
-**Overall status:** Phase 1 diagnostic foundation PASS; Step 2.1 software PASS; user-provided hardware evidence reports a single address ACK at 0x38. Exact U8 identity, sensor measurements, and electrical bus characterization remain NOT TESTED; Step 2.1C is PASS for its defined software and address-probe scope; the recovered original upload transcript and serial probe capture are consistent. The new user-provided capture validates startup and 120 consecutive one-second diagnostic records through `rtTick=120000`; the target build and 13 host checks pass. This does not complete the broader assignment or DeskSense application.
-**Scope boundary:** This Step 2.1C review performed documentation and software validation only and did not access the board, USB device, COM port, or debugger, and did not flash the board. Hardware observations below are supplied by the user or project architect. Phase 2 is in progress; Step 2.1C is closed for its defined scope, while sensor identification/measurements remain open and Step 2.2 has not started.
+**Current milestone** — Phase 2 Step 2.2C passed. Step 2.3 hardware I2C2 foundation is proposed.
+**Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors.
+**Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
 ## Phase checklist
 
 - [x] **Phase 0 — Repository creation:** Existing Git repository, branch, remote, starter files, and clean baseline confirmed.
 - [x] **Phase 1 - Diagnostic foundation scope:** Steps 1.2B-1.9A documentation, build/host checks, and startup-to-120-second diagnostic capture are complete. This closure is limited to the diagnostic foundation; assignment-wide hardware/application requirements remain tracked in `PROJECT_REQUIREMENTS.md` and later phase gates.
-- [ ] **Phase 2 - Onboard hardware integration:** In progress; Step 2.1 software and address-only probe are complete. Exact sensor identity, sensor readings, and Step 2.2 remain pending.
+- [ ] **Phase 2 — Onboard hardware integration.** The address probe and isolated environmental measurement milestone are complete. I2C2 peripherals and integrated acquisition remain pending.
 - [ ] **Phase 3 — Wi-Fi and MQTT communication:** Not started.
 - [ ] **Phase 4 — Backend and InfluxDB logging:** Not started.
 - [ ] **Phase 5 — Grafana monitoring and control interface:** Not started.
@@ -53,9 +53,9 @@
 - The 30-minute integrated reliability requirement belongs to Phase 6 and is not a blocker to diagnostic-foundation closure.
 - Broader sensor, Wi-Fi/MQTT, backend, dashboard, and assignment acceptance criteria remain pending. No application behavior is claimed.
 
-## Phase 2 handoff (Step 2.1 complete; Step 2.2 pending)
+## Phase 2 handoff after Step 2.2C
 
-The first sensor milestone is to resolve U8 identity before selecting or implementing a driver. Preserve these facts: schematic U8 is labeled AHT21, the assignment requires AHT10, the listed 7-bit I2C address is `0x38`, and software I2C uses SCL `PE0` / SDA `PE1`. The shared address does not identify the exact sensor model. The user-provided serial capture reports one ACK at 0x38, but no sensor measurement was made. Confirm physical marking or reliable model-specific evidence and protocol compatibility before selecting a driver. The recovered original Step 2.1 upload transcript is cross-referenced in the final report; Step 2.2 requires separate authorization.
+The ready-state candidate acquired temperature and humidity at 0x38 over PE0/PE1 and resumed acquisition after the reported manual reset. The next proposed milestone addresses the separate PF1/PF0 hardware I2C2 bus.
 
 
 
@@ -76,3 +76,16 @@ The first sensor milestone is to resolve U8 identity before selecting or impleme
 - Reproduced on 2026-12-12: software I2C host checks 48/48; diagnostic host checks 13/13; `desksense_hw11` PASS at 17,308 RAM / 12,200 Flash; `desksense_step2_probe` PASS at 636 RAM / 11,324 Flash.
 - The saved probe file was preserved. No board, COM port, USB, debugger, or upload access occurred during this review. Step 2.1C acceptance status is PASS for the defined software/address-probe scope; sensor identity, measurements, and electrical/timing characterization remain NOT TESTED and outside that closure scope.
 - See `verification/PHASE2_STEP2.1_FINAL_REPORT.md` for the evidence review and Step 2.2 recommendation.
+
+## Phase 2 Step 2.2 implementation and software verification (before the hardware test)
+
+- Added an isolated candidate environmental diagnostic with a HAL-independent AHT sensor core and adapter over the existing software-I2C interface. The default diagnostic and address-probe environments remain separately selectable; no scheduler is started and no new FreeRTOS task or recurring allocation is introduced.
+- The candidate identifies itself as AHT21_CANDIDATE / MODEL=UNCONFIRMED. It reads only when the documented candidate calibrated-ready status passes, sends no initialization/reset writes, and reports NA on errors. Exact U8 identity remains unresolved.
+- Strict host verification on 2026-12-12: AHT driver/adapter 71 checks passed; existing software-I2C mock suite 48 checks passed; existing diagnostic suite 13 checks passed. Total: 132 checks, zero failures.
+- Clean PlatformIO rebuilds passed for desksense_hw11 (17,308 B RAM; 12,200 B flash), desksense_step2_probe (636 B RAM; 11,324 B flash), and desksense_step2_env (764 B RAM; 12,824 B flash). Candidate image adds 128 B reported static RAM and 1,500 B flash compared with the isolated probe image. It starts no FreeRTOS tasks, so it has no added runtime task-stack/heap consumption.
+- No compiler warning or error lines appeared in the captured build summaries. The whitespace check passes. Evidence: verification/evidence/phase2-step2.2-environmental-driver-build.txt.
+- No board, COM/USB, debugger, upload, reset, or flash access occurred. Physical identity, readiness, readings, bus waveform, and accuracy remain NOT TESTED. Manual procedure is verification/PHASE2_STEP2.2_HARDWARE_TEST.md. This closes software implementation/validation only; Phase 2 remains open and Step 2.3 is not authorized.
+
+## Step 2.2C closure
+
+The response capture has 53/53 valid post-reset records. Temperature and RH peaked together at sequence 18. The separate continuity run has 62/62 valid records over 121.896 seconds. The first interval was 1,896 ms and each later interval was 2,000 ms. Three builds and all 132 host checks passed during review. The original Step 2.2 upload transcript is unavailable. Phase 2 remains in progress.

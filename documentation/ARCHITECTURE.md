@@ -1,6 +1,6 @@
 # Proposed system architecture
 
-**Status:** Original system architecture proposal. The Step 1.7 diagnostic image was later reported run on the board; Step 1.9 reviewed its saved USART capture and reproduced the build/tests. This evidence covers only two periodic diagnostic tasks, LEDs, and UART. Sensors, application tasks, networking, and the proposed system remain unimplemented or unverified.
+**Status:** Original system architecture proposal. The Step 1.7 diagnostic image was later reported run on the board; Step 1.9 reviewed its saved USART capture and reproduced the build/tests. This evidence covers only two periodic diagnostic tasks, LEDs, and UART. Step 2.2C subsequently verified the isolated environmental sensor path. Integrated acquisition, networking and the end-to-end system remain pending.
 
 ## Design boundaries
 
@@ -213,7 +213,7 @@ flowchart LR
 ## Shared bus and peripheral design
 
 - **I2C2:** AP3216C `0x1E`, ICM20608-G `0x68`, and ES8388 `0x10` share PF0/PF1. A single mutex/owner must serialize transactions. Timeout and bus-recovery policy must be measured; sensor and audio tasks must not write I2C2 concurrently.
-- **Software I2C:** the temperature/humidity U8 bus PE0/PE1 is separate from I2C2 and has schematic pull-ups. A 7-bit address `0x38` is provisionally documented; physical model and address confirmation remain mandatory.
+- **Software I2C** uses PE0/PE1 for U8. The schematic shows pull-ups. Address 0x38 responded in the probe and produced environmental measurements in Step 2.2C. The fitted part number remains unresolved.
 - **SPI2:** RW007 and W25Q128 share PB13/PC2/PC3. PF10 and PB12 are separate chip-select owners and must remain mutually exclusive under a mutex. RW007 reset PG15 and busy PG11 need explicit lifecycle handling.
 - **RW007:** boot-selection and SPI multiplexing, firmware version, transport protocol, and timing remain unverified. No network driver implementation is authorized until these details are known.
 - **PA7:** LED-matrix SK6805 data may conflict with alternate peripheral use. The PA7 peripheral mode must be resolved explicitly before firmware initialization.
@@ -239,6 +239,12 @@ COM5 is user-reported as an ST-Link Virtual COM Port at USB VID:PID `0483:374B`.
 
 ## Phase 2 Step 2.1 software I2C foundation
 
-The current software implementation is a HAL-independent byte/condition state machine with a small STM32 GPIO adapter. Its present caller is the isolated one-shot address-probe image; the default Step 1 diagnostic firmware does not initialize or use the bus. The adapter selects GPIOE PE0/PE1 open-drain, no internal pulls, and releases both pins at initialization. It uses the Cortex-M4 DWT cycle counter after system-clock setup, with checked progress, wrap-safe unsigned deltas, short bounded delays, and bounded transaction/clock-stretch timeouts.
+The current software implementation is a HAL-independent byte/condition state machine with a small STM32 GPIO adapter. The isolated address-probe and environmental images each use it; the default Step 1 diagnostic firmware does not initialize or use the bus. The adapter selects GPIOE PE0/PE1 open-drain, no internal pulls, and releases both pins at initialization. It uses the Cortex-M4 DWT cycle counter after system-clock setup, with checked progress, wrap-safe unsigned deltas, short bounded delays, and bounded transaction/clock-stretch timeouts.
 
 Synchronous calls are not ISR-safe or internally serialized. Future use must have one bus owner or a caller-owned mutex held for one complete bus transaction, and must release it during the sensor conversion delay. Recovery is limited to nine SCL pulses and a STOP if SDA releases. The bus is separate from shared hardware I2C2. The nominal 100 kHz target, GPIO edge timing, electrical levels, and recovery behavior are not physically verified. See ENVIRONMENTAL_SENSOR_DESIGN.md.
+
+## Phase 2 Step 2.2 isolated environmental diagnostic
+
+The AHT candidate is deliberately isolated in the desksense_step2_env PlatformIO environment and separate main entry point. It reuses the existing GPIO software-I2C bus (PE0 SCL, PE1 SDA), HAL clock/timebase, diagnostic USART, and LED error indication. It is not wired into the planned application sensor task or system data flow. The diagnostic main runs synchronously and does not start the FreeRTOS scheduler, create a task, or add a bus mutex. The existing default diagnostic and address-probe environments remain separate. Model-specific initialization is withheld until U8 identity and exact authoritative protocol instructions are established; measurements are rejected rather than replaced with defaults when readiness or validation fails.
+
+The Step 2.2C captures verify output from this isolated path. Future MQTT telemetry can carry the two numeric measurements, validity, error, per-boot sequence and device uptime. An InfluxDB writer will need a wall-clock timestamp and boot/session context for reliable time series and gap detection. [Serial field definitions and hardware results](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)

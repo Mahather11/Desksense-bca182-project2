@@ -1,10 +1,12 @@
 # Verification matrix
 
-**Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 identification/readings and electrical bus characterization remain NOT TESTED. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
+**Step 2.2C status** — PASS for isolated environmental measurement, preliminary responsiveness, manual reset recovery and two-minute continuity. All 132 host checks and all three firmware builds passed during this review. [Final report](PHASE2_STEP2.2_FINAL_REPORT.md)
+
+**Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
 | Test ID | Requirement IDs | Verification area / procedure | Expected result | Observed result | Evidence path | Pass/fail status |
 |---|---|---|---|---|---|---|
-| VER-01 | REQ-21–REQ-22 | AHT10 individual hardware test: acquire temperature and humidity; record units, setup, and repeatability. | Both valid measurements are demonstrated from the real sensor and documented; no fabricated samples. | Not run | None | NOT TESTED |
+| VER-01 | REQ-21–REQ-22 | AHT10 individual hardware test: acquire temperature and humidity; record units, setup, and repeatability. | Both valid measurements are demonstrated from the real sensor and documented; no fabricated samples. | Temperature and humidity acquired on the fitted board, including 62 consecutive valid readings in the continuous run. Exact AHT10/AHT21 identity unresolved | [Step 2.2C](PHASE2_STEP2.2_FINAL_REPORT.md) | PASS for acquisition / PARTIAL for named-part verification |
 | VER-02 | REQ-21, REQ-23 | AP3216C individual hardware test: exercise light and proximity channels under controlled changes. | Both channels respond and are demonstrated with setup and limitations recorded. | Not run | None | NOT TESTED |
 | VER-03 | REQ-21, REQ-24 | ICM20608 hardware test: stationary and controlled motion; capture acceleration, angular rate, and derived event. | Raw measurements are shown and the documented motion event distinguishes tested conditions repeatably. | Not run | None | NOT TESTED |
 | VER-04 | REQ-20, REQ-26–REQ-27 | Inventory and fitted peripheral test for every component confirmed by board sources: buttons, LEDs/RGB, buzzer, LCD, matrix, IR receiver, Wi-Fi, RTC, Flash, microSD, and any additional module. | Each fitted/relevant item is identified, mapped from a verified source, and individually demonstrated or explicitly dispositioned with evidence. | Not run; fitted parts unverified | None | NOT TESTED |
@@ -49,7 +51,7 @@
 |---|---|---|---|---|---|---|
 | HW-01 | Actual board hardware revision | Inspect the fitted board markings and HW revision | Fitted revision and MCU identity match or are reconciled against HW1.1 | Architect reports user photographs show RT-Spark Spark-1 PCB marking HW: V1.1; MCU marking unreadable. Agent did not inspect photos. | User-provided photos, not stored | PARTIAL / USER-ARCHITECT-REPORTED |
 | HW-02 | MCU identification | Inspect MCU marking and debugger/system readout | STM32F407ZGT6 is physically identified | Not observed | None | NOT TESTED |
-| HW-03 | Fitted environmental sensor model | Inspect U8 marking and communicate on PE0/PE1 | Physical model is AHT10 or documented AHT21-compatible/other device | U8 marking unreadable; one address ACK at 0x38 does not identify model or validate measurements. | `verification/evidence/phase2-step2.1-hardware-probe.txt` | NOT TESTED |
+| HW-03 | Fitted environmental sensor model | Inspect U8 marking and communicate on PE0/PE1 | Physical model is AHT10 or documented AHT21-compatible/other device | U8 marking unreadable. Ready-state measurements succeeded over PE0/PE1 at 0x38. | [Step 2.2C](PHASE2_STEP2.2_FINAL_REPORT.md) | IDENTITY UNCONFIRMED |
 | HW-04 | Fitted component inventory | Compare board with schematic HW1.1 page 4 and complete inventory | Fitted modules and exclusions are confirmed with board photos | Not observed | None | NOT TESTED |
 | HW-05 | ST-LINK debugger detection | Connect board by USB with suitable programming interface; verify SWD communication with target MCU | ST-LINK V2.1/STM32F103CBT6 or exact alternatives are detected and SWD target communication succeeds | Recovered original terminal transcript records `upload_protocol = stlink`, programming finished, `Verified OK`, target reset, and SUCCESS. | `verification/evidence/phase2-step2.1-upload.txt` | PASS (RECOVERED USER TRANSCRIPT) |
 | HW-06 | Virtual serial port enumeration | Enumerate host serial ports after board/debugger connection | A documented virtual COM port is identified | Verified: COM5, STMicroelectronics STLink Virtual COM Port, VID:PID 0483:374B | User-provided PlatformIO `device list` terminal output | SOFTWARE-VERIFIED |
@@ -116,3 +118,17 @@ The defined diagnostic-foundation criteria pass. LED operation is user-reported;
 | Electrical/timing behavior | No independent pin continuity, pull-up, waveform, frequency, stretch, or hardware-recovery measurements. | NOT TESTED |
 
 The Step 2.1C acceptance package is **PASS for its defined software and physical address-probe scope**: the recovered upload transcript and serial probe capture are present and consistent. Sensor identity, sensor readings, and electrical/timing characterization remain NOT TESTED and are not implied by this closure.
+
+## Phase 2 Step 2.2 verification
+
+| Check ID | Procedure | Result | Status |
+|---|---|---|---|
+| VER-26 | Strict host compile and run of AHT driver/adapter tests, software-I2C mocks, and existing diagnostic tests | AHT suite 71/71; software-I2C suite 48/48; diagnostic suite 13/13. Total 132 checks, zero failures. | PASS — SOFTWARE |
+| VER-27 | Clean PlatformIO build of desksense_hw11, desksense_step2_probe, and desksense_step2_env | All passed for STM32F407ZGT6. RAM/Flash: 17,308/12,200 B; 636/11,324 B; 764/12,824 B respectively. Candidate delta from probe: +128 B RAM, +1,500 B Flash. | PASS — SOFTWARE |
+| VER-28 | Physical candidate measurement, reset recovery and preliminary continuous run | Bus initialized and idle, reported calibrated-ready without initialization write. Response 53/53 valid. Continuity 62/62 over 121.896 s, zero errors or missing records. Exact U8 identity and electrical characterization remain open. | PASS for defined Step 2.2C scope |
+
+| Check ID | Procedure | Result | Status |
+|---|---|---|---|
+| ENV-15 | Build the isolated AHT candidate target after cleaning its output directory | desksense_step2_env builds cleanly with the same STM32Cube/FreeRTOS platform manifest; reported use 764/131,072 B RAM and 12,824/1,048,576 B Flash. Scheduler is not started by this diagnostic. | SOFTWARE-VERIFIED |
+
+[Build and host-test evidence](evidence/phase2-step2.2-environmental-driver-build.txt) and [hardware results with capture hashes](PHASE2_STEP2.2_FINAL_REPORT.md) support Step 2.2 closure. VER-17 remains open for the later 30-minute integrated test.
