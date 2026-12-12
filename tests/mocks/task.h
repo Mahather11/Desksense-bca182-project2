@@ -3,6 +3,9 @@
 
 #include "FreeRTOS.h"
 
+void vTaskDelay(TickType_t ticks);
+void vTaskDelayUntil(TickType_t *last_wake, TickType_t period);
+
 #define taskSCHEDULER_NOT_STARTED 0
 #define taskSCHEDULER_RUNNING 1
 #define taskSCHEDULER_SUSPENDED 2

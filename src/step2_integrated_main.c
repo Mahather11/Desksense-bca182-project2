@@ -14,6 +14,7 @@
 #include "system_clock.h"
 #include "i2c2_bus_mutex.h"
 #include "sensor_snapshot_ipc.h"
+#include "environmental_task.h"
 
 enum {
     INTEGRATED_FAULT_NONE = 0U,
@@ -37,6 +38,7 @@ enum {
 #define INTEGRATED_HEALTH_PERIOD_MS 1000U
 
 static TaskHandle_t s_integrated_health_task;
+static TaskHandle_t s_environmental_task;
 static volatile uint32_t s_fault_code;
 static volatile uint32_t s_fault_line;
 static volatile uint32_t s_foundation_task_count;
@@ -77,6 +79,68 @@ static bool Integrated_Report(const char *format, ...)
     }
     return DiagnosticUart_Transmit((const uint8_t *)line,
                                    (uint16_t)length) == HAL_OK;
+}
+
+static const char *Integrated_EnvironmentalState(SensorSampleStatus status)
+{
+    switch (status) {
+    case SENSOR_SAMPLE_CURRENT:          return "CURRENT";
+    case SENSOR_SAMPLE_STALE:            return "STALE";
+    case SENSOR_SAMPLE_INVALID:          return "INVALID";
+    case SENSOR_SAMPLE_NEVER_SUCCESSFUL: return "NEVER_SUCCESSFUL";
+    }
+    return "INVALID";
+}
+
+static void Integrated_ScaledHundredths(char *value, size_t capacity, float reading)
+{
+    const long rounded = (long)(reading * 100.0f + (reading >= 0.0f ? 0.5f : -0.5f));
+    const unsigned long magnitude = (unsigned long)(rounded < 0 ? -rounded : rounded);
+    (void)snprintf(value, capacity, "%s%lu.%02lu", rounded < 0 ? "-" : "",
+                   magnitude / 100UL, magnitude % 100UL);
+}
+
+static bool Integrated_ReportEnvironmental(void)
+{
+    EnvironmentalSnapshot snapshot;
+    const SnapshotIpcResult result = SensorSnapshotIpc_PeekEnvironmental(&snapshot);
+    const unsigned long stack_bytes =
+        (unsigned long)uxTaskGetStackHighWaterMark(s_environmental_task) * sizeof(StackType_t);
+
+    if (result == SNAPSHOT_IPC_EMPTY) {
+        return Integrated_Report("env seq=NA state=EMPTY valid=0 age_ms=NA "
+                                 "temp_c=NA rh_pct=NA envStack=%luB\r\n", stack_bytes);
+    }
+    if (result != SNAPSHOT_IPC_OK) {
+        return false;
+    }
+
+    const uint32_t now = (uint32_t)xTaskGetTickCount();
+    const SensorSampleValidity validity = snapshot.meta.validity;
+    const SensorSampleStatus status =
+        SensorSnapshot_Status(validity, now, SENSOR_ENVIRONMENT_STALE_TICKS);
+    char age[11] = "NA";
+    char temperature[14] = "NA";
+    char humidity[14] = "NA";
+    if (validity.has_successful_sample) {
+        (void)snprintf(age, sizeof age, "%lu",
+                       (unsigned long)DiagnosticStatus_ElapsedTicks(now, validity.last_success_tick));
+    }
+    if (status == SENSOR_SAMPLE_CURRENT) {
+        Integrated_ScaledHundredths(temperature, sizeof temperature, snapshot.sample.temperature_celsius);
+        Integrated_ScaledHundredths(humidity, sizeof humidity, snapshot.sample.humidity_percent);
+    }
+
+    return Integrated_Report("env seq=%lu state=%s valid=%u age_ms=%s temp_c=%s rh_pct=%s "
+                             "error=%s comm=%lu failures=%lu misses=%lu skipped=%lu envStack=%luB\r\n",
+                             (unsigned long)snapshot.meta.sequence,
+                             Integrated_EnvironmentalState(status),
+                             (unsigned)(status == SENSOR_SAMPLE_CURRENT), age, temperature, humidity,
+                             AhtSensor_ResultName(snapshot.driver_error),
+                             (unsigned long)snapshot.meta.communication_errors,
+                             (unsigned long)snapshot.meta.acquisition_failures,
+                             (unsigned long)snapshot.meta.deadline_misses,
+                             (unsigned long)snapshot.meta.skipped_periods, stack_bytes);
 }
 
 static void Integrated_HealthTask(void *argument)
@@ -128,7 +192,8 @@ static void Integrated_HealthTask(void *argument)
         }
 
         if (DiagnosticUart_Transmit((const uint8_t *)record,
-                                    (uint16_t)record_length) != HAL_OK) {
+                                    (uint16_t)record_length) != HAL_OK ||
+            !Integrated_ReportEnvironmental()) {
             Integrated_Fail(INTEGRATED_FAULT_UART_TX);
         }
     }
@@ -179,7 +244,7 @@ int main(void)
     if (!Integrated_Report(
             "DeskSense PHASE2-6B INTEGRATED FOUNDATION "
             "MCU=STM32F407ZGT6 HAL=0x%08lX FreeRTOS=%s "
-            "HEAP=32768B MODE=FOUNDATION_ONLY\r\n",
+            "HEAP=32768B MODE=ENVIRONMENTAL ADDRESS=0x38 MODEL=UNCONFIRMED\r\n",
             (unsigned long)HAL_GetHalVersion(),
             tskKERNEL_VERSION_NUMBER)) {
         Integrated_Fail(INTEGRATED_FAULT_UART_TX);
@@ -204,6 +269,17 @@ int main(void)
         tskIDLE_PRIORITY + 1U,
         &s_integrated_health_task);
 
+    if (task_result != pdPASS) {
+        Integrated_Fail(INTEGRATED_FAULT_TASK_CREATE);
+    }
+
+    task_result = xTaskCreate(
+        EnvironmentalTask_Run,
+        "environmental",
+        ENVIRONMENTAL_TASK_STACK_WORDS,
+        NULL,
+        ENVIRONMENTAL_TASK_PRIORITY,
+        &s_environmental_task);
     if (task_result != pdPASS) {
         Integrated_Fail(INTEGRATED_FAULT_TASK_CREATE);
     }

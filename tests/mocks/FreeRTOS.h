@@ -17,6 +17,11 @@ typedef uint32_t TickType_t;
 #define pdPASS 1
 #endif
 
+/* Host tests model the integrated firmware's 1 kHz RTOS tick. */
+#define pdMS_TO_TICKS(ms) ((TickType_t)(ms))
+void Fake_ConfigAssert(void);
+#define configASSERT(condition) do { if (!(condition)) Fake_ConfigAssert(); } while (0)
+
 TickType_t xTaskGetTickCount(void);
 TaskHandle_t xTaskGetCurrentTaskHandle(void);
 int xTaskGetSchedulerState(void);

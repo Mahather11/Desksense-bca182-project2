@@ -7,7 +7,7 @@
 **Step 2.5E status** — SOFTWARE-VERIFIED and HARDWARE-EVIDENCE-PASS for the isolated diagnostic scope. The separate coldboot diagnostic is implemented and all eight builds pass. The project owner authorized buffered startup evidence; no instructor approval artifact is evidenced. Live startup capture remains the published alternative.
 **Step 2.5E hardware evidence** — Three cold captures supplied. Combined: 183 summaries, 1,812 valid samples, zero invalid/communication errors, six two-dump retrievals and 42 boot entries. The actual Capture C file differs from the previously supplied size/hash expectation and is preserved as-is.
 
-**Step 2.6E.1 status** — SOFTWARE-VERIFIED. The mutex passes ordinary contention to FreeRTOS with a bounded wait. Integrated startup and snapshot IPC are preserved. Hardware execution and contention remain unverified.
+**Step 2.6E.2 status** — SOFTWARE-VERIFIED. The integrated environmental task uses the existing AHT candidate driver and typed IPC. Integrated execution and hardware I2C2 contention remain unverified.
 
 **Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
@@ -242,3 +242,13 @@ python -m platformio run -e desksense_step2_icm20608_readable
 | VER-58 | Real scheduling, exclusive ownership, bounded timeout and priority inheritance | NOT TESTED. Use the [runtime contention procedure](../documentation/INTEGRATED_FIRMWARE_DESIGN.md#later-runtime-contention-verification) in an authorized hardware stage. |
 
 [Step 2.6E.1 evidence](../verification/evidence/phase2-step2.6e1-mutex-contention.txt)
+
+## Step 2.6E.2 environmental acquisition
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-59 | Environmental task, absolute scheduling and snapshot publication | PASS. 35 new assertions and 2,444 total. Host tests exercise the real driver with mocked bus transactions, delays and publication, including failed readiness, stale/invalid state, wrap and overruns. |
+| VER-60 | Nine-profile and clean integrated build | PASS. 33,428 B SRAM, 18,040 B flash. The environmental task, AHT driver and PE0/PE1 adapter are linked with the existing scheduler handlers and 32 KiB heap. Isolated images match baseline sizes. |
+| VER-61 | Integrated environmental acquisition on target | NOT TESTED. Measure release jitter, completion timing, stack/heap margin and serial behavior. Validate PE0/PE1 timing under preemption. |
+
+[Step 2.6E.2 verification evidence](../verification/evidence/phase2-step2.6e2-environmental-task-build.txt)

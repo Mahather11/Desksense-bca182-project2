@@ -33,6 +33,9 @@ The intended data path is onboard sensors → STM32 acquisition and processing �
 
 ## Current development status
 
+Step 2.6E.2 added the integrated environmental acquisition task on the independent PE0/PE1 software I2C bus. The candidate AHT driver publishes valid or invalid readings through the typed snapshot queue. All 2,444 host checks and nine builds passed. Integrated target operation remains unverified. [Step 2.6E.2 verification evidence](verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
+
+
 Step 2.6D added typed environmental, optical and motion snapshots and three latest-value queues. Freshness is checked at read time, optical channels retain separate last-success ticks, and per-consumer motion cursors acknowledge only successful reports. The integrated image retains its foundation health task. All 2,126 host assertions and nine builds passed, including a clean integrated build at 33,424 bytes SRAM and 13,336 bytes flash. [Snapshot design](documentation/INTEGRATED_FIRMWARE_DESIGN.md#step-26d-typed-snapshots-and-ipc) · [Step 2.6D build and host evidence](verification/evidence/phase2-step2.6d-snapshot-ipc-build.txt)
 
 

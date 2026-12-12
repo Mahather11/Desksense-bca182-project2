@@ -26,6 +26,7 @@ typedef enum {
 typedef struct {
     uint32_t sequence;
     uint32_t planned_tick;
+    uint32_t start_tick;
     uint32_t completion_tick;
     uint32_t communication_errors;
     uint32_t acquisition_failures;

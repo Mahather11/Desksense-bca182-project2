@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6E.1 mutex contention correction is software-verified. Step 2.6E.2 environmental acquisition is ready for separate authorization.
+**Current milestone** — Step 2.6E.2 environmental acquisition is software-verified. Integrated target validation and separately authorized Step 2.6E.3 work remain pending.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -146,3 +146,9 @@ Step 2.6D added typed environmental, optical and motion snapshots and three late
 ## Step 2.6E.1 mutex contention correction
 
 Confirmed fetched Step 2.6D baseline `8fca8a29cd5e63e3669637e7dc105d5c8f697c9f`, with all 2,126 host assertions and nine builds reproduced. The corrected acquire path sends another task's request to FreeRTOS with its bounded wait and reserves owner mismatch for an invalid release. ISR rejection precedes task critical sections, and positive waits require a running scheduler. Host regressions passed 333 mutex assertions and 2,409 total. All nine builds and the clean integrated build passed at baseline memory sizes. Integrated 32 KiB heap and snapshot IPC are preserved. Runtime contention and priority inheritance remain open. [Step 2.6E.1 evidence](../verification/evidence/phase2-step2.6e1-mutex-contention.txt)
+
+## Step 2.6E.2 environmental acquisition
+
+Reproduced the fetched Step 2.6E.1 baseline `5b833866d3ac16026b0e021c8ff183e585ff284d`. The integrated environmental task now polls the candidate at 0x38 over PE0/PE1 every 2,000 ms. Its waits block in FreeRTOS, and sensor failures publish invalid snapshots for the existing health task to observe. The absolute acquisition schedule skips expired releases after overruns. The integrated health task remains the single UART owner.
+
+The 2,409 baseline checks and 35 new task checks passed. All nine builds passed, including a clean integrated build at 33,428 B SRAM and 18,040 B flash. Actual integrated measurements, timing, heap and stack headroom and hardware contention still require target tests. [Step 2.6E.2 verification evidence](../verification/evidence/phase2-step2.6e2-environmental-task-build.txt)

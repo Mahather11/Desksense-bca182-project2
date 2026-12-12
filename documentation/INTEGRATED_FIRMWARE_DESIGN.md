@@ -1,6 +1,6 @@
 # Step 2.6 integrated firmware foundation
 
-**Status** — Step 2.6E.1 mutex contention and Step 2.6D snapshot IPC are software-verified. The integrated image creates the I2C2 mutex, three snapshot queues, and one foundation health task. Integrated execution remains unverified.
+**Status** — Step 2.6E.2 environmental acquisition is software-verified. The integrated image creates the I2C2 mutex, three snapshot queues, one foundation health task and one environmental task. Integrated execution remains unverified.
 
 ## Environment
 
@@ -27,7 +27,7 @@ ELF evidence confirms:
 - Existing `desksense_hw11`: `ucHeap` size `0x4000` = 16,384 bytes.
 - Integrated environment: `ucHeap` size `0x8000` = 32,768 bytes.
 
-The Step 2.6D build reports 33,424 bytes of PlatformIO SRAM usage. The reserved 32 KiB FreeRTOS heap is included in that figure. Task and queue allocations draw from that reservation at runtime.
+The Step 2.6E.2 build reports 33,428 bytes of PlatformIO SRAM usage. The reserved 32 KiB FreeRTOS heap is included in that figure. Task and queue allocations draw from that reservation at runtime.
 
 ## Implemented foundation
 
@@ -40,11 +40,11 @@ The integrated main performs:
 5. USART1 initialization.
 6. Startup identification banner.
 7. I2C2 mutex and three snapshot queue allocations.
-8. One foundation task creation.
+8. Foundation health and environmental task creation.
 9. Scheduler startup.
 10. One-second heap, stack, uptime, and fault health reporting.
 
-The foundation task is not a sensor acquisition task. It demonstrates task creation and reporting infrastructure only.
+The foundation task owns USART1 reporting. It peeks the environmental snapshot once per report cycle.
 
 Task allocation:
 
@@ -194,3 +194,27 @@ Run these checks only in a separately authorized runtime test. Use the same mute
 4. Repeat the handoff and timeout scenarios, requiring progress, matching ownership metadata and no deadlock. Compare time and memory margins with those needed for future real I2C2 transactions. The independent environmental sensor can be integrated separately.
 
 [FreeRTOS mutex API](https://github.com/FreeRTOS/FreeRTOS-Website-Content/blob/main/content/en-us/Documentation/02-Kernel/04-API-references/10-Semaphore-and-Mutexes/06-xSemaphoreCreateMutex.md) · [FreeRTOS semaphore take API](https://alpha.freertos.org/Documentation/02-Kernel/04-API-references/10-Semaphore-and-Mutexes/12-xSemaphoreTake)
+
+## Step 2.6E.2 environmental acquisition
+
+`EnvironmentalTask_Run` is created once at priority 2 with a 384-word stack. It is the sole integrated owner of the documented PE0/PE1 software I2C bus and reuses `SoftI2cStm32_Init`, the existing AHT adapter, the candidate AHT driver and the `0x38` calibrated-ready gate. It publishes environmental snapshots only. The foundation health task remains at its previous priority, stack and one-second period and is the only USART1 writer. The fitted AHT10/AHT21 model remains unconfirmed. [Environmental protocol and pin facts](ENVIRONMENTAL_SENSOR_DESIGN.md)
+
+Microsecond edge timing, open-drain signaling and cycle-based timeouts stay in the existing DWT adapter. The environmental task's millisecond callback blocks with `vTaskDelay(pdMS_TO_TICKS(ms) + 1)` for positive waits. At 1 kHz the extra tick preserves the driver's minimum wait across fractional tick phase. The driver uses that callback for power-up, measurement settle, conversion and bounded busy polls with the bus inactive. The isolated diagnostic still supplies its own HAL delay callback. HAL TIM6 is untouched. [FreeRTOS tick resolution](https://www.freertos.org/tick-resolution.html)
+
+The bit-banged transaction leaves interrupts enabled. Preemption can lengthen bus phases and consume time in the existing 1 ms stretch and 5 ms transaction checks. Those cycle limits are checked when execution resumes and do not promise a maximum wall-clock hold under preemption. Failure uses the existing byte-error/STOP cleanup. A stuck line, lost readiness or setup failure becomes an invalid snapshot. No new electrical recovery, reset, calibration write or indefinite retry is introduced. The task tries adapter setup only when unbound, checks readiness once per eligible release when uninitialized, and performs at most one driver read per release. A read may use the driver's five bounded polls. Transport failure forces a readiness recheck on the next release. Invalid data leaves the last-success tick intact. Task allocation failure uses the integrated fail-stop policy.
+
+The first attempt starts when the task is scheduled. Following attempts use the original 2,000 ms grid and `vTaskDelayUntil()`. The shared `periodic_acquisition.h` helpers record planned and actual start ticks, completion, release jitter, execution and response. A deadline miss means response exceeds the 2,000 tick period. At exact deadline the completed attempt meets its deadline. Releases at or before the scheduling decision are counted and skipped, including a release equal to completion. The task then waits on the next grid slot instead of draining missed releases. Delays after publication are accounted for before the next wait and carried into the next snapshot. Unsigned tick differences handle wrap within one tick cycle. Sequence advances once per attempt. The communication counter counts bus setup and transport failures. The acquisition-failure counter also includes readiness, busy and invalid-data failures. Environmental acquisition does not use hardware I2C2. [FreeRTOS absolute period API](https://freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/02-vTaskDelayUntil)
+
+The task publishes every completed attempt with the existing environmental latest-value queue, including never-successful and invalid snapshots. The health task peeks, samples the current tick after copying the snapshot, and applies the 6,000 ms freshness cutoff. It keeps the existing heap and health line and adds a bounded environmental line. Measurements appear only in `CURRENT` state. Failed, stale and empty readings show `NA` for values, with age also `NA` until the first success. The stack field is the environmental task's high-water reading in bytes.
+
+Illustrative environmental line from the existing health task:
+
+```text
+env seq=2 state=CURRENT valid=1 age_ms=720 temp_c=24.31 rh_pct=46.75 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=960B
+```
+
+The new `start_tick` expands the three typed queue payloads to 80, 108 and 124 bytes. The same startup queues are retained. The Cortex-M4F build requests a 1,536-byte environmental stack and an 84-byte TCB. With heap_4 headers and alignment, the environmental task is estimated to debit 1,640 B and the enlarged queue payloads add 16 B, for about 1,656 B more reserved-heap use than Step 2.6E.1. These are allocation estimates. No actual heap or stack headroom has been measured on the board.
+
+The host test runs the task loop and real AHT driver with mocked software-I2C transactions, ticks and snapshot publication. It covers successful reads, bounded readiness retries, bad frames, transport failures, stale and never-successful states, sequenced publication, wraparound, and skipped periods after acquisition and publication delays. Integrated SPI/network, AP3216C and ICM20608 production acquisition remain outside this step. Target verification still needs PE0/PE1 waveform and timing under preemption, measured task cadence and deadline margins, UART output, heap/stack headroom, and continued health reporting through sensor failures. [Step 2.6E.2 verification evidence](../verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
+
+The clean integrated build reports 33,428 B SRAM and 18,040 B flash. The integrated heap remains 32 KiB. All eight isolated images retain their baseline sizes. The complete host suite passed 2,444 assertions.
