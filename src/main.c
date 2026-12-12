@@ -1,3 +1,4 @@
+#if !defined(DESKSENSE_STEP2_PROBE_BUILD)
 #include <stdint.h>
 #include <stdio.h>
 
@@ -255,3 +256,5 @@ int main(void)
     vTaskStartScheduler();
     DeskSense_Stop(DESKSENSE_FAULT_SCHEDULER_RETURNED);
 }
+
+#endif /* !DESKSENSE_STEP2_PROBE_BUILD */

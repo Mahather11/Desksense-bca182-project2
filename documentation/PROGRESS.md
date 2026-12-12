@@ -1,14 +1,14 @@
 # Project progress
 
-**Current milestone:** Phase 1, Step 1.9A - final hardware evidence validation and diagnostic-scope closure.
-**Overall status:** PASS for the defined Phase 1 diagnostic foundation. The new user-provided capture validates startup and 120 consecutive one-second diagnostic records through `rtTick=120000`; the target build and 13 host checks pass. This does not complete the broader assignment or DeskSense application.
-**Scope boundary:** Documentation and software validation only. No board, USB device, COM port, debugger, upload, erase, reset, or flash operation was performed during this review. Phase 2 remains unstarted.
+**Current milestone:** Phase 2, Step 2.1 - environmental sensor identification and software I2C foundation.
+**Overall status:** Phase 1 diagnostic foundation PASS; Step 2.1 software PASS; user-provided hardware evidence reports a single address ACK at 0x38. Exact U8 identity, sensor measurements, and electrical bus characterization remain NOT TESTED; Step 2.1C is PASS for its defined software and address-probe scope; the recovered original upload transcript and serial probe capture are consistent. The new user-provided capture validates startup and 120 consecutive one-second diagnostic records through `rtTick=120000`; the target build and 13 host checks pass. This does not complete the broader assignment or DeskSense application.
+**Scope boundary:** This Step 2.1C review performed documentation and software validation only and did not access the board, USB device, COM port, or debugger, and did not flash the board. Hardware observations below are supplied by the user or project architect. Phase 2 is in progress; Step 2.1C is closed for its defined scope, while sensor identification/measurements remain open and Step 2.2 has not started.
 
 ## Phase checklist
 
 - [x] **Phase 0 — Repository creation:** Existing Git repository, branch, remote, starter files, and clean baseline confirmed.
 - [x] **Phase 1 - Diagnostic foundation scope:** Steps 1.2B-1.9A documentation, build/host checks, and startup-to-120-second diagnostic capture are complete. This closure is limited to the diagnostic foundation; assignment-wide hardware/application requirements remain tracked in `PROJECT_REQUIREMENTS.md` and later phase gates.
-- [ ] **Phase 2 - Onboard hardware integration:** Not started; no Phase 2 sensor/peripheral application integration.
+- [ ] **Phase 2 - Onboard hardware integration:** In progress; Step 2.1 software and address-only probe are complete. Exact sensor identity, sensor readings, and Step 2.2 remain pending.
 - [ ] **Phase 3 — Wi-Fi and MQTT communication:** Not started.
 - [ ] **Phase 4 — Backend and InfluxDB logging:** Not started.
 - [ ] **Phase 5 — Grafana monitoring and control interface:** Not started.
@@ -47,12 +47,32 @@
 
 ## Remaining evidence limits and later-phase work
 
-- Exact physical board revision and MCU package marking remain unconfirmed; the startup banner reports the configured target only.
-- The original firmware upload transcript remains unavailable. LED operation was observed by the user, but precise physical LED timing was not instrument-measured.
+- The PCB revision is reported as HW: V1.1 from architect-reviewed user photographs; the MCU package marking remains unreadable. The agent did not personally inspect the photographs.
+- The original Phase 1 firmware upload transcript remains unavailable. The recovered Step 2.1 probe upload transcript is documented separately. LED operation was observed by the user, but precise physical LED timing was not instrument-measured.
 - Clock source/status and bus frequencies are runtime-reported configuration values; independent oscillator accuracy was not measured.
 - The 30-minute integrated reliability requirement belongs to Phase 6 and is not a blocker to diagnostic-foundation closure.
 - Broader sensor, Wi-Fi/MQTT, backend, dashboard, and assignment acceptance criteria remain pending. No application behavior is claimed.
 
-## Phase 2 handoff (not started)
+## Phase 2 handoff (Step 2.1 complete; Step 2.2 pending)
 
-The first sensor milestone is to resolve U8 identity before selecting or implementing a driver. Preserve these facts: schematic U8 is labeled AHT21, the assignment requires AHT10, the listed 7-bit I2C address is `0x38`, and software I2C uses SCL `PE0` / SDA `PE1`. The shared address does not identify the exact sensor model. Confirm physical marking or other reliable model-specific evidence and protocol compatibility first. No driver was implemented in this review. Phase 2 requires separate authorization.
+The first sensor milestone is to resolve U8 identity before selecting or implementing a driver. Preserve these facts: schematic U8 is labeled AHT21, the assignment requires AHT10, the listed 7-bit I2C address is `0x38`, and software I2C uses SCL `PE0` / SDA `PE1`. The shared address does not identify the exact sensor model. The user-provided serial capture reports one ACK at 0x38, but no sensor measurement was made. Confirm physical marking or reliable model-specific evidence and protocol compatibility before selecting a driver. The recovered original Step 2.1 upload transcript is cross-referenced in the final report; Step 2.2 requires separate authorization.
+
+
+
+## Phase 2 Step 2.1 software implementation (historical, before hardware probe)
+
+- Reproduced the original baseline before edits: desksense_hw11 build passed at 17,308 bytes RAM and 12,200 bytes Flash; the existing diagnostic suite passed 13 checks.
+- Added an original HAL-independent software I2C core, PE0/PE1 STM32 open-drain adapter, DWT timing checks, bounded timeout and recovery reporting, mock tests, and a separately gated one-shot 0x38 probe build.
+- The native software I2C suite passes 48 checks; the existing diagnostic suite still passes 13 checks. Final initial/clean builds and memory figures are recorded in verification/evidence/phase2-step2.1-soft-i2c-build.txt.
+- Consulted Aosong AHT10 Technical Manual V1.1 and AHT21 Data Sheet V1.0 (May 2021). Both list 0x38, so ACK cannot distinguish models. Their initialization/power-up/CRC details differ; AHT10's cited manual also conflicts on calibration bit number. No model-specific sensor driver was selected.
+- No COM port, board, upload, reset, debugger, or physical bus was accessed. Phase 2 remains in progress; Step 2.2 and sensor-driver implementation are not started.
+
+## Phase 2 Step 2.1C hardware evidence review
+
+- User-provided serial evidence reports `I2C_INIT=OK`, `I2C_IDLE=OK`, and one `PROBE address=0x38 ACK model=UNIDENTIFIED` through the probe configured for PE0/PE1. This is address-level communication only.
+- Project architect reports that user-provided photographs show an RT-Spark Spark-1 PCB marked `HW: V1.1`, the literal additional marking `24/23`, `www.rt-thread.org`, and an installed RW007. The photographs are not in the repository and were not personally inspected; no date is inferred from `24/23`.
+- The MCU package and U8 markings remain unreadable. The assignment AHT10 versus schematic AHT21 discrepancy is unresolved; no sensor driver or reading was implemented.
+- The recovered original `verification/evidence/phase2-step2.1-upload.txt` records ST-LINK programming and verification, including `Verified OK`; it is identified as recovered terminal output, not a new upload.
+- Reproduced on 2026-12-12: software I2C host checks 48/48; diagnostic host checks 13/13; `desksense_hw11` PASS at 17,308 RAM / 12,200 Flash; `desksense_step2_probe` PASS at 636 RAM / 11,324 Flash.
+- The saved probe file was preserved. No board, COM port, USB, debugger, or upload access occurred during this review. Step 2.1C acceptance status is PASS for the defined software/address-probe scope; sensor identity, measurements, and electrical/timing characterization remain NOT TESTED and outside that closure scope.
+- See `verification/PHASE2_STEP2.1_FINAL_REPORT.md` for the evidence review and Step 2.2 recommendation.

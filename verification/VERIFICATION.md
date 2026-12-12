@@ -1,6 +1,6 @@
 # Verification matrix
 
-**Status:** PASS for the defined Phase 1 diagnostic-foundation scope after Step 1.9A: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
+**Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 identification/readings and electrical bus characterization remain NOT TESTED. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
 | Test ID | Requirement IDs | Verification area / procedure | Expected result | Observed result | Evidence path | Pass/fail status |
 |---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@
 | VER-16 | REQ-38–REQ-39, REQ-70 | Network disconnection and recovery: interrupt Wi-Fi/broker path, observe local operation, restore network. | Safe local behavior continues where designed; offline status is explicit; MQTT subscriptions/telemetry recover and data gaps are disclosed. | Not run | None | NOT TESTED |
 | VER-17 | REQ-71 | Continuous operation: run integrated hardware continuously for at least 30 minutes with timestamps and health/output logging. | At least 30 continuous minutes are evidenced; resets, anomalies, and missing data are reported. | Not run | None | NOT TESTED |
 | VER-18 | REQ-74–REQ-75 | Command-response latency: conduct at least 10 measured trials using a documented start/stop definition and timing source. | At least 10 valid measurements are retained; minimum, median, and maximum are calculated and reported with units. | Not run | None | NOT TESTED |
-| VER-19 | REQ-76 | Actual hardware evidence review: inspect dated photos/logs/screenshots and associated procedure. | Evidence is from the real target/system, traceable to test IDs, and contains no simulated claims presented as hardware results. | Step 1.8 UART capture reviewed; upload and LED observations are user-reported; physical board-marking photo and original upload transcript are absent. | `verification/PHASE1_FINAL_REPORT.md` | PARTIAL |
+| VER-19 | REQ-76 | Actual hardware evidence review: inspect dated photos/logs/screenshots and associated procedure. | Evidence is from the real target/system, traceable to test IDs, and contains no simulated claims presented as hardware results. | Phase 1 original upload transcript and LED timing remain unavailable; Step 2.1 recovered upload transcript and probe capture are present. Board-photo review remains architect-reported; images are not stored. | `verification/PHASE1_FINAL_REPORT.md`; `verification/PHASE2_STEP2.1_FINAL_REPORT.md` | PARTIAL (overall-system evidence) |
 | VER-20 | REQ-16, REQ-77–REQ-79 | Clean-clone reproducibility: clone repository on a clean environment and follow documented setup without secret files. | Documented dependencies/configuration reproduce the authorized build/setup; no credentials are required from the repository. | Not run | None | NOT TESTED |
 | VER-21 | D1, REQ-01, REQ-76 | Working-prototype evidence: demonstrate logging, monitoring, and controlling together on the actual board. | All three core capabilities operate end-to-end on the assigned board. | Not run | None | NOT TESTED |
 | VER-22 | D2, REQ-16, REQ-77–REQ-79 | Repository deliverable: clean-clone review and credential/security scan. | Repository contains configuration, firmware path, ingestion service, instructions, evidence, and commit history without secrets/generated clutter. | Not run | None | NOT TESTED |
@@ -40,21 +40,21 @@
 
 ## Unresolved verification inputs
 
-- Exact board revision, fitted modules, buses, pins, and safe states: blocked on official board sources and physical inspection.
+- PCB revision HW: V1.1 is reported from architect-reviewed user photographs; exact MCU/U8 markings, bus waveform, pull-up values, sensor readings, and safe states remain unverified.
 - Timing budgets, command schema, authorization model, motion-event threshold, and local-control priority: design decisions pending review.
 
 ## Step 1.3 physical hardware verification checklist
 
 | Check ID | Verification area | Test condition | Expected result | Observed result | Evidence path | Status |
 |---|---|---|---|---|---|---|
-| HW-01 | Actual board hardware revision | Inspect the fitted board markings and HW revision | Fitted revision and MCU identity match or are reconciled against HW1.1 | Not observed | None | NOT TESTED |
+| HW-01 | Actual board hardware revision | Inspect the fitted board markings and HW revision | Fitted revision and MCU identity match or are reconciled against HW1.1 | Architect reports user photographs show RT-Spark Spark-1 PCB marking HW: V1.1; MCU marking unreadable. Agent did not inspect photos. | User-provided photos, not stored | PARTIAL / USER-ARCHITECT-REPORTED |
 | HW-02 | MCU identification | Inspect MCU marking and debugger/system readout | STM32F407ZGT6 is physically identified | Not observed | None | NOT TESTED |
-| HW-03 | Fitted environmental sensor model | Inspect U8 marking and communicate on PE0/PE1 | Physical model is AHT10 or documented AHT21-compatible/other device | Not observed | None | NOT TESTED |
+| HW-03 | Fitted environmental sensor model | Inspect U8 marking and communicate on PE0/PE1 | Physical model is AHT10 or documented AHT21-compatible/other device | U8 marking unreadable; one address ACK at 0x38 does not identify model or validate measurements. | `verification/evidence/phase2-step2.1-hardware-probe.txt` | NOT TESTED |
 | HW-04 | Fitted component inventory | Compare board with schematic HW1.1 page 4 and complete inventory | Fitted modules and exclusions are confirmed with board photos | Not observed | None | NOT TESTED |
-| HW-05 | ST-LINK debugger detection | Connect board by USB with suitable programming interface; verify SWD communication with target MCU | ST-LINK V2.1/STM32F103CBT6 or exact alternatives are detected and SWD target communication succeeds | User reports ST-LINK operation and COM5; serial capture separately demonstrates runtime. Original SWD/upload transcript and physical debugger markings are absent. | User report and `verification/PHASE1_FINAL_REPORT.md` | PARTIAL / USER-REPORTED |
+| HW-05 | ST-LINK debugger detection | Connect board by USB with suitable programming interface; verify SWD communication with target MCU | ST-LINK V2.1/STM32F103CBT6 or exact alternatives are detected and SWD target communication succeeds | Recovered original terminal transcript records `upload_protocol = stlink`, programming finished, `Verified OK`, target reset, and SUCCESS. | `verification/evidence/phase2-step2.1-upload.txt` | PASS (RECOVERED USER TRANSCRIPT) |
 | HW-06 | Virtual serial port enumeration | Enumerate host serial ports after board/debugger connection | A documented virtual COM port is identified | Verified: COM5, STMicroelectronics STLink Virtual COM Port, VID:PID 0483:374B | User-provided PlatformIO `device list` terminal output | SOFTWARE-VERIFIED |
 | HW-07 | Hardware pin mapping confirmation | Compare board-level measurements/source evidence with PIN_MAPPING.md | Confirmed pins match or discrepancies are recorded | Not observed | None | NOT TESTED |
-| HW-08 | Software I2C environmental sensor | Probe PE0/PE1 and address 0x38 only if electrical setup is safe | Fitted device responds and model/data behavior is identified | Not observed | None | NOT TESTED |
+| HW-08 | Software I2C address probe | Run the one-shot 0x38 probe on configured PE0/PE1 | Address responds; sensor model/data behavior requires separate evidence | Serial reports `I2C_INIT=OK`, `I2C_IDLE=OK`, and one `0x38 ACK model=UNIDENTIFIED`. | `verification/evidence/phase2-step2.1-hardware-probe.txt` | LIMITED PASS (ADDRESS ONLY) |
 | HW-09 | I2C2 AP3216C | Probe PF0/PF1 and address 0x1E | Device is fitted and communicates with repeatable light/proximity data | Not observed | None | NOT TESTED |
 | HW-10 | I2C2 ICM20608-G | Probe PF0/PF1 and address 0x68 | Device is fitted and communicates with identifiable axes | Not observed | None | NOT TESTED |
 | HW-11 | I2C2 ES8388/audio | Probe PF0/PF1 and address 0x10; identify fitted microphone/output | Codec fitting and a safe test path are confirmed | Not observed | None | NOT TESTED |
@@ -85,11 +85,34 @@
 | ENV-05 | RT-Spark board manifest | Search local PlatformIO boards and manifests | No RT-Spark/Spark-1 manifest found | `python -m platformio boards stm32f407` and local board directory | NOT TESTED AS TARGET-COMPATIBLE |
 | ENV-06 | STM32CubeF407 support | Inspect CMSIS, startup, HAL, RCC, GPIO, UART, I2C, SPI, SD, and linker assets | Required device/startup/HAL/linker assets are locally present; project-owned 8 MHz HSE override and HAL configuration are active | Local package paths | SOFTWARE-VERIFIED |
 | ENV-07 | FreeRTOS availability and integration | Inspect bundled middleware/port and build the project-selected configuration | Kernel and correct port are selected, version/license recorded, and project build succeeds | Bundled V10.3.1 GCC ARM_CM4F sources compile; limited diagnostic runtime is supported by Step 1.8 capture; application-task behavior is unverified. | `documentation/FREERTOS_DESIGN.md` | SOFTWARE-VERIFIED + LIMITED DIAGNOSTIC RUNTIME |
-| ENV-08 | ST-LINK detection | Run Windows PnP and PlatformIO device-list inspection | COM5 VCP is verified; SWD target communication is separately evidenced | User reports COM5 ST-Link Virtual COM Port, VID:PID 0483:374B and diagnostic operation; original SWD/upload transcript is absent. | User report and `verification/PHASE1_FINAL_REPORT.md` | PARTIAL / USER-REPORTED |
+| ENV-08 | ST-LINK detection | Run Windows PnP and PlatformIO device-list inspection | COM5 VCP is verified; SWD target communication is separately evidenced | Phase 1 original transcript remains unavailable; recovered Step 2.1 upload transcript records successful ST-LINK programming/verification. No fresh device enumeration was performed in this review. | `verification/evidence/phase2-step2.1-upload.txt`; `verification/PHASE1_FINAL_REPORT.md` | STEP 2.1 PASS; PHASE 1 ORIGINAL TRANSCRIPT UNAVAILABLE |
 | ENV-09 | Serial-port detection | Run PlatformIO and OS/pySerial port enumeration | COM5 is available; port ownership/execution remain pending | COM5, 0483:374B, STMicroelectronics STLink Virtual COM Port | User-provided `python -m platformio device list` output | SOFTWARE-VERIFIED |
 
 ## Step 1.9A final-review summary
 
 The new continuity capture is analyzed separately from the earlier capture. It contains one startup banner and 120 consecutive post-banner records from `rtTick=1000` to `120000`, with no missing one-second intervals. The final record is at 120 seconds after startup; 119 seconds elapse between the first and last samples. The previous capture remains preserved at `verification/phase1-step1.8-hardware-serial.txt`; the requested copy at `verification/evidence/phase1-step1.8-hardware-serial.txt` is missing. The old capture's 368-record count is not reused as the new test result.
 
-The defined diagnostic-foundation criteria pass. LED operation is user-reported; physical cadence was not instrument-measured. Board/MCU markings and original upload transcript remain unavailable. Clock values are firmware-reported; frequency accuracy was not independently measured. Full-system 30-minute reliability belongs to Phase 6 and remains NOT TESTED, not a blocker to this diagnostic-scope closure. Broader assignment requirements remain tracked in `documentation/PROJECT_REQUIREMENTS.md`.
+The defined diagnostic-foundation criteria pass. LED operation is user-reported; physical cadence was not instrument-measured. Board/MCU markings and the Phase 1 original upload transcript remain unavailable. Clock values are firmware-reported; frequency accuracy was not independently measured. Full-system 30-minute reliability belongs to Phase 6 and remains NOT TESTED, not a blocker to this diagnostic-scope closure. Broader assignment requirements remain tracked in `documentation/PROJECT_REQUIREMENTS.md`.
+
+
+## Phase 2 Step 2.1 software verification
+
+| Check | Procedure | Result | Status |
+|---|---|---|---|
+| Native I2C protocol tests | gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c; execute the produced test | 48 mock checks cover address conversion, ACK/NACK, START/STOP, repeated START, byte order, timeout, wraparound, busy/stuck bus and bounded recovery. Mock only. | SOFTWARE-VERIFIED |
+| Existing diagnostic host checks | Follow the Phase 1 documented GCC command | 13 checks passed after additions. | SOFTWARE-VERIFIED |
+| Default firmware build | python -m platformio run -e desksense_hw11 and a clean rebuild | Passed; unchanged PlatformIO memory report: RAM 17,308/131,072 bytes; Flash 12,200/1,048,576 bytes. | SOFTWARE-VERIFIED |
+| Isolated probe build/upload | python -m platformio run -e desksense_step2_probe; inspect recovered upload transcript | Build and ST-LINK upload verification succeeded; no new upload performed during this review. | SOFTWARE + USER-RECOVERED HARDWARE EVIDENCE |
+| Address-level probe response | Inspect the saved probe capture for initialization, idle check, and address ACK | I2C_INIT=OK; I2C_IDLE=OK; one 0x38 ACK. Exact U8 model/readings remain unverified. | LIMITED HARDWARE PASS |
+
+## Phase 2 Step 2.1C evidence review
+
+| Check | Evidence and result | Status |
+|---|---|---|
+| PCB revision | Architect reports user photographs show RT-Spark Spark-1, PCB `HW: V1.1`; MCU marking unreadable. Images are not in repository and were not inspected by this agent. | USER/ARCHITECT-REPORTED |
+| Probe-image upload | Recovered original transcript records ST-LINK programming, `Verified OK`, target reset, and SUCCESS. | PASS (RECOVERED ORIGINAL OUTPUT) |
+| Probe execution | Saved serial capture shows configured PLL/SYSCLK/HCLK, `I2C_INIT=OK`, `I2C_IDLE=OK`, and one 0x38 ACK. | LIMITED HARDWARE PASS |
+| Sensor identity/readings | U8 marking unreadable; no model-specific command or temperature/humidity reading. | NOT TESTED |
+| Electrical/timing behavior | No independent pin continuity, pull-up, waveform, frequency, stretch, or hardware-recovery measurements. | NOT TESTED |
+
+The Step 2.1C acceptance package is **PASS for its defined software and physical address-probe scope**: the recovered upload transcript and serial probe capture are present and consistent. Sensor identity, sensor readings, and electrical/timing characterization remain NOT TESTED and are not implied by this closure.

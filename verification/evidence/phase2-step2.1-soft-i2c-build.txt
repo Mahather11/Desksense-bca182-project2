@@ -1,0 +1,330 @@
+DeskSense Phase 2 Step 2.1 software validation evidence
+Date: 2026-12-12 (Asia/Manila)
+Scope: host tests and target compilation only; no board, USB, serial, debugger, upload, reset, or physical I2C access.
+
+
+===== Soft I2C mock test compile =====
+Exit code: 0
+
+===== Soft I2C mock test =====
+soft_i2c: 48 checks passed
+Exit code: 0
+
+===== Existing diagnostic test compile =====
+Exit code: 0
+
+===== Existing diagnostic test =====
+diagnostic_status: 13 checks passed
+Exit code: 0
+
+===== Clean desksense_hw11 build directory =====
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+FreeRTOS: Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files
+Removing .pio\build\desksense_hw11
+Done cleaning
+========================= [SUCCESS] Took 1.13 seconds =========================
+
+Environment     Status    Duration
+--------------  --------  ------------
+desksense_hw11  SUCCESS   00:00:01.129
+========================= 1 succeeded in 00:00:01.129 =========================
+Exit code: 0
+
+===== Clean desksense_hw11 firmware build =====
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+FreeRTOS: Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/desksense_rtspark_hw11.html
+PLATFORM: ST STM32 (20.0.0) > DeskSense RT-Spark HW1.1
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 0 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\desksense_hw11\FreeRTOSKernel\list.o
+Compiling .pio\build\desksense_hw11\FreeRTOSKernel\portable\GCC\ARM_CM4F\port.o
+Compiling .pio\build\desksense_hw11\FreeRTOSKernel\portable\MemMang\heap_4.o
+Compiling .pio\build\desksense_hw11\FreeRTOSKernel\queue.o
+Compiling .pio\build\desksense_hw11\FreeRTOSKernel\tasks.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_adc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_adc_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_can.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_cec.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_cortex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_crc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_cryp.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_cryp_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dac.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dac_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dcmi.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dcmi_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dfsdm.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dma.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dma2d.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dma_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_dsi.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_eth.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_exti.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_flash.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_flash_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_flash_ramfunc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_fmpi2c.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_fmpi2c_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_fmpsmbus.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_fmpsmbus_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_gpio.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_hash.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_hash_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_hcd.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_i2c.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_i2c_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_i2s.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_i2s_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_irda.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_iwdg.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_lptim.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_ltdc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_ltdc_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_mmc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_nand.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_nor.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_pccard.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_pcd.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_pcd_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_pwr.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_pwr_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_qspi.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_rcc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_rcc_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_rng.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_rtc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_rtc_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_sai.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_sai_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_sd.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_sdram.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_smartcard.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_smbus.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_spdifrx.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_spi.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_sram.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_tim.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_tim_ex.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_uart.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_usart.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_hal_wwdg.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_adc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_crc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_dac.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_dma.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_dma2d.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_exti.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_fmc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_fmpi2c.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_fsmc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_gpio.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_i2c.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_lptim.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_pwr.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_rcc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_rng.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_rtc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_sdmmc.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_spi.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_tim.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_usart.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_usb.o
+Compiling .pio\build\desksense_hw11\FrameworkHALDriver\Src\stm32f4xx_ll_utils.o
+Compiling .pio\build\desksense_hw11\src\board_led.o
+Compiling .pio\build\desksense_hw11\src\diagnostic_status.o
+Compiling .pio\build\desksense_hw11\src\diagnostic_uart.o
+Compiling .pio\build\desksense_hw11\src\hal_timebase_tim.o
+Compiling .pio\build\desksense_hw11\src\main.o
+Compiling .pio\build\desksense_hw11\src\soft_i2c.o
+Compiling .pio\build\desksense_hw11\src\soft_i2c_probe_main.o
+Compiling .pio\build\desksense_hw11\src\soft_i2c_stm32.o
+Compiling .pio\build\desksense_hw11\src\system_clock.o
+Compiling .pio\build\desksense_hw11\FrameworkCMSISDevice\gcc\startup_stm32f407xx.o
+Compiling .pio\build\desksense_hw11\FrameworkCMSISDevice\system_stm32f4xx.o
+Archiving .pio\build\desksense_hw11\libFrameworkCMSISDevice.a
+Indexing .pio\build\desksense_hw11\libFrameworkCMSISDevice.a
+Linking .pio\build\desksense_hw11\firmware.elf
+Checking size .pio\build\desksense_hw11\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+Building .pio\build\desksense_hw11\firmware.bin
+========================= [SUCCESS] Took 5.10 seconds =========================
+
+Environment     Status    Duration
+--------------  --------  ------------
+desksense_hw11  SUCCESS   00:00:05.099
+========================= 1 succeeded in 00:00:05.099 =========================
+Exit code: 0
+
+===== Clean desksense_step2_probe build directory =====
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+FreeRTOS: Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files
+Removing .pio\build\desksense_step2_probe
+Done cleaning
+========================= [SUCCESS] Took 1.30 seconds =========================
+
+Environment            Status    Duration
+---------------------  --------  ------------
+desksense_step2_probe  SUCCESS   00:00:01.296
+========================= 1 succeeded in 00:00:01.296 =========================
+Exit code: 0
+
+===== Clean desksense_step2_probe firmware build =====
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+FreeRTOS: Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/desksense_rtspark_hw11.html
+PLATFORM: ST STM32 (20.0.0) > DeskSense RT-Spark HW1.1
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 0 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\desksense_step2_probe\FreeRTOSKernel\list.o
+Compiling .pio\build\desksense_step2_probe\FreeRTOSKernel\portable\GCC\ARM_CM4F\port.o
+Compiling .pio\build\desksense_step2_probe\FreeRTOSKernel\portable\MemMang\heap_4.o
+Compiling .pio\build\desksense_step2_probe\FreeRTOSKernel\queue.o
+Compiling .pio\build\desksense_step2_probe\FreeRTOSKernel\tasks.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_adc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_adc_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_can.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_cec.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_cortex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_crc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_cryp.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_cryp_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dac.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dac_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dcmi.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dcmi_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dfsdm.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dma.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dma2d.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dma_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_dsi.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_eth.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_exti.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_flash.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_flash_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_flash_ramfunc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_fmpi2c.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_fmpi2c_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_fmpsmbus.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_fmpsmbus_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_gpio.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_hash.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_hash_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_hcd.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_i2c.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_i2c_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_i2s.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_i2s_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_irda.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_iwdg.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_lptim.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_ltdc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_ltdc_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_mmc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_nand.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_nor.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_pccard.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_pcd.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_pcd_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_pwr.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_pwr_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_qspi.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_rcc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_rcc_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_rng.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_rtc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_rtc_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_sai.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_sai_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_sd.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_sdram.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_smartcard.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_smbus.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_spdifrx.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_spi.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_sram.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_tim.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_tim_ex.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_uart.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_usart.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_hal_wwdg.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_adc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_crc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_dac.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_dma.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_dma2d.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_exti.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_fmc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_fmpi2c.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_fsmc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_gpio.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_i2c.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_lptim.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_pwr.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_rcc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_rng.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_rtc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_sdmmc.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_spi.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_tim.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_usart.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_usb.o
+Compiling .pio\build\desksense_step2_probe\FrameworkHALDriver\Src\stm32f4xx_ll_utils.o
+Compiling .pio\build\desksense_step2_probe\src\board_led.o
+Compiling .pio\build\desksense_step2_probe\src\diagnostic_status.o
+Compiling .pio\build\desksense_step2_probe\src\diagnostic_uart.o
+Compiling .pio\build\desksense_step2_probe\src\hal_timebase_tim.o
+Compiling .pio\build\desksense_step2_probe\src\main.o
+Compiling .pio\build\desksense_step2_probe\src\soft_i2c.o
+Compiling .pio\build\desksense_step2_probe\src\soft_i2c_probe_main.o
+Compiling .pio\build\desksense_step2_probe\src\soft_i2c_stm32.o
+Compiling .pio\build\desksense_step2_probe\src\system_clock.o
+Compiling .pio\build\desksense_step2_probe\FrameworkCMSISDevice\gcc\startup_stm32f407xx.o
+Compiling .pio\build\desksense_step2_probe\FrameworkCMSISDevice\system_stm32f4xx.o
+Archiving .pio\build\desksense_step2_probe\libFrameworkCMSISDevice.a
+Indexing .pio\build\desksense_step2_probe\libFrameworkCMSISDevice.a
+Linking .pio\build\desksense_step2_probe\firmware.elf
+Checking size .pio\build\desksense_step2_probe\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+Building .pio\build\desksense_step2_probe\firmware.bin
+========================= [SUCCESS] Took 5.29 seconds =========================
+
+Environment            Status    Duration
+---------------------  --------  ------------
+desksense_step2_probe  SUCCESS   00:00:05.288
+========================= 1 succeeded in 00:00:05.288 =========================
+Exit code: 0

@@ -53,3 +53,15 @@ Before adding a dependency, record its official source, exact version, license, 
 ## External-source record template
 
 For each source or dependency added, record: name; manufacturer/project; exact model/version/revision; official URL; date accessed; license/terms; compatibility evidence; reason for use; and affected requirement IDs.
+
+
+## Step 2.1 technical references
+
+| Source | Version/revision | Official URL | Terms | Use and status |
+|---|---|---|---|---|
+| Aosong AHT10 Technical Manual | V1.1 | https://www.aosong.com/userfiles/files/media/aht10%E8%A7%84%E6%A0%BC%E4%B9%A6v1_1%EF%BC%8820191015%EF%BC%89.pdf | Manufacturer technical reference; document redistribution terms not assessed; not copied | Protocol comparison, address, timing, status, conversion, reset. Manual status table and read procedure conflict on calibration bit; driver selection remains blocked. |
+| Aosong AHT21 Data Sheet | V1.0, May 2021 | https://www.aosong.com/userfiles/files/media/Data%20Sheet%20AHT21.pdf | Manufacturer technical reference; document redistribution terms not assessed; not copied | Protocol comparison, address, startup, measurement, status, optional CRC, conversion. Does not provide enough register-init detail in the cited procedure to implement a driver safely. |
+| ST RM0090 Reference Manual | Revision UNVERIFIED | https://www.st.com/resource/en/reference_manual/rm0090-stm32f407-advanced-armbased-32bit-mcus-stmicroelectronics.pdf | ST technical reference; not copied | STM32F407 Cortex-M4/DWT cycle-counter reference for the bounded timer adapter. |
+| ARM DWT cycle counter article | Page version UNVERIFIED | https://support.arm.com/documentation/ka001406/1-0 | ARM technical reference; not copied | Supports elapsed-cycle timing using DWT CYCCNT on Cortex-M3/M4. |
+
+The Step 2.1 software I2C core and STM32 adapter are original project code, not a third-party library. No packages were installed and no framework sources were copied or modified.

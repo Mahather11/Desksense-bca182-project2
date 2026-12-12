@@ -1,12 +1,12 @@
 # Authoritative DeskSense schematic pin mapping
 
-**Status:** SCHEMATIC-DOCUMENTED. This document is based on the architect-reviewed `RT-Spark-schematic-HW1.1.pdf`, HW1.1, dated June 10, 2023. The original schematic and data remain outside the repository. No mapping here is physically verified. Mapping not supplied by the schematic reference is `UNVERIFIED`.
+**Status:** Primarily SCHEMATIC-DOCUMENTED. This document is based on the architect-reviewed `RT-Spark-schematic-HW1.1.pdf`, HW1.1, dated June 10, 2023. User-provided serial output reports an ACK at 0x38 through the probe configured for PE0/PE1; this is address-level bus evidence, not independent pin continuity or waveform measurement. Mapping not supplied by the schematic reference is `UNVERIFIED`.
 
 ## MCU clocks and debug interfaces
 
 | Function | Pin / value | Interface | Notes | Evidence class |
 |---|---|---|---|---|
-| MCU | STM32F407ZGT6 | Main MCU | Physical revision and marking pending | SCHEMATIC-DOCUMENTED |
+| MCU | STM32F407ZGT6 | Main MCU | PCB revision HW: V1.1 reported; MCU marking unreadable | SCHEMATIC-DOCUMENTED |
 | Main supply | 3.3 V | Power | USB input 5 V; board power chain pending physical test | SCHEMATIC-DOCUMENTED |
 | HSE | 8 MHz | Crystal | Clock configuration not yet validated | SCHEMATIC-DOCUMENTED |
 | LSE | 32.768 kHz | Crystal | RTC/backup behavior pending | SCHEMATIC-DOCUMENTED |
@@ -20,10 +20,10 @@
 
 | Function | Pin | 7-bit I2C address | Future HAL address | Status |
 |---|---|---:|---:|---|
-| Environmental I2C SCL | PE0 | 0x38, 7-bit if U8 is confirmed | HAL 8-bit address = `0x70` if address `0x38` is confirmed | SCHEMATIC-DOCUMENTED |
-| Environmental I2C SDA | PE1 | 0x38, 7-bit if U8 is confirmed | HAL 8-bit address = `0x70` | SCHEMATIC-DOCUMENTED |
+| Environmental I2C SCL | PE0 | 0x38, 7-bit if U8 is confirmed | HAL 8-bit address = `0x70` if address `0x38` is confirmed | SCHEMATIC-DOCUMENTED; user-provided configured probe ACK |
+| Environmental I2C SDA | PE1 | 0x38, 7-bit if U8 is confirmed | HAL 8-bit address = `0x70` | SCHEMATIC-DOCUMENTED; user-provided configured probe ACK |
 
-U8 is labeled AHT21 on the schematic, while the assignment requires AHT10. External pull-ups are shown. The model and communication compatibility remain pending physical confirmation. Do not select or assume the final driver.
+U8 is labeled AHT21 on the schematic, while the assignment requires AHT10. External pull-ups are shown. The user-provided probe capture reports an address ACK at 0x38 on the configured PE0/PE1 bus; exact pin continuity, sensor identity, and communication compatibility remain pending physical confirmation. Do not select or assume the final driver.
 
 For HAL I2C addresses, STM32 HAL APIs generally expect the 7-bit address shifted left by one. The exact Cube/HAL API and address mode must be confirmed against the selected HAL version. Address `0x38` therefore corresponds to candidate 8-bit write address `0x70` before runtime verification.
 
@@ -165,3 +165,8 @@ The onboard microphone and output circuitry are documented by the schematic. Fit
 3. PA7 is LED-matrix data and may overlap alternate peripheral functions. It requires alternate-function and peripheral-conflict analysis before use.
 4. USART1 PA9/PA10 and ST-LINK virtual serial routes require verification; PA9/PA10 must not conflict with unrelated UART use.
 5. SPI2 and LCD or LED-matrix peripheral choices must not change alternate-function ownership unexpectedly.
+
+
+## Phase 2 Step 2.1 software state
+
+The software adapter now configures only the schematic-documented PE0 (SCL) and PE1 (SDA) as GPIO open-drain outputs with GPIO_NOPULL, using the schematic external pull-ups. It preloads both pins released before output mode; writing SET releases an open-drain line and does not drive high. These are SOFTWARE-VERIFIED source/configuration choices only. Physical pin routing, pull-up rail, idle levels, waveform timing, and ACK remain PHYSICAL-CONFIRMATION-PENDING. TIM6 and FreeRTOS SysTick assignments are unchanged.

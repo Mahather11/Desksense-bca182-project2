@@ -32,7 +32,7 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 - Sensor-to-FreeRTOS-to-MQTT-to-ingestion/InfluxDB-to-Grafana data flow is a planning model.
 - A serialized control arbiter and actual-state acknowledgment are proposed design approaches; command format, priority, scheduling, and startup/failure policies remain provisional.
 - A custom `desksense_hw11` PlatformIO manifest/configuration and STM32Cube/FreeRTOS diagnostic firmware exist. Step 1.9A validates the defined diagnostic-foundation scope using user-provided serial evidence; most schematic mappings remain physically unverified.
-- Schematic pin mappings are documented in `PIN_MAPPING.md`; no schematic mapping is physically verified.
+- Schematic pin mappings are documented in `PIN_MAPPING.md`; user-provided probe output reports an ACK via the configured PE0/PE1 path, but independent pin continuity and other mappings remain unverified.
 - Open discrepancy: assignment requires AHT10, but schematic U8 is labeled AHT21.
 - Open uncertainty: RW007 firmware, boot-selection sequence, and transport protocol are not established.
 
@@ -42,11 +42,11 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 - The new continuity capture has one startup banner followed by 120 consecutive one-second records through the 120-second runtime mark.
 - The earlier 368-record capture remains preserved at `verification/phase1-step1.8-hardware-serial.txt`; its analysis is historical and separate from the new result.
 - The `desksense_hw11` build and all 13 documented host checks pass.
-- This evidence applies only to the diagnostic image. No sensor, network, backend, dashboard, or application behavior is claimed. Phase 2 has not started.
+- This evidence applies only to the diagnostic image. No sensor, network, backend, dashboard, or application behavior is claimed. Phase 2 Step 2.1 software and address-only probe are complete; a user-provided serial capture reports one ACK at 0x38. Exact U8 identity and sensor readings remain pending; Step 2.2 has not started.
 
 ## Hardware and environment uncertainties
 
-- Exact physical board revision and MCU marking are not independently documented; the banner reports the configured `STM32F407ZGT6` target.
+- The architect-reviewed user photographs identify the PCB marking as HW: V1.1; the MCU package marking is unreadable. The agent did not personally inspect those photographs.
 - User-provided host evidence identifies COM5 as STLink Virtual COM Port, VID:PID `0483:374B`; this identifies the VCP enumeration but is not a unique device serial number or a substitute for a physical-marking record.
 - Firmware reports PLL/system clock fields; no independent clock measurement is recorded.
 - LED visibility is user-reported; the 250 ms/1000 ms cadence has not been instrumented.
@@ -55,21 +55,38 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 
 ## Remaining evidence limits and later-phase requirements
 
-1. Exact physical board revision and MCU package marking remain unconfirmed; the banner reports the configured target. The original upload transcript is unavailable.
+1. PCB revision HW: V1.1 is reported from architect-reviewed user photographs; MCU package marking is unreadable. The older Phase 1 upload transcript remains unavailable; the recovered original Step 2.1 upload transcript is present at `verification/evidence/phase2-step2.1-upload.txt`.
 2. LED operation was observed by the user; precise physical LED timing was not instrument-measured. PLL and bus values are firmware-reported; oscillator accuracy was not independently measured.
 3. The 30-minute full-system reliability requirement belongs to Phase 6 and is not a blocker to diagnostic-foundation closure.
-4. Broader assignment hardware/application requirements remain open. Phase 1 closure here applies only to the defined diagnostic foundation; Phase 2 remains unstarted.
+4. Broader assignment hardware/application requirements remain open. Phase 1 closure here applies only to the defined diagnostic foundation; Phase 2 Step 2.1 software is complete; Step 2.2 remains pending.
 
 ## Completed and pending work
 
 **Completed:** Diagnostic-foundation closure through Step 1.9A. The new capture shows 120 continuous post-banner records, zero faults, stable heap, and task-stack high-water margins. Reproduced build: RAM 17,308/131,072 bytes; flash 12,200/1,048,576 bytes. Host test: 13 checks passed. See `verification/PHASE1_FINAL_REPORT.md`.
 
-**Remaining:** Preserve the board-marking, upload-transcript, LED-timing, and independent clock-accuracy limitations. Complete broader hardware/application requirements in their planned phases. Start Phase 2 only after separate authorization; its first sensor milestone is resolving U8 identity and compatibility.
+**Remaining:** Preserve the board-marking, Phase 1 original-upload-transcript, LED-timing, and independent clock-accuracy limitations. Complete broader hardware/application requirements in their planned phases. The authorized Step 2.1 software milestone is complete. Confirm U8 physical identity and bus response before authorizing Step 2.2.
 
 ## Next recommended action
 
-The diagnostic-foundation closure is documented. The next planned implementation milestone is Phase 2 temperature/humidity sensor integration, beginning with U8 model identity and protocol compatibility. Schematic facts are U8 labeled AHT21, assignment AHT10, 7-bit address `0x38`, software I2C SCL `PE0`, SDA `PE1`; the shared address does not identify the exact model. Phase 2 remains unstarted and requires separate authorization. No driver was implemented here.
+The address-only probe has returned one ACK at `0x38` in the user-provided serial capture. This does not identify U8 or validate sensor reads. Schematic U8 is labeled AHT21, the assignment specifies AHT10, and both use documented 7-bit address `0x38` on software I2C SCL `PE0` / SDA `PE1`. Obtain a legible U8 marking or authoritative revision-specific BOM/protocol evidence before choosing a model-specific driver. The recovered original upload transcript confirms successful ST-LINK programming and verification; it was not newly produced during this review.
 
 ## Instructions for future AI agents
 
 Read this file plus `PROJECT_REQUIREMENTS.md`, `ROADMAP.md`, and `PROGRESS.md` before implementation. Inspect Git state and preserve user files. Work only on the authorized phase/step; do not infer requirements or board mappings; keep provisional decisions labeled. Do not install software, alter global settings, commit, push, flash, or proceed to another phase without approval. Use real test results only and update progress/handoff/verification after authorized implementation.
+
+
+## Phase 2 Step 2.1 initial software handoff (before physical probe)
+
+The authorized Step 2.1 work is complete in software. It adds a hardware-independent software I2C core, an STM32 PE0/PE1 open-drain/DWT adapter, host mock tests, an isolated one-shot probe environment, and the environmental sensor comparison/procedure. The default desksense_hw11 diagnostic image remains available and builds unchanged in memory use.
+
+Aosong AHT10 V1.1 and AHT21 V1.0 (May 2021) manuals document the same 7-bit address 0x38 but different power-up and initialization details; the AHT10 manual itself has a calibration-bit discrepancy. An ACK does not identify U8. No driver was selected. Physical U8 marking, board revision, electrical waveform, and sensor response remain unverified. No upload, COM access, or physical board operation occurred.
+
+Host tests: 48 software I2C checks and 13 existing diagnostic checks passed. Both target environments pass clean build validation; actual memory/build outputs are preserved in verification/evidence/phase2-step2.1-soft-i2c-build.txt. The next practical step is to follow verification/PHASE2_STEP2.1_HARDWARE_TEST.md manually to record board/U8 identity and probe behavior. Step 2.2 remains gated.
+
+## Phase 2 Step 2.1C handoff update
+
+The user-provided hardware probe capture reports a successful address-level ACK at 0x38 through the firmware-configured PE0/PE1 bus. Architect-reviewed user photographs report the PCB as RT-Spark Spark-1 revision HW: V1.1; those images are not stored in the repository and were not personally inspected by this agent. The MCU and U8 package markings remain unreadable.
+
+The recovered original file `verification/evidence/phase2-step2.1-upload.txt` records isolated probe programming and verify through ST-LINK, including `Verified OK`; the user states it was recovered and cleaned, not newly produced. Its SHA-256 is `9A42420BBA978C479B3B655B8311AFD58F8A14D06F455EAD46DB426D0EC3F26D`. The serial capture establishes probe execution and one ACK only; it does not identify U8 or show sensor measurements, waveform, pull-up values, or FreeRTOS acquisition.
+
+The assignment requires AHT10 while the schematic labels U8 AHT21. Both candidates use 0x38, so protocol selection remains blocked on a legible part marking or authoritative revision-specific BOM/model evidence. Step 2.2 has not begun. See `verification/PHASE2_STEP2.1_FINAL_REPORT.md`.

@@ -36,7 +36,7 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 - **Step 1.9 final review:** Completed documentation review, target build, host tests, and analysis of the earlier raw log.
 - **Step 1.9A final evidence validation:** The new capture passed startup-to-120-second diagnostic continuity; the current target build and 13 host checks were reproduced. Phase 1 is closed for the defined diagnostic-foundation scope only. See `verification/PHASE1_FINAL_REPORT.md`.
 - **Completion gate:** Diagnostic foundation is complete. Assignment-wide hardware/application requirements remain in the traceability matrix and later phase gates; unresolved physical facts are not promoted to implementation claims.
-- **Current status:** Phase 1 diagnostic foundation is complete. Physical board markings, independent clock/LED measurements, and broader application behavior remain limitations or later requirements. Phase 2 has not started.
+- **Current status:** Phase 1 diagnostic foundation is complete. Architect-reviewed user photographs identify PCB revision HW: V1.1; MCU marking, independent clock/LED measurements, and broader application behavior remain unresolved. Phase 2 Step 2.1 software and address-only probe are complete; U8 identity and sensor measurements remain pending.
 
 ## Phase 2 — Onboard hardware integration
 
@@ -54,6 +54,8 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 - **Expected deliverables:** Buildable firmware foundation, sensor/peripheral test records, verified mapping, and hardware evidence.
 - **Verification:** Build and targeted software checks plus separate physical tests for each fitted component; retain real readings/evidence.
 - **Completion gate:** Every fitted sensor is accounted for and demonstrated; relevant peripherals and FreeRTOS behavior are verified on target; no unverified mappings.
+
+- **Step 2.1 / Step 2.1C:** Software I2C core, STM32 open-drain adapter, native tests, and isolated probe image pass software validation. User-provided serial evidence reports I2C initialization and idle checks passing and one ACK at 0x38 through the configured PE0/PE1 probe. Architect-reviewed user photos report PCB HW: V1.1. U8 identity and measurements remain unknown; the recovered original upload transcript and serial capture satisfy Step 2.1C evidence acceptance, so the defined milestone scope is PASS. See documentation/ENVIRONMENTAL_SENSOR_DESIGN.md, verification/PHASE2_STEP2.1_HARDWARE_TEST.md, and verification/PHASE2_STEP2.1_FINAL_REPORT.md.
 
 ## Phase 3 — Wi-Fi and MQTT communication
 

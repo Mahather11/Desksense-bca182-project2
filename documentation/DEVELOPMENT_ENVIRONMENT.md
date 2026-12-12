@@ -141,7 +141,7 @@ The previous read-only Windows PnP scan found no ST-LINK or virtual COM device. 
 
 No COM ports were reported by the earlier `GetPortNames()` or pySerial checks. COM5 is now recorded from the user's actual `python -m platformio device list` output.
 
-COM5 enumeration alone confirms only the virtual COM port. The separate user-provided serial capture demonstrates diagnostic firmware output; neither item independently confirms the exact board revision, and an SWD/upload transcript is absent. Sensor/peripheral operation remains untested.
+COM5 enumeration alone confirms only the virtual COM port. The separate user-provided serial captures demonstrate firmware output; the recovered Step 2.1 transcript records ST-LINK programming and verification. These records do not independently confirm the exact board revision. Sensor/peripheral operation beyond the Step 2.1 address probe remains untested.
 
 ## 8. Remaining hardware uncertainties
 

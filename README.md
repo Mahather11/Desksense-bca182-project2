@@ -2,7 +2,7 @@
 
 **DeskSense: An IoT-Based Study Workspace Condition Monitoring and Control System Using STM32F407 and FreeRTOS**
 
-> **Development status: Phase 1 diagnostic foundation complete; project remains under development.** Step 1.9A validated a new user-provided boot-continuity capture with one startup banner and 120 consecutive one-second records through the 120-second runtime mark. The target build and 13 host checks pass. This closes only the diagnostic foundation; physical board markings, measured LED cadence, independent clock accuracy, sensors, Wi-Fi/MQTT, backend services, dashboards, and later full-system reliability remain unverified or unimplemented.
+> **Development status: Phase 1 diagnostic foundation complete; project remains under development.** Step 1.9A validated a new user-provided boot-continuity capture with one startup banner and 120 consecutive one-second records through the 120-second runtime mark. The target build and 13 host checks pass. This closes only the diagnostic foundation; exact MCU and U8 markings, measured LED cadence, independent clock accuracy, sensors, Wi-Fi/MQTT, backend services, dashboards, and later full-system reliability remain unverified or unimplemented.
 
 ## Project overview
 
@@ -16,7 +16,7 @@ Study-space conditions and device state can be difficult to observe over time or
 
 The proposed system will acquire data from the board's fitted sensors, process it in concurrent FreeRTOS tasks, and communicate telemetry and validated control requests over onboard Wi-Fi and MQTT. A backend is planned to persist time-series data in InfluxDB, with Grafana for current and historical visualization. Local inputs and remote commands will share an explicitly documented control-priority policy, and acknowledgments will report actual output state.
 
-The end-to-end sensing, communications, backend, and dashboard system remains a design intention. The STM32Cube/FreeRTOS diagnostic bootstrap has been run on the board according to user-provided evidence; no application-level sensing or communications behavior is claimed. Schematic revision HW1.1 mappings are documented from the architect-reviewed reference; exact physical board identity and most wiring/peripheral behavior still require confirmation.
+The end-to-end sensing, communications, backend, and dashboard system remains a design intention. The STM32Cube/FreeRTOS diagnostic bootstrap has been run on the board according to user-provided evidence; no application-level sensing or communications behavior is claimed. Architect-reviewed user photographs identify the physical PCB as RT-Spark Spark-1 HW: V1.1. The exact MCU and U8 markings remain unreadable; most wiring and peripheral behavior still require confirmation. The agent did not personally inspect the photographs.
 
 ## Required platform and planned tools
 
@@ -33,7 +33,7 @@ The intended data path is onboard sensors â†’ STM32 acquisition and processing â
 
 ## Current development status
 
-Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.9A capture contains one startup banner followed by 120 consecutive records at one-second intervals, ending at `rtTick=120000`; the prior capture remains preserved and its counts are historical. The `desksense_hw11` build and 13 host formatter/tick checks pass. Broader assignment requirements remain open: physical board identity, independent clock accuracy, measured LED timing, sensor/application behavior, and later full-system testing. Phase 2 has not started.
+Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.9A capture contains one startup banner followed by 120 consecutive records at one-second intervals, ending at `rtTick=120000`; the prior capture remains preserved and its counts are historical. The `desksense_hw11` build and 13 host formatter/tick checks pass. Broader assignment requirements remain open: exact MCU marking, U8 identity and readings, independent clock accuracy, measured LED timing, other sensor/application behavior, and later full-system testing. Step 2.1 is complete; Step 2.2 remains pending.
 
 ## Documentation
 
@@ -54,7 +54,19 @@ Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.
 
 ## Pending setup and verification
 
-1. Retain the limitations that the original upload transcript and physical board/MCU markings are unavailable; the banner reports the configured target only.
+1. The architect-reviewed user photographs report PCB marking HW: V1.1, but the MCU package marking is unreadable. The recovered Step 2.1 upload transcript records successful ST-LINK programming and verification; the older Phase 1 upload transcript remains unavailable.
 2. Full-system 30-minute reliability belongs to Phase 6 and is not a blocker to diagnostic-foundation closure.
 3. The first Phase 2 sensor milestone is resolving U8 AHT10/AHT21 identity and compatibility before driver selection.
-4. Phase 2 remains unstarted and requires separate authorization.
+4. Phase 2 Step 2.1 software and address-only probe are complete; the user-provided serial capture reports one ACK at 0x38. U8 identity and Step 2.2 remain pending.
+
+
+
+## Phase 2 Step 2.1 status
+
+The software I2C protocol core and isolated address-only probe have been implemented and software-validated. Host mocks pass 48 software I2C checks plus the original 13 diagnostic checks; the desksense_hw11 diagnostic build remains unchanged and the separate desksense_step2_probe environment builds for the STM32F407ZGT6 target. The user-provided serial capture reports `I2C_INIT=OK`, `I2C_IDLE=OK`, and a single address-level ACK on the configured PE0/PE1 bus; no sensor command, measurement, or model identification is claimed. The recovered original upload transcript and serial probe capture satisfy the evidence requirements for Step 2.1C closure. U8 identity remains unresolved: assignment AHT10 versus schematic AHT21, both documented at 0x38. See [sensor design](documentation/ENVIRONMENTAL_SENSOR_DESIGN.md), [hardware procedure](verification/PHASE2_STEP2.1_HARDWARE_TEST.md), and [evidence](verification/evidence/phase2-step2.1-soft-i2c-build.txt).
+
+
+
+- [Environmental sensor identity and software I2C design](documentation/ENVIRONMENTAL_SENSOR_DESIGN.md)
+- [Phase 2 Step 2.1 hardware test procedure](verification/PHASE2_STEP2.1_HARDWARE_TEST.md)
+- [Phase 2 Step 2.1 final report](verification/PHASE2_STEP2.1_FINAL_REPORT.md)

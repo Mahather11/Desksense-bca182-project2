@@ -1,0 +1,79 @@
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+----------------------------------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+FreeRTOS: Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/desksense_rtspark_hw11.html
+PLATFORM: ST STM32 (20.0.0) > DeskSense RT-Spark HW1.1
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES:
+ - framework-stm32cubef4 @ 1.28.3
+ - tool-ldscripts-ststm32 @ 0.3.0
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 0 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Checking size .pio\build\desksense_step2_probe\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+====================================== [SUCCESS] Took 1.91 seconds ======================================
+
+Environment            Status    Duration
+---------------------  --------  ------------
+desksense_step2_probe  SUCCESS   00:00:01.913
+====================================== 1 succeeded in 00:00:01.913 ======================================
+
+python -m platformio run -e desksense_step2_probe -t upload
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+----------------------------------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+FreeRTOS: Kernel 10.3.1, GCC ARM_CM4F, heap_4; selected 5 source files
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/desksense_rtspark_hw11.html
+PLATFORM: ST STM32 (20.0.0) > DeskSense RT-Spark HW1.1
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, jlink, stlink)
+PACKAGES:
+ - framework-stm32cubef4 @ 1.28.3
+ - tool-dfuutil @ 1.11.0
+ - tool-dfuutil-arduino @ 1.11.0
+ - tool-ldscripts-ststm32 @ 0.3.0
+ - tool-openocd @ 3.1200.7 (12.0)
+ - tool-stm32duino @ 1.0.2
+ - tool-stm32flash @ 0.7.0
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 0 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Checking size .pio\build\desksense_step2_probe\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, jlink, serial, stlink
+CURRENT: upload_protocol = stlink
+Uploading .pio\build\desksense_step2_probe\firmware.elf
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread
+xPSR: 0x01000000 pc: 0x08002db0 msp: 0x20020000
+** Programming Started **
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+====================================== [SUCCESS] Took 3.52 seconds ======================================
+
+Environment            Status    Duration
+---------------------  --------  ------------
+desksense_step2_probe  SUCCESS   00:00:03.524
+====================================== 1 succeeded in 00:00:03.524 ======================================

@@ -235,3 +235,10 @@ Step 1.7 configures USART1 on PA9 TX and PA10 RX, alternate function 7, with 115
 The Step 1.7 tasks own only the documented active-low red PF12 and blue PF11 LED outputs. Red toggles every 250 ms and blue every 1000 ms. Both pins are preloaded OFF before output mode. Fatal handling selects red ON/blue OFF when GPIOF was initialized. No sensor, Wi-Fi, or application logic is implemented by these diagnostic outputs.
 
 COM5 is user-reported as an ST-Link Virtual COM Port at USB VID:PID `0483:374B`. Enumeration alone verifies only the VCP; the separate serial capture demonstrates diagnostic output. Exact board markings and an SWD/upload transcript remain unrecorded.
+
+
+## Phase 2 Step 2.1 software I2C foundation
+
+The current software implementation is a HAL-independent byte/condition state machine with a small STM32 GPIO adapter. Its present caller is the isolated one-shot address-probe image; the default Step 1 diagnostic firmware does not initialize or use the bus. The adapter selects GPIOE PE0/PE1 open-drain, no internal pulls, and releases both pins at initialization. It uses the Cortex-M4 DWT cycle counter after system-clock setup, with checked progress, wrap-safe unsigned deltas, short bounded delays, and bounded transaction/clock-stretch timeouts.
+
+Synchronous calls are not ISR-safe or internally serialized. Future use must have one bus owner or a caller-owned mutex held for one complete bus transaction, and must release it during the sensor conversion delay. Recovery is limited to nine SCL pulses and a STOP if SDA releases. The bus is separate from shared hardware I2C2. The nominal 100 kHz target, GPIO edge timing, electrical levels, and recovery behavior are not physically verified. See ENVIRONMENTAL_SENSOR_DESIGN.md.
