@@ -7,15 +7,9 @@
 #define taskSCHEDULER_RUNNING 1
 #define taskSCHEDULER_SUSPENDED 2
 
-#define taskENTER_CRITICAL() ((void)0)
-#define taskEXIT_CRITICAL() ((void)0)
-
-#define taskSCHEDULER_NOT_STARTED 0
-#define taskSCHEDULER_RUNNING 1
-#define taskSCHEDULER_SUSPENDED 2
-
-int xTaskGetSchedulerState(void);
-#define taskENTER_CRITICAL() ((void)0)
-#define taskEXIT_CRITICAL() ((void)0)
+void Fake_EnterTaskCritical(void);
+void Fake_ExitTaskCritical(void);
+#define taskENTER_CRITICAL() Fake_EnterTaskCritical()
+#define taskEXIT_CRITICAL() Fake_ExitTaskCritical()
 
 #endif

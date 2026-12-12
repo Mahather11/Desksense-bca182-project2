@@ -69,6 +69,7 @@ void Fake_ReleaseResetI2c2(void);
 #define __HAL_I2C_GET_FLAG(h, flag) ((h)->Instance->SR2 & (flag))
 #define __HAL_I2C_CLEAR_FLAG(h, flags) ((h)->Instance->SR1 &= ~(flags))
 
+uint32_t __get_IPSR(void);
 uint32_t HAL_RCC_GetPCLK1Freq(void);
 void HAL_GPIO_Init(GPIO_TypeDef *port, GPIO_InitTypeDef *gpio);
 GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *port, uint16_t pin);

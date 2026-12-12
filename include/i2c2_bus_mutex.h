@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/* The acquire API caps waits at 50 ticks (50 ms at the configured 1 kHz). */
 #define I2C2_MUTEX_ACQUIRE_TIMEOUT_MS 50U
 
 typedef enum {
@@ -42,6 +43,8 @@ typedef struct I2c2BusMutex {
 } I2c2BusMutex;
 
 I2c2BusMutexResult I2c2BusMutex_Create(I2c2BusMutex *mutex);
+/* Call from a task outside critical sections. A positive timeout requires a
+ * running scheduler. A zero timeout still attempts to take the kernel mutex. */
 I2c2BusMutexResult I2c2BusMutex_Acquire(I2c2BusMutex *mutex,
                                         uint32_t timeout_ticks);
 I2c2BusMutexResult I2c2BusMutex_Release(I2c2BusMutex *mutex);

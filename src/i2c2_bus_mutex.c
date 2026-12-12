@@ -15,18 +15,7 @@ static uint32_t elapsed_ticks(uint32_t now, uint32_t then)
     return (uint32_t)(now - then);
 }
 
-static bool task_context_available(void)
-{
-#if defined(__ARM_ARCH)
-    if (__get_IPSR() != 0U) {
-        return false;
-    }
-#endif
-    return xTaskGetSchedulerState() == taskSCHEDULER_RUNNING ||
-           xTaskGetSchedulerState() == taskSCHEDULER_SUSPENDED;
-}
-
-static bool interrupt_context_available(void)
+static bool in_thread_mode(void)
 {
 #if defined(__ARM_ARCH)
     return __get_IPSR() == 0U;
@@ -35,12 +24,22 @@ static bool interrupt_context_available(void)
 #endif
 }
 
+static bool task_context_available(bool may_block)
+{
+    if (!in_thread_mode()) {
+        return false;
+    }
+    const int scheduler = xTaskGetSchedulerState();
+    return scheduler == taskSCHEDULER_RUNNING ||
+           (!may_block && scheduler == taskSCHEDULER_SUSPENDED);
+}
+
 I2c2BusMutexResult I2c2BusMutex_Create(I2c2BusMutex *mutex)
 {
     if (mutex == NULL) {
         return I2C2_MUTEX_INVALID_ARGUMENT;
     }
-    if (!interrupt_context_available()) {
+    if (!in_thread_mode()) {
         return I2C2_MUTEX_NOT_AVAILABLE;
     }
 
@@ -79,29 +78,24 @@ I2c2BusMutexResult I2c2BusMutex_Acquire(I2c2BusMutex *mutex,
     if (timeout_ticks > I2C2_MUTEX_ACQUIRE_TIMEOUT_MS) {
         return I2C2_MUTEX_INVALID_ARGUMENT;
     }
+    if (!task_context_available(timeout_ticks != 0U)) {
+        return I2C2_MUTEX_NOT_AVAILABLE;
+    }
 
     taskENTER_CRITICAL();
     if (!mutex->created || mutex->handle == NULL) {
         taskEXIT_CRITICAL();
         return I2C2_MUTEX_NOT_CREATED;
     }
-    if (!task_context_available()) {
-        taskEXIT_CRITICAL();
-        return I2C2_MUTEX_NOT_AVAILABLE;
-    }
     current = xTaskGetCurrentTaskHandle();
-    if (mutex->acquired) {
-        if (mutex->owner == (void *)current) {
-            ++mutex->stats.recursive_attempt_count;
-            taskEXIT_CRITICAL();
-            return I2C2_MUTEX_ALREADY_OWNED;
-        }
-        ++mutex->stats.owner_mismatch_count;
+    if (mutex->acquired && mutex->owner == (void *)current) {
+        ++mutex->stats.recursive_attempt_count;
         taskEXIT_CRITICAL();
-        return I2C2_MUTEX_OWNER_MISMATCH;
+        return I2C2_MUTEX_ALREADY_OWNED;
     }
     taskEXIT_CRITICAL();
 
+    /* Another owner's mutex is ordinary contention. FreeRTOS owns the wait. */
     wait_start = xTaskGetTickCount();
     if (xSemaphoreTake((SemaphoreHandle_t)mutex->handle,
                        (TickType_t)timeout_ticks) != pdTRUE) {
@@ -140,15 +134,14 @@ I2c2BusMutexResult I2c2BusMutex_Release(I2c2BusMutex *mutex)
     if (mutex == NULL) {
         return I2C2_MUTEX_INVALID_ARGUMENT;
     }
+    if (!task_context_available(false)) {
+        return I2C2_MUTEX_NOT_AVAILABLE;
+    }
 
     taskENTER_CRITICAL();
     if (!mutex->created || mutex->handle == NULL) {
         taskEXIT_CRITICAL();
         return I2C2_MUTEX_NOT_CREATED;
-    }
-    if (!task_context_available()) {
-        taskEXIT_CRITICAL();
-        return I2C2_MUTEX_NOT_AVAILABLE;
     }
     if (!mutex->acquired) {
         taskEXIT_CRITICAL();
@@ -195,7 +188,7 @@ I2c2BusMutexResult I2c2BusMutex_GetStats(I2c2BusMutex *mutex,
     if (mutex == NULL || stats == NULL) {
         return I2C2_MUTEX_INVALID_ARGUMENT;
     }
-    if (!task_context_available()) {
+    if (!task_context_available(false)) {
         return I2C2_MUTEX_NOT_AVAILABLE;
     }
 
@@ -215,7 +208,7 @@ I2c2BusMutexResult I2c2BusMutex_IsOwnedByCurrentTask(
     if (mutex == NULL || owned == NULL) {
         return I2C2_MUTEX_INVALID_ARGUMENT;
     }
-    if (!task_context_available()) {
+    if (!task_context_available(false)) {
         return I2C2_MUTEX_NOT_AVAILABLE;
     }
 
