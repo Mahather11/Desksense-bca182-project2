@@ -68,7 +68,7 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 
 ## Next recommended action
 
-Review the Step 2.3 hardware I2C2 proposal below for separate implementation authorization. [Step 2.2C evidence and decision](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
+Review the Step 2.4 AP3216C polling proposal below for separate implementation authorization. [Step 2.3C evidence and closure](../verification/PHASE2_STEP2.3_FINAL_REPORT.md)
 
 ## Instructions for future AI agents
 
@@ -97,10 +97,16 @@ Step 2.2 has a separately buildable desksense_step2_env diagnostic and original 
 
 Two saved captures demonstrate ready-state acquisition. The response run yielded 53 valid records and the continuity run produced 62 valid records spanning 121.896 seconds. The exact U8 part and Step 2.2 programming transcript remain unresolved.
 
-### Proposed Step 2.3 hardware I2C2 foundation
+### Step 2.3 hardware I2C2 foundation
 
-1. Reconcile the isolated probe against [PIN_MAPPING.md](PIN_MAPPING.md). The schematic assigns PF1 to I2C2 SCL and PF0 to SDA. AP3216C uses seven-bit address 0x1E and interrupt PG13. ICM20608 uses 0x68 and interrupt PG12. ES8388 shares the bus at 0x10. Physical wiring, address responses and interrupts await testing.
-2. Use a separate STM32Cube HAL I2C2 adapter and isolated diagnostic image. Enable GPIOF and I2C2 clocks, select AF4 open-drain on PF1/PF0, check external pull-ups and idle-high lines, and start at a proposed 100 kHz standard mode. Leave the PE0/PE1 software I2C path independent.
-3. Keep addresses seven-bit internally. Shift once at the HAL boundary. Use a short fixed timeout and bounded attempt count per known address. Verify that the selected HAL readiness call distinguishes address NACK from busy, timeout and bus errors before assigning diagnostic names. Print address, attempts and result, including any ambiguous HAL error.
-4. Use one bus owner in the one-shot probe. Under FreeRTOS, serialize each complete transaction with a single owner or mutex and bounded acquisition. Release ownership during device conversion waits. Keep interrupt-driven acquisition for a later sensor step.
-5. Mock the HAL boundary on the host. Test address conversion, the fixed probe list, ACK/NACK, busy, timeout and retry exhaustion. Build the isolated image and existing profiles. A later authorized physical run can capture idle, per-address responses and timing. Address responses alone establish neither identity nor sensor measurements.
+The isolated `desksense_step2_i2c2_probe` profile configures PF1 SCL and PF0 SDA, AF4 open-drain at a 100 kHz target. It attempts only AP3216C 0x1E, ICM20608-G 0x68 and ES8388 0x10. The PG13 and PG12 interrupt pins are outside the address test. The separate environmental path still uses PE0/PE1 and the Step 2.2C acceptance remains in force.
+
+Step 2.3C verified all three addresses on the first attempt after the operator-reported reset. The saved capture establishes diagnostic execution. The original upload transcript is unavailable. The four builds and 200 host checks were reproduced. Later acquisition tasks will need one I2C2 owner and an advancing TIM6 HAL tick. [I2C2 design](HARDWARE_I2C2_DESIGN.md) · [Step 2.3C report](../verification/PHASE2_STEP2.3_FINAL_REPORT.md)
+
+### Proposed Step 2.4 AP3216C ambient light and proximity
+
+1. Start with the fitted-part documentation and the Lite-On Semiconductor AP3216C manufacturer datasheet Rev 0.80 as a reference. Review the I2C specification and register descriptions on pp. 8–22. Confirm register addresses, reserved bits, access modes, reset values, timing, byte order, range scaling and flag semantics against the applicable revision before writing code. PF1 is I2C2 SCL, PF0 is SDA, seven-bit `0x1E` maps to HAL `0x3C`, and PG13 is the schematic-derived interrupt pin. Step 2.3C verified the ACK at `0x1E`. [AP3216C manufacturer datasheet mirror](https://dtsheet.com/doc/949392/liteon-ap3216c)
+2. Use an isolated USART polling diagnostic with a documented power-up wait. Read the system configuration first and set only the documented mode and range bits needed to enable ALS and PS. Verify the selected configuration by readback. Keep PG13 interrupts deferred. Base the first-sample delay and poll cadence on the selected integration times and mode, and record configuration and sample age.
+3. Read each low data register before its high register so the high byte matches the same sample. Verify the 16-bit ALS and 10-bit PS decoding against the manufacturer bit tables. Report ALS counts and convert to lux only with the documented scaling for the active range. Report PS raw counts, object status and IR overflow. Reject samples when the documented flags or transport result make them invalid. Zero can be valid when the read succeeds and data is fresh and otherwise valid. Raw PS counts lack a calibrated distance conversion.
+4. Reuse the existing bounded HAL register APIs. Keep one I2C2 owner for the diagnostic and serialize complete transactions when shared with FreeRTOS. Release ownership during conversion waits. Report timeout, NACK, busy and stale or invalid data explicitly. Bound retries, recheck idle before retrying, and require a verified recovery policy before resetting the shared controller or replaying failed writes.
+5. Add host cases for register access order and configuration, ALS range conversion, PS packing and flags, valid zero, overflow, stale data and transport errors. For physical acceptance, document repeatable ALS response under controlled illumination changes and PS response with a target removed and introduced under consistent lighting. Record setup, raw values and flags, and separate response testing from accuracy calibration. Review PG13 interrupts only in a separately authorized follow-up.

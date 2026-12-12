@@ -212,7 +212,7 @@ flowchart LR
 
 ## Shared bus and peripheral design
 
-- **I2C2:** AP3216C `0x1E`, ICM20608-G `0x68`, and ES8388 `0x10` share PF0/PF1. A single mutex/owner must serialize transactions. Timeout and bus-recovery policy must be measured; sensor and audio tasks must not write I2C2 concurrently.
+- **I2C2** shares PF1 SCL and PF0 SDA among AP3216C `0x1E`, ICM20608-G `0x68` and ES8388 `0x10`. The Step 2.3 diagnostic has one synchronous caller. Future sensor and audio tasks will serialize complete transactions through a common owner or mutex. Step 2.3C verified logical idle and physical ACKs at all three addresses. Concurrent FreeRTOS access and peripheral operations await later tests. [I2C2 design and timeout policy](HARDWARE_I2C2_DESIGN.md)
 - **Software I2C** uses PE0/PE1 for U8. The schematic shows pull-ups. Address 0x38 responded in the probe and produced environmental measurements in Step 2.2C. The fitted part number remains unresolved.
 - **SPI2:** RW007 and W25Q128 share PB13/PC2/PC3. PF10 and PB12 are separate chip-select owners and must remain mutually exclusive under a mutex. RW007 reset PG15 and busy PG11 need explicit lifecycle handling.
 - **RW007:** boot-selection and SPI multiplexing, firmware version, transport protocol, and timing remain unverified. No network driver implementation is authorized until these details are known.

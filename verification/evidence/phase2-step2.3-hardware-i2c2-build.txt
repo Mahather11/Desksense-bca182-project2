@@ -1,0 +1,164 @@
+DeskSense Step 2.3 hardware I2C2 software validation
+Baseline commit: 089fd253dae8a416baa15695d816d129c094a9cc
+Scope: compile, host mocks and ELF inspection only. Physical hardware pending.
+
+Baseline before firmware edits (terminal excerpts)
+>>> python -m platformio run -e desksense_hw11
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.920 =========================
+>>> python -m platformio run -e desksense_step2_probe
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.943 =========================
+>>> python -m platformio run -e desksense_step2_env
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.768 =========================
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/aht_sensor.c src/aht_sensor_soft_i2c.c src/soft_i2c.c tests/aht_sensor_test.c
+aht_sensor: 71 checks passed
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c
+soft_i2c: 48 checks passed
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c
+diagnostic_status: 13 checks passed
+
+Post-change host checks and initial / clean target builds (terminal excerpts)
+
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/aht_sensor.c src/aht_sensor_soft_i2c.c src/soft_i2c.c tests/aht_sensor_test.c -o <temporary-host-executable>
+exit=0
+
+>>> <temp>/aht_sensor.exe
+aht_sensor: 71 checks passed
+exit=0
+
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c -o <temporary-host-executable>
+exit=0
+
+>>> <temp>/soft_i2c.exe
+soft_i2c: 48 checks passed
+exit=0
+
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c -o <temporary-host-executable>
+exit=0
+
+>>> <temp>/diagnostic_status.exe
+diagnostic_status: 13 checks passed
+exit=0
+
+>>> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_I2C2_PROBE_BUILD=1 src/hw_i2c2.c src/i2c2_address_probe.c tests/hw_i2c2_test.c -o <temporary-host-executable>
+exit=0
+
+>>> <temp>/hw_i2c2.exe
+hw_i2c2: 68 checks passed
+exit=0
+
+>>> python -m platformio run -e desksense_hw11
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.278 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_probe
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:04.858 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_env
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.372 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_i2c2_probe
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11212 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.352 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_hw11 -t clean
+========================= 1 succeeded in 00:00:01.252 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_hw11
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.078 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_probe -t clean
+========================= 1 succeeded in 00:00:01.116 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_probe
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.262 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_env -t clean
+========================= 1 succeeded in 00:00:01.191 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_env
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.436 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_i2c2_probe -t clean
+========================= 1 succeeded in 00:00:01.136 =========================
+exit=0
+
+>>> python -m platformio run -e desksense_step2_i2c2_probe
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11212 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:04.967 =========================
+exit=0
+
+ELF inspection on clean builds
+
+>>> arm-none-eabi-readelf -h -A .pio/build/desksense_hw11/firmware.elf
+Flags:                             0x5000400, Version5 EABI, hard-float ABI
+Tag_CPU_arch: v7E-M
+Tag_FP_arch: VFPv4-D16
+Tag_ABI_VFP_args: VFP registers
+>>> arm-none-eabi-nm --defined-only .pio/build/desksense_hw11/firmware.elf (selected symbols)
+08002060 T HAL_InitTick
+08002150 T TIM6_DAC_IRQHandler
+08000d40 T vTaskStartScheduler
+
+>>> arm-none-eabi-readelf -h -A .pio/build/desksense_step2_probe/firmware.elf
+Flags:                             0x5000400, Version5 EABI, hard-float ABI
+Tag_CPU_arch: v7E-M
+Tag_FP_arch: VFPv4-D16
+Tag_ABI_VFP_args: VFP registers
+>>> arm-none-eabi-nm --defined-only .pio/build/desksense_step2_probe/firmware.elf (selected symbols)
+08001700 T HAL_InitTick
+08001f74 T SoftI2cStm32_Init
+080017f0 T TIM6_DAC_IRQHandler
+
+>>> arm-none-eabi-readelf -h -A .pio/build/desksense_step2_env/firmware.elf
+Flags:                             0x5000400, Version5 EABI, hard-float ABI
+Tag_CPU_arch: v7E-M
+Tag_FP_arch: VFPv4-D16
+Tag_ABI_VFP_args: VFP registers
+>>> arm-none-eabi-nm --defined-only .pio/build/desksense_step2_env/firmware.elf (selected symbols)
+080017e0 T AhtSensor_Read
+08001b0c T HAL_InitTick
+080021b4 T SoftI2cStm32_Init
+08001bfc T TIM6_DAC_IRQHandler
+
+>>> arm-none-eabi-readelf -h -A .pio/build/desksense_step2_i2c2_probe/firmware.elf
+Flags:                             0x5000400, Version5 EABI, hard-float ABI
+Tag_CPU_arch: v7E-M
+Tag_FP_arch: VFPv4-D16
+Tag_ABI_VFP_args: VFP registers
+>>> arm-none-eabi-nm --defined-only .pio/build/desksense_step2_i2c2_probe/firmware.elf (selected symbols)
+08000d84 T HAL_I2C_IsDeviceReady
+08001a4c T HAL_InitTick
+08001bd4 T HwI2c2_Init
+08001b3c T TIM6_DAC_IRQHandler
+
+No compiler or linker warnings in the captured builds.
+Private host executable locations replaced with placeholders in excerpts.

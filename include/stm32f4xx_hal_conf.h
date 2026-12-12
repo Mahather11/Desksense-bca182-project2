@@ -31,6 +31,10 @@ extern "C" {
 #define HAL_TIM_MODULE_ENABLED
 #define HAL_PWR_MODULE_ENABLED
 #define HAL_RCC_MODULE_ENABLED
+#if defined(DESKSENSE_STEP2_I2C2_PROBE_BUILD)
+#define HAL_I2C_MODULE_ENABLED
+#define USE_HAL_I2C_REGISTER_CALLBACKS 0U
+#endif
 
 #ifndef HSE_VALUE
 #define HSE_VALUE 8000000U
@@ -82,6 +86,9 @@ extern "C" {
 #include "stm32f4xx_hal_tim.h"
 #include "stm32f4xx_hal_pwr.h"
 #include "stm32f4xx_hal_rcc.h"
+#if defined(HAL_I2C_MODULE_ENABLED)
+#include "stm32f4xx_hal_i2c.h"
+#endif
 
 #ifdef __cplusplus
 }

@@ -1,14 +1,14 @@
 # Project progress
 
-**Current milestone** — Phase 2 Step 2.2C passed. Step 2.3 hardware I2C2 foundation is proposed.
-**Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors.
+**Current milestone** — Step 2.3C passed for isolated physical I2C2 address verification. Step 2.4 AP3216C measurement integration is proposed.
+**Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
 ## Phase checklist
 
 - [x] **Phase 0 — Repository creation:** Existing Git repository, branch, remote, starter files, and clean baseline confirmed.
 - [x] **Phase 1 - Diagnostic foundation scope:** Steps 1.2B-1.9A documentation, build/host checks, and startup-to-120-second diagnostic capture are complete. This closure is limited to the diagnostic foundation; assignment-wide hardware/application requirements remain tracked in `PROJECT_REQUIREMENTS.md` and later phase gates.
-- [ ] **Phase 2 — Onboard hardware integration.** The address probe and isolated environmental measurement milestone are complete. I2C2 peripherals and integrated acquisition remain pending.
+- [ ] **Phase 2 — Onboard hardware integration.** The address probe and isolated environmental measurement milestone are complete. The hardware I2C2 address probe is complete. Peripheral measurements and integrated acquisition remain pending.
 - [ ] **Phase 3 — Wi-Fi and MQTT communication:** Not started.
 - [ ] **Phase 4 — Backend and InfluxDB logging:** Not started.
 - [ ] **Phase 5 — Grafana monitoring and control interface:** Not started.
@@ -55,7 +55,7 @@
 
 ## Phase 2 handoff after Step 2.2C
 
-The ready-state candidate acquired temperature and humidity at 0x38 over PE0/PE1 and resumed acquisition after the reported manual reset. The next proposed milestone addresses the separate PF1/PF0 hardware I2C2 bus.
+The ready-state candidate acquired temperature and humidity at 0x38 over PE0/PE1 and resumed acquisition after the reported manual reset. Step 2.3 verified physical responses on the separate PF1/PF0 hardware I2C2 bus.
 
 
 
@@ -89,3 +89,13 @@ The ready-state candidate acquired temperature and humidity at 0x38 over PE0/PE1
 ## Step 2.2C closure
 
 The response capture has 53/53 valid post-reset records. Temperature and RH peaked together at sequence 18. The separate continuity run has 62/62 valid records over 121.896 seconds. The first interval was 1,896 ms and each later interval was 2,000 ms. Three builds and all 132 host checks passed during review. The original Step 2.2 upload transcript is unavailable. Phase 2 remains in progress.
+
+## Step 2.3 software verification
+
+The 132 baseline checks passed before firmware changes. The final run passed all 132 existing checks and 68 new mock-HAL checks. Initial and clean builds passed for all four profiles. The three existing profiles reproduced their baseline memory use. The new probe uses 700 B SRAM and 11,212 B flash. All four ELF files retain the Cortex-M4F hard-float ABI and TIM6 handler.
+
+The probe checks initial bus state and reports one independent result per documented address with at most two trials per address. [Software evidence](../verification/evidence/phase2-step2.3-hardware-i2c2-build.txt)
+
+## Step 2.3C closure
+
+The operator's post-reset capture reports initialization and idle success and three first-attempt ACKs. The 3/3 result, capture anomalies and missing original ST-LINK upload transcript are recorded in the final report. All four builds and 200 host checks passed again. Actual bus timing, peripheral identity and measurements remain open. The proposed Step 2.4 polling diagnostic awaits authorization. [Step 2.3C final report](../verification/PHASE2_STEP2.3_FINAL_REPORT.md)

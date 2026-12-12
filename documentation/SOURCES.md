@@ -73,3 +73,17 @@ The Step 2.1 software I2C core and STM32 adapter are original project code, not 
 | RT-Thread Studio STM32F407 Spark SDK environmental sensor example | Repository main branch, reviewed 2026-12-12; mutable branch, exact reviewed commit not established | https://github.com/RT-Thread-Studio/sdk-bsp-stm32f407-spark/tree/main/projects/03_driver_temp_humi | Project reference only; no source code copied | README describes an RT-Thread AHT10 package as compatible with AHT21 and notes the board example; this is not manufacturer identity evidence and does not replace exact U8 marking/BOM verification. |
 
 The Step 2.2 driver and its software-I2C adapter are original project code. The SDK example was consulted as contextual board evidence only. No external source code, sample program, PDF, or dependency was copied into the repository. Reference documents and board SDK were checked on 2026-12-12; the SDK link targets a floating main branch, so the precise revision cannot be reproduced from that URL alone.
+
+## Step 2.3 I2C2 references
+
+| Document | Revision and relevant sections | Use |
+|---|---|---|
+| [ST STM32F405/407 datasheet DS8626](https://www.st.com/resource/en/datasheet/stm32f407zg.pdf) | Rev 12, Table 9 and §6.3.19 | PF1 I2C2_SCL and PF0 I2C2_SDA on AF4, standard-mode support. |
+| [ST STM32F407 reference manual RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f407-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=875) | Rev 21 copy, Chapter 27, §27.3.4 and §§27.6.2, 27.6.5–27.6.8 | Control clock frequency, CCR, TRISE, BUSY and error flags. |
+| [ST device errata ES0182](https://www.st.com/resource/en/errata_sheet/dm00037591.pdf#page=22) | Rev 19, §§2.10.1 and 2.10.3 | Spurious BERR in controller mode and START after a misplaced STOP. |
+| [ST STM32CubeF4](https://github.com/STMicroelectronics/STM32CubeF4/tree/v1.28.3) | v1.28.3 as installed by PlatformIO, HAL I2C source and header | Readiness and blocking data function behavior, shifted addresses, timeout and error classification. |
+| [Lite-On AP3216C datasheet](https://dtsheet.com/doc/949392/liteon-ap3216c) | Rev 0.80, pp. 7 and 10, manufacturer document mirrored by a third party | SCL/SDA timing and fixed seven-bit 0x1E. |
+| [TDK InvenSense ICM-20608-G datasheet DS-000081](https://invensense.tdk.com/wp-content/uploads/2015/03/DS-000081-v1.01.pdf#page=25) | Rev 1.0 printed on the document, §§3.3.3 and 6.2 | AD0 selects 0x68 or 0x69. The schematic-derived probe uses 0x68. |
+| [Everest Semiconductor ES8388 datasheet](https://www.alldatasheet.com/html-pdf/1132934/EVEREST/ES8388/3821/11/ES8388.html) | Rev 5.0, July 2018, §5 two-wire timing, Tables 3–4, manufacturer document mirrored by a third party | Address field 001000 plus the select bit yields 0x10 or 0x11. The board documentation specifies 0x10. |
+
+These references establish MCU functions and manufacturer address conventions. Board-specific routing comes from the project's architect-reviewed HW1.1 schematic mapping. Source documents were consulted as references without adding PDFs to Git.

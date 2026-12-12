@@ -1,0 +1,19 @@
+python -m platformio device monitor -e desksense_step2_i2c2_probe -p COM5 -b 115200
+--- Terminal on COM5 | 115200 8-N-1
+--- Available filters and text transformations: debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+2.3 hardware I2C2 diagnostic
+I2C2_INIT=OK SCL=PF1 SDA=PF0 AF=4 MODE=OPEN_DRAIN
+BUS_CLOCK_TARGET=100000 PCLK1=42000000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE address=0x1E candidate=AP3216C attempts=1 result=ACK
+PROBE address=0x68 candidate=ICM20608-G attempts=1 result=ACK
+PDeskSense PHASE2-STEP2.3 hardware I2C2 diagnostic
+I2C2_INIT=OK SCL=PF1 SDA=PF0 AF=4 MODE=OPEN_DRAIN
+BUS_CLOCK_TARGET=100000 PCLK1=42000000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE address=0x1E candidate=AP3216C attempts=1 result=ACK
+PROBE address=0x68 candidate=ICM20608-G attempts=1 result=ACK
+PROBE address=0x10 candidate=ES8388 attempts=1 result=ACK
+SUMMARY attempted=3 ack=3 failed=0 skipped=0

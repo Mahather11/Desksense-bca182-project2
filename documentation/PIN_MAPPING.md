@@ -29,10 +29,12 @@ For HAL I2C addresses, STM32 HAL APIs generally expect the 7-bit address shifted
 
 ## Hardware I2C2
 
+ST DS8626 Rev 12 Table 9 confirms the MCU alternate-function assignment. The board routing and device addresses below are schematic-derived. The isolated probe uses the onboard pull-ups and a 100 kHz target. Step 2.3C recorded a physical ACK at each listed address. Exact device identities and PG12/PG13 behavior remain unverified. [Physical evidence](../verification/PHASE2_STEP2.3_FINAL_REPORT.md) [I2C2 design](HARDWARE_I2C2_DESIGN.md)
+
 | Function | Pin | 7-bit address | Shared bus member | Interrupt |
 |---|---|---:|---|---|
-| I2C2 SCL | PF1 | - | Shared | - |
-| I2C2 SDA | PF0 | - | Shared | - |
+| I2C2 SCL | PF1 | AF4 open-drain | Shared | - |
+| I2C2 SDA | PF0 | AF4 open-drain | Shared | - |
 | AP3216C | PF1/PF0 | 0x1E | I2C2 | PG13 |
 | ICM20608-G | PF1/PF0 | 0x68 | I2C2 | PG12 |
 | ES8388 | PF1/PF0 | 0x10 | I2C2 | Interrupt not supplied |
