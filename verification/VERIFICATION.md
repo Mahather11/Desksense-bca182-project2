@@ -7,6 +7,8 @@
 **Step 2.5E status** — SOFTWARE-VERIFIED and HARDWARE-EVIDENCE-PASS for the isolated diagnostic scope. The separate coldboot diagnostic is implemented and all eight builds pass. The project owner authorized buffered startup evidence; no instructor approval artifact is evidenced. Live startup capture remains the published alternative.
 **Step 2.5E hardware evidence** — Three cold captures supplied. Combined: 183 summaries, 1,812 valid samples, zero invalid/communication errors, six two-dump retrievals and 42 boot entries. The actual Capture C file differs from the previously supplied size/hash expectation and is preserved as-is.
 
+**Step 2.6B status** — SOFTWARE-VERIFIED. The integrated environment has a 32 KiB isolated heap and one foundation health task. No sensor, snapshot, I2C2 mutex, Wi-Fi or MQTT behavior is implemented. Hardware execution remains unverified.
+
 **Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
 | Test ID | Requirement IDs | Verification area / procedure | Expected result | Observed result | Evidence path | Pass/fail status |
@@ -216,5 +218,6 @@ python -m platformio run -e desksense_step2_icm20608_readable
 | VER-48 | Step 2.5E boot-record software diagnostic | SOFTWARE-VERIFIED. 75 cold-record tests pass. The ring supports chronology, overflow, reset flags, success/failure, and retrieval state. It is not a live UART capture. |
 | VER-49 | Coldboot profile equivalence to live capture | PROJECT-OWNER APPROVED for project-level acceptance. Live startup capture remains the published alternative. Instructor approval is NOT EVIDENCED and remains separate if formal submission is instructor-controlled.
 | VER-50 | Physical automatic I2C2 recovery | INCONCLUSIVE. The historical stuck-SDA fault did not recur in the Step 2.5E captures. No fault was induced.
+| VER-51 | Step 2.6B integrated foundation build | PASS. Clean integrated build, 33,356 bytes RAM and 11,852 bytes Flash. ELF has one main, 32 KiB ucHeap, scheduler/handler symbols and hard-float ABI. |
 
 [Step 2.5C final report and SHA-256 manifest](PHASE2_STEP2.5_FINAL_REPORT.md)

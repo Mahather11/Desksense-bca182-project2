@@ -55,6 +55,7 @@ Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.
 - [Verification matrix](verification/VERIFICATION.md)
 - [Coldboot diagnostic design](documentation/COLDBOOT_DIAGNOSTIC_DESIGN.md)
 - [Development environment audit](documentation/DEVELOPMENT_ENVIRONMENT.md)
+- [Step 2.6B integrated firmware design](documentation/INTEGRATED_FIRMWARE_DESIGN.md)
 - [Step 1.8 LED/UART hardware test procedure and evidence](verification/PHASE1_STEP1.8_HARDWARE_TEST.md)
 - [Phase 1 final review](verification/PHASE1_FINAL_REPORT.md)
 - [Persistent Copilot instructions](.github/copilot-instructions.md)

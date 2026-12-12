@@ -1,0 +1,74 @@
+DeskSense Step 2.6B Integrated Firmware Foundation Evidence
+Status: SOFTWARE-VERIFIED / compile-only
+Physical upload, COM5 access, reset, flash, execution: NOT PERFORMED
+
+Build command:
+python -m platformio run -e desksense_step2_integrated
+
+Clean rebuild command:
+python -m platformio run -t clean -e desksense_step2_integrated
+python -m platformio run -e desksense_step2_integrated
+
+Resolved packages:
+- PlatformIO Core 6.2.0
+- ststm32 20.0.0
+- framework-stm32cubef4 1.28.3
+- tool-ldscripts-ststm32 0.3.0
+- toolchain-gccarmnoneeabi 1.70201.0
+- Compiler GNU Arm 7.2.1
+
+Environment:
+- board = desksense_rtspark_hw11
+- framework = stm32cube
+- build macro = DESKSENSE_STEP2_INTEGRATED_BUILD=1
+- integrated heap = 32768 bytes
+- existing environment heap = 16384 bytes
+- FPU = fpv4-sp-d16 hard-float
+
+Clean integrated build:
+- PlatformIO RAM: 33356 / 131072 bytes
+- PlatformIO Flash: 11852 / 1048576 bytes
+- ELF text/data/bss/dec: 12136 / 124 / 34780 / 47040 bytes
+- ELF size: 148816 bytes
+- BIN size: 12268 bytes
+
+Heap isolation:
+- desksense_hw11 ucHeap size: 0x4000 / 16384 bytes
+- desksense_step2_integrated ucHeap size: 0x8000 / 32768 bytes
+
+ELF:
+- main: present
+- Reset_Handler: present
+- SystemInit: present
+- SVC_Handler: present
+- PendSV_Handler: present
+- SysTick_Handler: present
+- TIM6_DAC_IRQHandler: present
+- xTaskCreate: present
+- vTaskStartScheduler: present
+- ARM Cortex-M4F hard-float ABI
+
+Nine-environment build memory:
+- desksense_hw11: SRAM 17308; Flash 12200
+- desksense_step2_probe: SRAM 636; Flash 11324
+- desksense_step2_env: SRAM 764; Flash 12824
+- desksense_step2_i2c2_probe: SRAM 700; Flash 11268
+- desksense_step2_ap3216c: SRAM 924; Flash 14928
+- desksense_step2_icm20608: SRAM 928; Flash 19104
+- desksense_step2_icm20608_readable: SRAM 932; Flash 19368
+- desksense_step2_icm20608_coldboot: SRAM 1716; Flash 20492
+- desksense_step2_integrated: SRAM 33356; Flash 11852
+
+Host regression:
+- 13 + 48 + 71 + 377 + 367 + 911 + 51 + 75 = 1913 assertions passed
+
+Warnings:
+- No compiler or linker warnings were observed in the clean integrated build.
+
+Scope:
+- One foundation task.
+- One-second heap/stack/uptime health reporting.
+- No sensor acquisition.
+- No snapshots.
+- No I2C2 mutex.
+- No Wi-Fi, MQTT, LCD, buttons, buzzer, or LED matrix integration.

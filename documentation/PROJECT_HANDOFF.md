@@ -72,6 +72,18 @@ Step 2.5C verified isolated IMU operation, the readable image's ST-LINK programm
 
 Evidence limitations: Capture C original size is 17,642 bytes and original SHA-256 is `f07b66f1efeb372e6f26b0dc7ded58043a6956b21d5e91e523ba80f36988b805`; the normalized local copy is 17,564 bytes and SHA-256 `0693d4590e9b7743290c68043d881f3a45eda23a8da6980d8f384d6f84964607`. d0=1 proves PINRST was set but not POR/cold power-on by itself. Operator power-cycle confirmation is separate evidence.
 
+## Step 2.6B implementation status
+
+The ninth `desksense_step2_integrated` environment is software-verified. It uses a 32 KiB isolated FreeRTOS heap, one foundation task, TIM6 HAL timebase, FreeRTOS SysTick, USART1 health reporting, and existing fault hooks. It does not create sensor tasks, snapshots, I2C2 mutex logic, Wi-Fi, MQTT, or production sensor acquisition.
+
+Clean integrated memory is 33,356 bytes RAM and 11,852 bytes Flash. ELF verification confirms one `main`, the 32 KiB `ucHeap`, SVC/PendSV/SysTick/TIM6 handlers, FreeRTOS scheduler symbols, and Cortex-M4F hard-float ABI.
+
+## Step 2.6B implementation handoff
+
+The ninth `desksense_step2_integrated` environment is software-verified. It has one foundation task and 32 KiB heap allocation isolated to the integrated environment. Existing environments remain at 16 KiB. Clean build memory is 33,356 bytes RAM and 11,852 bytes Flash.
+
+No production sensor task, snapshot queue, I2C2 mutex, Wi-Fi, MQTT, LCD, button, buzzer, or LED-matrix application behavior was implemented. Sensor acquisition and shared-bus integration remain for Step 2.6C and later authorized work.
+
 ## Instructions for future AI agents
 
 Read this file plus `PROJECT_REQUIREMENTS.md`, `ROADMAP.md`, and `PROGRESS.md` before implementation. Inspect Git state and preserve user files. Work only on the authorized phase/step; do not infer requirements or board mappings; keep provisional decisions labeled. Do not install software, alter global settings, commit, push, flash, or proceed to another phase without approval. Use real test results only and update progress/handoff/verification after authorized implementation.
@@ -144,7 +156,7 @@ Host validation added 75 checks. All eight PlatformIO environments clean-build; 
 
 ### Step 2.6 planning handoff
 
-**Planning only.** Reuse the isolated environmental, AP3216C and ICM20608 drivers and leave the existing diagnostic build profiles available. The environmental AHT10/AHT21 identity discrepancy remains open. The IMU functional results support integration planning. Formal Step 2.5 closure and physical automatic bus recovery retain the statuses in the [final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md).
+**Planning and next implementation milestone only.** Reuse the isolated environmental, AP3216C and ICM20608 drivers and leave the existing diagnostic build profiles available. The environmental AHT10/AHT21 identity discrepancy remains open. Step 2.6B is complete; Step 2.6C may add shared I2C2 ownership, snapshot queues and sensor tasks only after separate authorization. Physical automatic bus recovery remains INCONCLUSIVE.
 
 | Proposed role | Target period | Initial priority | Initial stack budget |
 |---|---:|---:|---:|

@@ -14,7 +14,11 @@
 #define configUSE_TIME_SLICING                     1
 #define configMAX_PRIORITIES                       5U
 #define configMINIMAL_STACK_SIZE                   128U
+#if defined(DESKSENSE_STEP2_INTEGRATED_BUILD)
+#define configTOTAL_HEAP_SIZE                      (32U * 1024U)
+#else
 #define configTOTAL_HEAP_SIZE                      (16U * 1024U)
+#endif
 #define configMAX_TASK_NAME_LEN                    16U
 #define configUSE_16_BIT_TICKS                     0
 #define configIDLE_SHOULD_YIELD                    1
