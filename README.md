@@ -2,7 +2,7 @@
 
 **DeskSense: An IoT-Based Study Workspace Condition Monitoring and Control System Using STM32F407 and FreeRTOS**
 
-> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated environmental and optical acquisition passed the Step 2.6E.3A hardware checkpoint. Shared-I2C2 contention and remaining Phase 2 peripherals are pending.
+> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated environmental and optical acquisition passed the Step 2.6E.3A hardware checkpoint. Step 2.6E.3B verified contention on a separate mutex. Concurrent physical I2C2 timing and the remaining Phase 2 peripherals are pending.
 
 ## Project overview
 
@@ -33,7 +33,9 @@ The intended data path is onboard sensors → STM32 acquisition and processing �
 
 ## Current development status
 
-Step 2.6E.3A passed the integrated hardware checkpoint. The owner’s verified ST-LINK upload and reset capture show 119 consecutive health records over 118 seconds. Environmental and optical readings were valid in the counted records with no reported faults, sensor communication errors or deadline misses. The next target checkpoint is mutex contention and priority inheritance. [Hardware report](verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
+Step 2.6E.3B verified real FreeRTOS handoff, timeout and priority inheritance in ten repetitions on a separate test mutex while environmental and optical acquisition continued. All 200 trace events were present. The capture reached 63 seconds of the planned 65 and included 16 post-verdict health records. Functional verification passed, with the duration deviation pending owner disposition. [Hardware report](verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
+
+Step 2.6E.3A passed the integrated hardware checkpoint. The owner’s verified ST-LINK upload and reset capture show 119 consecutive health records over 118 seconds. Environmental and optical readings were valid in the counted records with no reported faults, sensor communication errors or deadline misses. The next target checkpoint is mutex contention and priority inheritance using the software-verified diagnostic profile. [Hardware report](verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
 
 Step 2.6E.3 added the integrated AP3216C task with bounded I2C2 ownership and independent ALS, proximity and IR validity. All 2,505 host checks and nine builds passed. Integrated hardware response and continuity subsequently passed Step 2.6E.3A. Target mutex contention and priority inheritance remain pending. [Step 2.6E.3 verification evidence](verification/evidence/phase2-step2.6e3-optical-task-build.txt)
 

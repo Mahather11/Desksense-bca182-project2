@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6E.3A hardware verification passed for integrated environmental and optical operation. Step 2.6E.3B target mutex contention is planned and awaits authorization.
+**Current milestone** — Step 2.6E.3B functional hardware verification passed. Its 63-second observation reached all functional criteria and is two seconds short of the planned duration. Owner disposition and separate Step 2.6E.4 authorization remain pending.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -163,4 +163,16 @@ All 61 new assertions and the baseline passed. Nine builds and a clean integrate
 
 The project owner's ST-LINK transcript verifies programming and reset of the integrated image. The serial capture has 119 consecutive health records from 1,000 to 119,000 ticks, spanning 118 seconds. There are 60 distinct valid environmental snapshots and 118 complete optical groups with repeated light and object response. The partial restart and end-of-capture records remain in the archived bytes and were excluded from measurements. No post-reset fault, communication error, deadline miss, skipped period or mutex timeout was reported.
 
-Free and minimum-ever free heap remained 24,512 B. Post-reset environmental, optical and health stack high-water margins were 1,020, 1,464 and 1,680 B. The sole runtime I2C2 user reported 0 wait ticks, 6 total ownership ticks, and a 2-tick maximum group hold. Physical bus recovery remains inconclusive. Step 2.6E.3A is closed for this capture scope. Step 2.6E.3B awaits authorization. [Hardware report](../verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
+Free and minimum-ever free heap remained 24,512 B. Post-reset environmental, optical and health stack high-water margins were 1,020, 1,464 and 1,680 B. The sole runtime I2C2 user reported 0 wait ticks, 6 total ownership ticks, and a 2-tick maximum group hold. Physical bus recovery remains inconclusive. Step 2.6E.3A is closed for this capture scope. Step 2.6E.3B now provides the separate diagnostic for target contention. [Hardware report](../verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
+
+## Step 2.6E.3B runtime mutex contention diagnostic
+
+The Git remote head, local HEAD and origin/main matched `063d6d5da07a4b591198251b04fdb1ebb09a9d39`. The baseline reproduced 2,505 assertions and nine builds. The isolated profile now uses a separate diagnostic mutex and three notification-synchronized tasks while existing acquisition and reporting continue. All 55 new checks passed, for 2,560 total. Ten builds and two clean integrated-profile builds passed. All nine original firmware binaries match baseline. The diagnostic image uses 36,916 B SRAM and 31,468 B flash, with an estimated 3,464 B runtime heap allocation inside the current 32 KiB reserve. [Build and regression evidence](../verification/evidence/phase2-step2.6e3b-contention-build.txt)
+
+Target evidence is recorded below. The original acceptance procedure remains available. [Manual hardware test](../verification/PHASE2_STEP2.6E3B_HARDWARE_TEST.md)
+
+## Step 2.6E.3B hardware verification closure
+
+ST-LINK programming and verification of the contention profile succeeded. All 200 trace events independently establish the ten functional repetitions. Ownership handoff, priority inheritance and restoration, zero-wait rejection, timed rejection at 50 ticks and retry all passed. I2C2 started idle. The 63 post-reset health records recorded continuous valid sensing with no errors or deadline misses. The 63-second uptime ends two seconds short of the procedure target. Sixteen records follow the verdict, and acceptance without repeating the test is recommended pending owner disposition and applicable instructor requirements. [Hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
+
+The Step 2.6E.4 motion producer is planned for separate software authorization. Shared production-bus timing and 100 ms IMU deadline compliance remain target gates. [Motion plan](INTEGRATED_FIRMWARE_DESIGN.md#step-26e4-motion-acquisition-plan)

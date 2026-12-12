@@ -60,7 +60,13 @@
 #define INCLUDE_vTaskDelayUntil                    1
 #define INCLUDE_uxTaskGetStackHighWaterMark        1
 #define INCLUDE_xTaskGetSchedulerState             1
+#if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
+#define INCLUDE_vTaskSuspend                       1
+#define INCLUDE_eTaskGetState                      1
+#define INCLUDE_uxTaskPriorityGet                  1
+#else
 #define INCLUDE_vTaskSuspend                       0
+#endif
 #define INCLUDE_vTaskDelete                        0
 
 void DeskSense_AssertFailed(uint32_t line);

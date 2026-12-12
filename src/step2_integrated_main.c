@@ -16,6 +16,9 @@
 #include "sensor_snapshot_ipc.h"
 #include "environmental_task.h"
 #include "optical_task.h"
+#if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
+#include "mutex_contention_diag.h"
+#endif
 
 enum {
     INTEGRATED_FAULT_NONE = 0U,
@@ -49,6 +52,9 @@ static volatile const char *s_fault_task_name;
 static I2c2BusMutex s_i2c2_bus_mutex;
 static bool s_creating_snapshot_queues;
 static bool s_uart_timed_out;
+#if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
+static bool s_creating_mutex_diagnostic;
+#endif
 
 static void Integrated_Fail(uint32_t fault_code)
 {
@@ -258,9 +264,14 @@ static bool Integrated_SendHealth(const char *record, uint16_t length)
 {
     /* A higher-priority acquisition can stretch a polling UART send.
      * On timeout, discard this report cycle and resync at the next one. */
-    return (!s_uart_timed_out || Integrated_Report("\r\n")) &&
+    const bool sent = (!s_uart_timed_out || Integrated_Report("\r\n")) &&
            Integrated_Transmit((const uint8_t *)record, length) &&
            Integrated_ReportEnvironmental() && Integrated_ReportOptical();
+#if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
+    return sent && MutexContentionDiag_Report(Integrated_Transmit);
+#else
+    return sent;
+#endif
 }
 
 static void Integrated_HealthTask(void *argument)
@@ -320,6 +331,11 @@ static void Integrated_HealthTask(void *argument)
 void vApplicationMallocFailedHook(void)
 {
     /* Let snapshot Init delete earlier queues before main fails startup. */
+#if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
+    if (s_creating_mutex_diagnostic) {
+        return;
+    }
+#endif
     if (!s_creating_snapshot_queues) {
         Integrated_Fail(INTEGRATED_FAULT_MALLOC);
     }
@@ -415,6 +431,11 @@ int main(void)
         Integrated_Fail(INTEGRATED_FAULT_TASK_CREATE);
     }
 
+#if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
+    s_creating_mutex_diagnostic = true;
+    MutexContentionDiag_Start();
+    s_creating_mutex_diagnostic = false;
+#endif
     vTaskStartScheduler();
     Integrated_Fail(INTEGRATED_FAULT_SCHEDULER_RETURNED);
     return 0;
