@@ -281,6 +281,16 @@ python -m platformio run -e desksense_step2_icm20608_readable
 | VER-69 | Contention result aggregation and trace boundaries | PASS in software. All 55 new checks and 2,505 baseline assertions pass. An additional host UART harness verified the output bound, resynchronization and in-order retry of 200 trace events after two forced send timeouts. |
 | VER-70 | Ten profile builds and clean integrated images | PASS. All nine original firmware binaries match the baseline. Both clean integrated-profile builds pass. Diagnostic ELF links all three tasks, the supported priority/notification APIs and kernel mutex paths. Diagnostic size is 36,916 B SRAM and 31,468 B flash. Heap reservation remains 32 KiB. |
 | VER-71 | Target synthetic contention and sensor continuity | Functional PASS. All ten repetitions, 200 trace events, ten measured 50-tick timeouts, twenty priority restorations and continuing sensor acquisition independently verified. The separate test mutex leaves physical shared I2C2 timing and the IMU deadline open. |
-| VER-72 | Planned observation and post-verdict continuity | 63 seconds of uptime against the 65-second minimum, with 62 seconds between first and last health records. Sixteen post-verdict records exceed the required ten. Recommend accepting without repetition pending owner disposition and applicable instructor requirements. [Hardware report](PHASE2_STEP2.6E3B_HARDWARE_REPORT.md) |
+| VER-72 | Planned observation and post-verdict continuity | 63 seconds of uptime against the 65-second minimum, with 62 seconds between first and last health records. Sixteen post-verdict records exceed the required ten. The project owner authorized proceeding with Step 2.6E.4 software integration while the original criterion and deviation remain recorded. [Hardware report](PHASE2_STEP2.6E3B_HARDWARE_REPORT.md) |
 
 [Software evidence](evidence/phase2-step2.6e3b-contention-build.txt) · [Manual hardware test](PHASE2_STEP2.6E3B_HARDWARE_TEST.md)
+
+## Step 2.6E.4 integrated motion acquisition
+
+| ID | Check | Result |
+|---|---|---|
+| VER-73 | Integrated ICM identity/configuration, guarded reads, failures, timing and event handling | SOFTWARE PASS. 72 motion-task assertions exercise the real driver with mocked bus and RTOS timing. 39 formatter assertions cover freshness, bounds, wrap and timeout cursor retention. All 2,671 assertions pass. |
+| VER-74 | Ten firmware builds, clean integrated ELF and binary comparison | SOFTWARE PASS. Production links all three sensor tasks and excludes synthetic contention. SRAM 33,552 B, flash 33,064 B, FreeRTOS heap reservation 32 KiB. Nine other firmware binaries match their baseline and previously recorded SHA-256 values. |
+| VER-75 | Concurrent production hardware I2C2, motion response, and scheduling/memory margins | TARGET PENDING. Record actual wait, hold and response distributions, sequence continuity, motion assert/clear response, errors, missed deadlines, skipped releases, and stack and heap margins in Step 2.6E.5. |
+
+[Software evidence](evidence/phase2-step2.6e4-motion-task-build.txt) · [Step 2.6E.5 target plan](../documentation/INTEGRATED_FIRMWARE_DESIGN.md#step-26e5-concurrent-acquisition-verification-plan)

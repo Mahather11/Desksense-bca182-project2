@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6E.3B functional hardware verification passed. Its 63-second observation reached all functional criteria and is two seconds short of the planned duration. Owner disposition and separate Step 2.6E.4 authorization remain pending.
+**Current milestone** — Step 2.6E.4 motion integration is software-verified. The owner proceeded from the Step 2.6E.3B functional PASS with the documented 63-second observation. Step 2.6E.5 target verification remains pending.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -175,4 +175,12 @@ Target evidence is recorded below. The original acceptance procedure remains ava
 
 ST-LINK programming and verification of the contention profile succeeded. All 200 trace events independently establish the ten functional repetitions. Ownership handoff, priority inheritance and restoration, zero-wait rejection, timed rejection at 50 ticks and retry all passed. I2C2 started idle. The 63 post-reset health records recorded continuous valid sensing with no errors or deadline misses. The 63-second uptime ends two seconds short of the procedure target. Sixteen records follow the verdict, and acceptance without repeating the test is recommended pending owner disposition and applicable instructor requirements. [Hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
 
-The Step 2.6E.4 motion producer is planned for separate software authorization. Shared production-bus timing and 100 ms IMU deadline compliance remain target gates. [Motion plan](INTEGRATED_FIRMWARE_DESIGN.md#step-26e4-motion-acquisition-plan)
+Step 2.6E.4 subsequently integrated the motion producer in software. Shared production-bus timing and 100 ms IMU deadline compliance remain target gates. [Motion plan](INTEGRATED_FIRMWARE_DESIGN.md#step-26e4-motion-acquisition-plan)
+
+## Step 2.6E.4 integrated motion acquisition
+
+The baseline was local commit `f16a668795e83da2a2a0dc002b7c4e2486eb96bf`, one commit ahead of fetched `origin/main` at `063d6d5da07a4b591198251b04fdb1ebb09a9d39`. The Step 2.6E.3B implementation and hardware evidence were committed locally and the owner authorized this software scope. The 63-second observation remains distinct from the original 65-second criterion.
+
+The priority-4 ICM20608 task now uses its validated profile, coherent shared-I2C2 groups, deadline-aware waits and retries, and motion snapshot/event IPC. It runs on a 100 ms grid once initialized. Initialization failures remain visible and stay outside the periodic deadline count. The health task reports motion and advances the event cursor only after successful transmission of the captured snapshot.
+
+All 2,560 baseline and 111 new assertions passed. Ten builds and a clean production rebuild passed. Production uses 33,552 B SRAM and 33,064 B flash with the 32 KiB heap retained. The other nine firmware binaries match baseline and the prior recorded hashes. Concurrent production I2C2 timing and motion responsiveness are still target checks. [Software evidence](../verification/evidence/phase2-step2.6e4-motion-task-build.txt) · [Step 2.6E.5 plan](INTEGRATED_FIRMWARE_DESIGN.md#step-26e5-concurrent-acquisition-verification-plan)

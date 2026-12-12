@@ -16,6 +16,10 @@
 #include "sensor_snapshot_ipc.h"
 #include "environmental_task.h"
 #include "optical_task.h"
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+#include "motion_task.h"
+#include "motion_status.h"
+#endif
 #if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
 #include "mutex_contention_diag.h"
 #endif
@@ -45,6 +49,11 @@ static TaskHandle_t s_integrated_health_task;
 static TaskHandle_t s_environmental_task;
 static TaskHandle_t s_optical_task;
 static OpticalTaskConfig s_optical_config;
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+static TaskHandle_t s_motion_task;
+static MotionTaskConfig s_motion_config;
+static MotionEventCursor s_motion_cursor;
+#endif
 static volatile uint32_t s_fault_code;
 static volatile uint32_t s_fault_line;
 static volatile uint32_t s_foundation_task_count;
@@ -114,6 +123,10 @@ static void Integrated_PrepareI2c2(void)
     }
     s_optical_config.mutex = &s_i2c2_bus_mutex;
     s_optical_config.startup_bus_error = result;
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+    s_motion_config.mutex = &s_i2c2_bus_mutex;
+    s_motion_config.startup_bus_error = result;
+#endif
     if (init != HW_I2C2_OK) {
         if (!Integrated_Report("i2c2 init=%s state=UNAVAILABLE\r\n", HwI2c2_ResultName(init))) {
             Integrated_Fail(INTEGRATED_FAULT_UART_TX);
@@ -260,6 +273,22 @@ static bool Integrated_ReportOptical(void)
                              (unsigned long)snapshot.i2c2_transaction_ticks);
 }
 
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+static bool Integrated_ReportMotion(void)
+{
+    MotionSnapshot snapshot;
+    const SnapshotIpcResult result = SensorSnapshotIpc_PeekMotion(&snapshot);
+    if (result != SNAPSHOT_IPC_OK && result != SNAPSHOT_IPC_EMPTY) {
+        return false;
+    }
+    const unsigned long stack_bytes =
+        (unsigned long)uxTaskGetStackHighWaterMark(s_motion_task) * sizeof(StackType_t);
+    return MotionStatus_Report(result == SNAPSHOT_IPC_OK ? &snapshot : NULL,
+                               xTaskGetTickCount(), stack_bytes, &s_motion_cursor,
+                               Integrated_Transmit);
+}
+#endif
+
 static bool Integrated_SendHealth(const char *record, uint16_t length)
 {
     /* A higher-priority acquisition can stretch a polling UART send.
@@ -269,6 +298,8 @@ static bool Integrated_SendHealth(const char *record, uint16_t length)
            Integrated_ReportEnvironmental() && Integrated_ReportOptical();
 #if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
     return sent && MutexContentionDiag_Report(Integrated_Transmit);
+#elif defined(DESKSENSE_MOTION_TASK_BUILD)
+    return sent && Integrated_ReportMotion();
 #else
     return sent;
 #endif
@@ -378,7 +409,11 @@ int main(void)
     if (!Integrated_Report(
             "DeskSense PHASE2-6B INTEGRATED FOUNDATION "
             "MCU=STM32F407ZGT6 HAL=0x%08lX FreeRTOS=%s "
-            "HEAP=32768B ENV=0x38 ENV_MODEL=UNCONFIRMED OPT=0x1E\r\n",
+            "HEAP=32768B ENV=0x38 ENV_MODEL=UNCONFIRMED OPT=0x1E"
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+            " MOTION=0x68"
+#endif
+            "\r\n",
             (unsigned long)HAL_GetHalVersion(),
             tskKERNEL_VERSION_NUMBER)) {
         Integrated_Fail(INTEGRATED_FAULT_UART_TX);
@@ -430,6 +465,19 @@ int main(void)
     if (task_result != pdPASS) {
         Integrated_Fail(INTEGRATED_FAULT_TASK_CREATE);
     }
+
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+    task_result = xTaskCreate(
+        MotionTask_Run,
+        "motion",
+        MOTION_TASK_STACK_WORDS,
+        &s_motion_config,
+        MOTION_TASK_PRIORITY,
+        &s_motion_task);
+    if (task_result != pdPASS) {
+        Integrated_Fail(INTEGRATED_FAULT_TASK_CREATE);
+    }
+#endif
 
 #if defined(DESKSENSE_MUTEX_CONTENTION_BUILD)
     s_creating_mutex_diagnostic = true;

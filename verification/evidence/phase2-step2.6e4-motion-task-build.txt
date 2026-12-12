@@ -1,0 +1,504 @@
+DeskSense Step 2.6E.4 - integrated motion acquisition software verification
+
+Local baseline HEAD: f16a668795e83da2a2a0dc002b7c4e2486eb96bf
+origin/main after fetch: 063d6d5da07a4b591198251b04fdb1ebb09a9d39
+Local main was one commit ahead and contained the committed Step 2.6E.3B
+implementation and hardware evidence. The project owner authorized proceeding.
+The previous synthetic mutex functional PASS is separate from its 63-second
+observation and the original 65-second criterion.
+
+PlatformIO Core, version 6.2.0. Host GCC 16.2.0.
+Host commands ran fail-fast. Temporary executable locations are abbreviated.
+Build output below retains the actual command, toolchain, size and status.
+No compiler or linker warnings on any final build.
+
+Baseline before editing
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c -o <host-test-temp>/diagnostic_status.exe
+exit=0
+
+> <host-test-temp>/diagnostic_status.exe
+diagnostic_status: 13 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c -o <host-test-temp>/soft_i2c.exe
+exit=0
+
+> <host-test-temp>/soft_i2c.exe
+soft_i2c: 48 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/aht_sensor.c src/aht_sensor_soft_i2c.c src/soft_i2c.c tests/aht_sensor_test.c -o <host-test-temp>/aht_sensor.exe
+exit=0
+
+> <host-test-temp>/aht_sensor.exe
+aht_sensor: 71 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_I2C2_PROBE_BUILD=1 src/hw_i2c2.c src/i2c2_address_probe.c tests/hw_i2c2_test.c -o <host-test-temp>/hw_i2c2.exe
+exit=0
+
+> <host-test-temp>/hw_i2c2.exe
+hw_i2c2: 377 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_AP3216C_BUILD=1 src/ap3216c.c tests/ap3216c_test.c -o <host-test-temp>/ap3216c.exe
+exit=0
+
+> <host-test-temp>/ap3216c.exe
+ap3216c: 367 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_BUILD=1 src/icm20608.c tests/icm20608_test.c -o <host-test-temp>/icm20608.exe -lm
+exit=0
+
+> <host-test-temp>/icm20608.exe
+ICM20608: 911 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_BUILD=1 -DDESKSENSE_STEP2_ICM20608_READABLE_BUILD=1 src/icm20608.c src/icm20608_report.c tests/icm20608_report_test.c -o <host-test-temp>/icm20608_report.exe -lm
+exit=0
+
+> <host-test-temp>/icm20608_report.exe
+ICM20608 summary: 51 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_COLDBOOT_BUILD=1 src/coldboot_record.c tests/coldboot_record_test.c -o <host-test-temp>/coldboot_record.exe
+exit=0
+
+> <host-test-temp>/coldboot_record.exe
+Coldboot record: 75 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -D__ARM_ARCH=7 -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/i2c2_bus_mutex.c tests/i2c2_bus_mutex_test.c -o <host-test-temp>/i2c2_bus_mutex.exe
+exit=0
+
+> <host-test-temp>/i2c2_bus_mutex.exe
+I2C2 bus mutex: 333 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/sensor_snapshot.c src/sensor_snapshot_ipc.c tests/sensor_snapshot_ipc_test.c -o <host-test-temp>/sensor_snapshot_ipc.exe
+exit=0
+
+> <host-test-temp>/sensor_snapshot_ipc.exe
+Sensor snapshot IPC: 163 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/environmental_task.c src/sensor_snapshot.c src/aht_sensor.c src/aht_sensor_soft_i2c.c tests/environmental_task_test.c -o <host-test-temp>/environmental_task.exe
+exit=0
+
+> <host-test-temp>/environmental_task.exe
+Environmental task: 35 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/optical_task.c src/sensor_snapshot.c src/ap3216c.c tests/optical_task_test.c -o <host-test-temp>/optical_task.exe
+exit=0
+
+> <host-test-temp>/optical_task.exe
+Optical task: 61 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/mutex_contention_check.c tests/mutex_contention_check_test.c -o <host-test-temp>/mutex_contention_check.exe
+exit=0
+
+> <host-test-temp>/mutex_contention_check.exe
+Mutex contention diagnostic: 55 checks passed
+exit=0
+
+> python -m platformio run -e desksense_hw11
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:02.285 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_probe
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.860 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_env
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.899 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_i2c2_probe
+Processing desksense_step2_i2c2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11268 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.926 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_ap3216c
+Processing desksense_step2_ap3216c (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.7% (used 924 bytes from 131072 bytes)
+Flash: [          ]   1.4% (used 14928 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.650 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608
+Processing desksense_step2_icm20608 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.7% (used 928 bytes from 131072 bytes)
+Flash: [          ]   1.8% (used 19104 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.708 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608_readable
+Processing desksense_step2_icm20608_readable (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.7% (used 932 bytes from 131072 bytes)
+Flash: [          ]   1.8% (used 19368 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.761 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608_coldboot
+Processing desksense_step2_icm20608_coldboot (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   1.3% (used 1716 bytes from 131072 bytes)
+Flash: [          ]   2.0% (used 20492 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.741 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_integrated
+Processing desksense_step2_integrated (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [===       ]  25.6% (used 33532 bytes from 131072 bytes)
+Flash: [          ]   2.5% (used 26004 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.719 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_mutex_contention
+Processing desksense_step2_mutex_contention (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [===       ]  28.2% (used 36916 bytes from 131072 bytes)
+Flash: [          ]   3.0% (used 31468 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.796 =========================
+exit=0
+
+Baseline: 2560 assertions in 13 suites, ten profile builds.
+
+Final verification
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c -o <host-test-temp>/diagnostic_status.exe
+exit=0
+
+> <host-test-temp>/diagnostic_status.exe
+diagnostic_status: 13 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c -o <host-test-temp>/soft_i2c.exe
+exit=0
+
+> <host-test-temp>/soft_i2c.exe
+soft_i2c: 48 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/aht_sensor.c src/aht_sensor_soft_i2c.c src/soft_i2c.c tests/aht_sensor_test.c -o <host-test-temp>/aht_sensor.exe
+exit=0
+
+> <host-test-temp>/aht_sensor.exe
+aht_sensor: 71 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_I2C2_PROBE_BUILD=1 src/hw_i2c2.c src/i2c2_address_probe.c tests/hw_i2c2_test.c -o <host-test-temp>/hw_i2c2.exe
+exit=0
+
+> <host-test-temp>/hw_i2c2.exe
+hw_i2c2: 377 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_AP3216C_BUILD=1 src/ap3216c.c tests/ap3216c_test.c -o <host-test-temp>/ap3216c.exe
+exit=0
+
+> <host-test-temp>/ap3216c.exe
+ap3216c: 367 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_BUILD=1 src/icm20608.c tests/icm20608_test.c -o <host-test-temp>/icm20608.exe -lm
+exit=0
+
+> <host-test-temp>/icm20608.exe
+ICM20608: 911 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_BUILD=1 -DDESKSENSE_STEP2_ICM20608_READABLE_BUILD=1 src/icm20608.c src/icm20608_report.c tests/icm20608_report_test.c -o <host-test-temp>/icm20608_report.exe -lm
+exit=0
+
+> <host-test-temp>/icm20608_report.exe
+ICM20608 summary: 51 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_COLDBOOT_BUILD=1 src/coldboot_record.c tests/coldboot_record_test.c -o <host-test-temp>/coldboot_record.exe
+exit=0
+
+> <host-test-temp>/coldboot_record.exe
+Coldboot record: 75 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -D__ARM_ARCH=7 -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/i2c2_bus_mutex.c tests/i2c2_bus_mutex_test.c -o <host-test-temp>/i2c2_bus_mutex.exe
+exit=0
+
+> <host-test-temp>/i2c2_bus_mutex.exe
+I2C2 bus mutex: 333 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/sensor_snapshot.c src/sensor_snapshot_ipc.c tests/sensor_snapshot_ipc_test.c -o <host-test-temp>/sensor_snapshot_ipc.exe
+exit=0
+
+> <host-test-temp>/sensor_snapshot_ipc.exe
+Sensor snapshot IPC: 163 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/environmental_task.c src/sensor_snapshot.c src/aht_sensor.c src/aht_sensor_soft_i2c.c tests/environmental_task_test.c -o <host-test-temp>/environmental_task.exe
+exit=0
+
+> <host-test-temp>/environmental_task.exe
+Environmental task: 35 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 src/optical_task.c src/sensor_snapshot.c src/ap3216c.c tests/optical_task_test.c -o <host-test-temp>/optical_task.exe
+exit=0
+
+> <host-test-temp>/optical_task.exe
+Optical task: 61 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/mutex_contention_check.c tests/mutex_contention_check_test.c -o <host-test-temp>/mutex_contention_check.exe
+exit=0
+
+> <host-test-temp>/mutex_contention_check.exe
+Mutex contention diagnostic: 55 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 -DDESKSENSE_MOTION_TASK_BUILD=1 src/motion_task.c src/icm20608.c src/sensor_snapshot.c tests/motion_task_test.c -o <host-test-temp>/motion_task.exe-lm
+exit=0
+
+> <host-test-temp>/motion_task.exe
+Motion task: 72 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_INTEGRATED_BUILD=1 -DDESKSENSE_MOTION_TASK_BUILD=1 src/motion_status.c src/sensor_snapshot.c src/icm20608.c tests/motion_status_test.c -o <host-test-temp>/motion_status.exe-lm
+exit=0
+
+> <host-test-temp>/motion_status.exe
+Motion status: 39 checks passed (longest line 218 bytes)
+exit=0
+
+> python -m platformio run -e desksense_hw11
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:02.799 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_probe
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.732 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_env
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.788 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_i2c2_probe
+Processing desksense_step2_i2c2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11268 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.630 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_ap3216c
+Processing desksense_step2_ap3216c (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.7% (used 924 bytes from 131072 bytes)
+Flash: [          ]   1.4% (used 14928 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.613 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608
+Processing desksense_step2_icm20608 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.7% (used 928 bytes from 131072 bytes)
+Flash: [          ]   1.8% (used 19104 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.803 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608_readable
+Processing desksense_step2_icm20608_readable (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   0.7% (used 932 bytes from 131072 bytes)
+Flash: [          ]   1.8% (used 19368 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.606 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608_coldboot
+Processing desksense_step2_icm20608_coldboot (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [          ]   1.3% (used 1716 bytes from 131072 bytes)
+Flash: [          ]   2.0% (used 20492 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.639 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_integrated
+Processing desksense_step2_integrated (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [===       ]  25.6% (used 33552 bytes from 131072 bytes)
+Flash: [          ]   3.2% (used 33064 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:02.192 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_mutex_contention
+Processing desksense_step2_mutex_contention (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [===       ]  28.2% (used 36916 bytes from 131072 bytes)
+Flash: [          ]   3.0% (used 31468 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.636 =========================
+exit=0
+
+> python -m platformio run -t clean -e desksense_step2_integrated
+Processing desksense_step2_integrated (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:00.948 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_integrated
+Processing desksense_step2_integrated (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+ - framework-stm32cubef4 @ 1.28.3
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+RAM:   [===       ]  25.6% (used 33552 bytes from 131072 bytes)
+Flash: [          ]   3.2% (used 33064 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:06.449 =========================
+exit=0
+
+Final: 2671 assertions in 15 suites. Motion task 72, motion status 39, 111 new.
+All ten profile builds, one clean command and a clean production rebuild passed.
+
+Binary SHA-256 comparison against the pre-edit build and recorded Step 2.6E.3B hashes
+
+desksense_hw11
+  before b6ea19b94bf43b5dabd5c9af1e71feb6fbd144722f937941fce0dbea41387816
+  after  b6ea19b94bf43b5dabd5c9af1e71feb6fbd144722f937941fce0dbea41387816
+  outcome matches baseline and prior evidence
+desksense_step2_probe
+  before 1119d2860a824b0993ad5e2f9f8092dbf8b4b5a85552eb2b50ea5a6fd68aa67d
+  after  1119d2860a824b0993ad5e2f9f8092dbf8b4b5a85552eb2b50ea5a6fd68aa67d
+  outcome matches baseline and prior evidence
+desksense_step2_env
+  before 09f92abc54bb2505bfa8dd4f49fb6c24e0c2fa7e79a3f1321b3ebd06b1d6506a
+  after  09f92abc54bb2505bfa8dd4f49fb6c24e0c2fa7e79a3f1321b3ebd06b1d6506a
+  outcome matches baseline and prior evidence
+desksense_step2_i2c2_probe
+  before be052fd9ad3c55014541769898b031d50428bbaeb54d609fce37023c844d022e
+  after  be052fd9ad3c55014541769898b031d50428bbaeb54d609fce37023c844d022e
+  outcome matches baseline and prior evidence
+desksense_step2_ap3216c
+  before 28c9ac599ad20011418089e43906ef3caf5fd46887ad18538d6cb57fbed27cce
+  after  28c9ac599ad20011418089e43906ef3caf5fd46887ad18538d6cb57fbed27cce
+  outcome matches baseline and prior evidence
+desksense_step2_icm20608
+  before 2b667f3c73c65ddafba6aa0c047aa007911b1ecce64a592c4e82958993d8f313
+  after  2b667f3c73c65ddafba6aa0c047aa007911b1ecce64a592c4e82958993d8f313
+  outcome matches baseline and prior evidence
+desksense_step2_icm20608_readable
+  before 03dc33499b82eb9b36e419bcca1389234e031cd949ab92ff64b8505b1c24f500
+  after  03dc33499b82eb9b36e419bcca1389234e031cd949ab92ff64b8505b1c24f500
+  outcome matches baseline and prior evidence
+desksense_step2_icm20608_coldboot
+  before 918311ec01f1ea920643adf15ad1d4c60abff9827def85fbb6fa961eda13ee48
+  after  918311ec01f1ea920643adf15ad1d4c60abff9827def85fbb6fa961eda13ee48
+  outcome matches baseline and prior evidence
+desksense_step2_integrated
+  before 6bbeb5e7f76272006bf79b0d305c9cfd6fc91c3c9a6fe5db40b80fb7fc2fd5cb
+  after  4a7ebd52f225a84afd18385fbbb1161070650b45ec2891e6fa6c809c3a8989ff
+  outcome expected production change
+desksense_step2_mutex_contention
+  before 719fc65d1921e92535b713c97dd9f3f5512584e195c2a742144a1cd3e2a451d5
+  after  719fc65d1921e92535b713c97dd9f3f5512584e195c2a742144a1cd3e2a451d5
+  outcome matches baseline and prior evidence
+
+The clean production image matches the incremental final production image.
+
+ARM ELF and allocation inspection
+
+All ten Cortex-M4F hard-float ELFs have one main and use the VFP register ABI.
+Production symbols: main, Reset_Handler, SystemInit, SVC_Handler, PendSV_Handler, SysTick_Handler, TIM6_DAC_IRQHandler, xTaskCreate, vTaskStartScheduler, OpticalTask_Run, EnvironmentalTask_Run, MotionTask_Run, Icm20608_Init, Icm20608_Read, Icm20608_UpdateMotion, I2c2BusMutex_Acquire, I2c2BusMutex_Release, I2c2BusMutex_IsOwnedByCurrentTask, HwI2c2_GetBusState, HwI2c2_ReadRegister, HwI2c2_WriteRegister, SensorSnapshotIpc_PublishMotion, SensorSnapshotIpc_PeekMotion, MotionStatus_Report, SensorSnapshot_PendingMotion, SensorSnapshot_AcknowledgeMotion.
+Diagnostic excludes the complete motion producer and formatter; production excludes synthetic contention tasks.
+Both integrated profiles reserve 32768 B for ucHeap.
+ELF text/data/bss/dec (production): 33344 / 128 / 34968 / 68440
+ELF text/data/bss/dec (contention): 31752 / 124 / 38340 / 70216
+ARM MotionSnapshot sizeof: previous 124 B, production 156 B.
+Production creates motion with 768 stack words. xTaskCreate requests 84 B for the TCB.
+Queue control data is 72 B based on xQueueGenericCreate; heap_4 adds an 8 B header and aligns to 8 B.
+Task allocation 3176 B, incremental motion queue allocation 32 B, combined 3208 B.
+
+A temporary host UART harness compiled the actual integrated send/resync
+control flow and new motion formatter with a mocked UART. It forced an event
+record timeout and verified preservation and subsequent cursor acknowledgement.
+
+Mocked integrated UART cycle: retained cursor on timeout, sent resync and repeated event history; maximum line 160 B.
+
+Timing policy (software analysis only)
+
+The shared startup owner initializes I2C2; the task preserves a 110 ms power
+guard, 6 ms wake delay and 100 ms device settling. Initialization uses the
+existing WHO_AM_I 0xAF write gate and finite driver operation count, with
+one-second retry delay after a failed attempt. Initialization does not count
+against the steady 100-tick deadline.
+
+A status poll releases on not-ready. A ready status read, burst and post-check
+are held together. Registers/configuration use complete read/write groups.
+The adapter reserves 28 ticks per transfer including a 2-tick allowance for
+a non-idle STOP margin. A burst is declined unless 56 ticks remain for the
+burst and post-check. Every motion take is limited to the remaining budget
+less one transfer reserve, capped at 50 ticks. A transfer already started
+completes through the existing HAL path. A tardy valid frame is discarded.
+
+The blocking CubeF4 memory read/write uses a 25 ms BUSY wait and the project
+passes a 20 ms timeout for register-address and data phase waits sharing the
+same starting HAL tick. Timeout loops test elapsed > timeout. The 26-tick
+call reserve and STOP allowance estimate timeout behavior; they do not bound
+scheduler/IRQ latency or physical bus acquisition. Observation of actual
+production wait/hold and IMU response is reserved for Step 2.6E.5.
+
+git diff --check and git diff --cached --check passed. Index empty.
+Historical evidence, optical/environmental sources, hardware I2C2 and mutex
+wrappers, snapshot IPC implementation, and contention sources remain unchanged.
+No firmware upload, hardware access, commit or push occurred.

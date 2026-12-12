@@ -1,6 +1,6 @@
 # Step 2.6 integrated firmware foundation
 
-**Status** — Step 2.6E.3A verified integrated sensing. Step 2.6E.3B verified real contention and priority inheritance on a separate test mutex while the existing sensors ran. The 63-second capture is two seconds short of the required startup uptime and awaits owner disposition. Concurrent physical I2C2 timing remains open. [Hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
+**Status** — Step 2.6E.4 is software-verified. Production contains independent environmental acquisition and shared-I2C2 optical and motion acquisition. Step 2.6E.3B established contention on a separate mutex. Its capture reached 63 seconds of the original 65-second criterion. The project owner proceeded with software integration. Concurrent physical timing remains open. [Contention hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
 
 ## Environment
 
@@ -27,7 +27,7 @@ ELF evidence confirms:
 - Existing `desksense_hw11`: `ucHeap` size `0x4000` = 16,384 bytes.
 - Integrated environment: `ucHeap` size `0x8000` = 32,768 bytes.
 
-The Step 2.6E.3 build reports 33,532 bytes of PlatformIO SRAM usage. The reserved 32 KiB FreeRTOS heap is included in that figure. Task and queue allocations draw from that reservation at runtime.
+The Step 2.6E.4 production build reports 33,552 bytes of PlatformIO SRAM usage. The reserved 32 KiB FreeRTOS heap is included in that figure. Task and queue allocations draw from that reservation at runtime.
 
 ## Implemented foundation
 
@@ -41,11 +41,11 @@ The integrated main performs:
 6. Startup identification banner.
 7. Shared I2C2 initialization, idle check and recovery if needed.
 8. I2C2 mutex and three snapshot queue allocations.
-9. Foundation health, environmental and optical task creation.
+9. Foundation health and sensor task creation. Production includes motion and the separate diagnostic profile includes the synthetic contention tasks.
 10. Scheduler startup.
 11. One-second heap, stack, uptime, fault and sensor reporting.
 
-The foundation task owns runtime USART1 reporting. It peeks the environmental and optical snapshots once per report cycle.
+The foundation task owns runtime USART1 reporting. It peeks each active sensor queue once per report cycle.
 
 Task allocation:
 
@@ -73,7 +73,7 @@ A snapshot allocation error rolls back earlier queues and enters the existing fa
 ## Preserved future constraints
 
 - Environmental acquisition remains on independent PE0/PE1 software I2C.
-- AP3216C is the sole integrated runtime hardware I2C2 user. Concurrent use by ICM20608 requires target contention and timing verification.
+- AP3216C and ICM20608 share the production hardware I2C2 mutex. Concurrent timing remains pending on target.
 - The AHT10/AHT21 model remains unconfirmed.
 - AP3216C lux scaling remains provisional.
 - Physical I2C2 stuck-bus recovery remains INCONCLUSIVE.
@@ -270,10 +270,46 @@ The 200-event trace verifies ten handoffs, ten inherited priorities of 4, twenty
 
 ## Step 2.6E.4 motion acquisition plan
 
-**Planning only.** Proceed with software implementation when separately authorized. Step 2.6E.3B verified contention on a separate synthetic mutex. Keep production AP3216C and ICM20608 concurrent target operation gated on measurements of actual I2C2 group ownership, wait, release jitter, and motion response. Preserve the existing diagnostic profiles, including the last verified integrated image, while developing the opt-in motion producer. [Contention hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
+**Software implementation complete. Target verification pending.** The project owner authorized Step 2.6E.4 after the functional Step 2.6E.3B mutex PASS. The historical observation remains 63 seconds against the original 65-second criterion. The previous hardware report and acceptance procedure are preserved. [Step 2.6E.3B hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
 
-1. Configure the task for the existing ICM20608 driver at seven-bit address `0x68` on hardware I2C2, priority 4, a 100 ms release grid, and a 768-word stack (3,072 B). Reuse integrated startup's I2C2 result and the existing shared priority-inheriting mutex. Preserve the IMU's 110 ms power-up guard, the `WHO_AM_I=0xAF` gate before writes, the verified 100 Hz sensor configuration, and the existing wake/warm-up sequence. Distinguish initialization from the periodic acquisition budget. Use scheduler-aware waits and publish unavailable or invalid status during startup or a failed bounded initialization attempt. [Existing IMU design](ICM20608_DESIGN.md)
-2. Carry the mutex through each complete HAL register transfer. Preserve write/readback groups and the AP3216C low/high latch pairs. For IMU acquisition, keep the five-byte profile read intact. Release ownership after clearing or polling data-ready when no sample is available, and before each 2 ms readiness or retry wait. When a poll detects data-ready, keep ownership across that status read, the 14-byte frame beginning at `0x3B`, and the post-burst status read. Reject the frame if the post-check sees a new update. Keep decoding, motion processing, snapshot publication, UART, and the 6 ms wake and 100 ms settling waits outside the critical bus group. Preserve the driver's before-and-after guard with a small adapter change if the current callbacks cannot express these boundaries. [ICM20608-G register map](https://invensense.tdk.com/wp-content/uploads/2015/03/RM-000030-v1.0.pdf#page=15)
-3. Use a shared remaining budget for each 100 ms acquisition, including release jitter, mutex waits, register groups, readiness delays, retries, and processing. The existing 50-tick cap is per mutex take, and the measured 50-tick synthetic rejection is insufficient for sizing physical groups. A first-ready acquisition uses five register calls. The current driver permits up to eight polls per frame and one retry, which can reach 23 calls and 34 ms of requested sleeps when both frames use all polls. HAL receives a 20 ms register timeout argument and has a 25 ms internal BUSY check. Even one 50-tick wait plus a slow three-call data group can consume more than the period. Check the remaining budget before waiting or retrying, keep mandatory freshness and coherency checks, skip expired releases and publish error status on budget exhaustion. Instrument per-attempt and maximum lock and transaction time alongside response, deadline misses, skips, and errors. Establish target limits from measured contention and bus timing. [STM32F4 HAL I2C implementation](https://github.com/STMicroelectronics/stm32f4xx-hal-driver/blob/master/Src/stm32f4xx_hal_i2c.c)
-4. Reuse the existing motion hysteresis, `SensorSnapshot_RecordMotion` and the typed motion latest-value queue. Preserve the monotonic motion event count and its latest-event tick across queue overwrites and invalid attempts. Keep current invalid data distinct from a previously valid result becoming stale after 500 ms. Preserve consumer cursor acknowledgement on successful delivery. Verify in host tests that group ordering, release-on-failure, unowned access rejection, deadline accounting, wraparound and motion event semantics hold with mocked contention.
-5. After software validation and separate board authorization, measure real wait and ownership under concurrent target acquisition. Check environmental and optical cadence, IMU valid-frame cadence, maximum response against 100 ms, drops, invalid/stale handling, stack and heap margins, and observed wire timing between the readiness guard and burst. Keep the existing startup-only recovery and avoid deliberately forcing electrical faults.
+The ICM20608 task uses seven-bit address `0x68` on PF1/PF0 hardware I2C2 at 100 kHz. It runs at FreeRTOS priority 4, uses a 768-word stack, and publishes to the pre-existing length-one motion queue on a 100 ms release grid. A consumer uses a 500 ms freshness threshold. The normal integrated profile enables the motion task. The contention profile uses the common integrated flags and source filters with optical and environmental acquisition and the synthetic mutex tasks. The motion-specific driver hooks, IPC fields, producer, and reporter are absent from that profile. There are still ten PlatformIO environments.
+
+### Initialization and shared-bus transactions
+
+Integrated startup remains the sole I2C2 initializer and retains its existing bounded startup recovery. The motion task uses the shared startup result and waits at least 110 ms before IMU access. The driver's `WHO_AM_I` read gates all configuration writes at value `0xAF`. This address read also tests whether the device responds. The standalone diagnostic retains its address-only probe. The motion task preserves the 6 ms wake and 100 ms settling delays, ±2 g and ±250 degrees/s ranges, 100 Hz internal rate, existing DLPF and register readback, signed-axis and temperature conversion, and clipping rules. The ID supports compatibility with the expected register map. It does not uniquely identify the fitted part. [Validated IMU configuration](ICM20608_DESIGN.md)
+
+| Group | Production ownership boundary |
+|---|---|
+| Identity, configuration checks, and readiness clear | Each complete HAL register transaction is guarded. The five-byte profile check remains one transaction. |
+| Initialization configuration | Each write/readback pair stays under one lock. The wake write and later readback are separate because of wake settling. |
+| Ready polling and frame | The mutex is dropped after every not-ready poll and stays released during each readiness or retry wait. When ready is observed, the status read, 14-byte burst from `0x3B`, and status post-check stay in one coherent group. A new update at the post-check causes frame rejection. |
+| End of group | Every successful take releases on the success or error path. Runtime hardware access checks current ownership before issuing the call. The only bus wait under ownership is the existing STOP allowance when the precheck is non-idle. There is no controller or sensor reset from either task. |
+
+Hardware-wrapper access timing is summed separately from mutex wait and lock hold. Snapshot publication, hysteresis/decoding, and serial reporting run outside the shared mutex. Optical latch pairs, scheduling and sensor configuration follow the existing code. A mutex release failure remains an ownership invariant violation and uses the existing fail-stop assertion. [ICM20608-G register map](https://invensense.tdk.com/wp-content/uploads/2015/03/RM-000030-v1.0.pdf#page=15)
+
+An unsuccessful initialization publishes an invalid initializing snapshot with the driver and bus results. Failed initialization is retried at a bounded one-second interval. An unavailable startup bus remains an unavailable motion source and the task issues no transfers. Successful initialization starts a fresh release grid. Configuration drift invalidates the current attempt and reinvokes the guarded initialization path. Initialization timing has its own count and is excluded from periodic miss accounting.
+
+### Timing and retry budget
+
+The steady-state budget is measured from the planned release. Wrap-safe tick subtraction tracks release jitter, acquisition execution and response, wait, hold and wrapper time, and deadline misses and skips. The wrapper uses the existing 20 ms argument for HAL memory reads and writes. In the installed CubeF4 source, the 25 ms BUSY poll, START and master address handling, subaddress/TXE/repeated START, and receive RXNE/BTF paths use the original HAL call tick. The BUSY and transfer limits are therefore not additive for these blocking paths. Timeout checks run when the code executes and some check elapsed strictly greater than the allowance. [STM32 HAL I2C memory register implementation](https://raw.githubusercontent.com/STMicroelectronics/stm32f4xx-hal-driver/v1.8.5/Src/stm32f4xx_hal_i2c.c)
+
+Software reserves 26 ticks for the HAL call and two ticks for the conditional 1 ms STOP margin. Before acquiring, the allowed wait is the smaller of 50 ticks and the time left after one 28-tick reservation. After acquiring, budget and ownership are checked before the hardware call. The burst is admitted only if 56 ticks remain for the burst and post-check. A readiness or retry sleep only starts when the sleep and the next transaction fit. Driver frame retries remain limited to the existing two attempts on overrun or specified transient errors. At the upper path the legacy driver can reach 23 operations and 34 ms of requested waits. The integrated task can finish sooner with `BUDGET_EXHAUSTED`. It preserves HAL completion for transfers already underway, rejects a decoded frame completed after the deadline, and skips expired releases instead of executing catch-up transfers. Completion at exactly 100 ticks meets the deadline. The next coincident release is skipped under the existing scheduling policy.
+
+The reserve is analytical. It is not a deadline guarantee. Scheduler delay, interrupt latency, HAL polling and timeout dispatch, and actual co-owner holds can consume the remaining time. A 50-tick mutex limit alone cannot guarantee a 100 ms response. Budget denials, mutex timeouts, hardware-wrapper communication errors, and late completion are reported separately. [FreeRTOS absolute scheduling](https://en.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/03-xTaskDelayUntil)
+
+### Snapshots and reporting
+
+The task publishes signed raw and converted accelerometer and gyro axes, magnitudes, absolute acceleration deviation, die temperature, clipping, timing and errors. Invalid or late samples do not replace the last-success tick. The status reporter evaluates age when it peeks the queue and distinguishes EMPTY, NEVER_VALID, INVALID, STALE, and CURRENT. Non-current records leave measurement values unavailable.
+
+The producer uses the existing motion hysteresis. Two valid qualifying samples assert motion at absolute acceleration deviation ≥0.15 g or gyro magnitude ≥15 °/s. Three valid qualifying samples clear when deviation ≤0.08 g and gyro magnitude ≤8 °/s. An invalid, clipped, or late attempt resets the detector's active and consecutive state, as in the isolated acquisition path. It preserves the cumulative event count and timestamp. A later two-sample assertion can start another event. The event counter increments only on an inactive-to-active transition. Modulo unsigned arithmetic preserves pending counts across wrap and snapshot overwrites. The latest timestamp retains only the latest event.
+
+The one-second health task owns USART1 and emits the additional motion, motion diagnostics, timing and event records after the existing reports. It advances its event cursor after all motion records for one snapshot are transmitted. The existing UART timeout path resynchronizes at the next cycle. Transmit success records local completion, leaving host receipt unknown. Wide-value host tests produced a maximum line of 218 B within the 256 B formatting buffer and 384 B UART cap.
+
+The final normal integrated build uses **33,552 B SRAM** and **33,064 B flash** and retains the 32 KiB FreeRTOS heap. The motion stack request is 3,072 B, with a compiled 84 B TCB. The heap estimate is **3,208 B** of incremental allocation including the larger motion queue. The estimate draws from the reserved heap already counted in static SRAM. The physical stack and heap minima remain to be measured. The nine other firmware binaries match the prior evidence. [Build and regression evidence](../verification/evidence/phase2-step2.6e4-motion-task-build.txt)
+
+## Step 2.6E.5 concurrent acquisition verification plan
+
+1. After separate authorization, capture startup on the candidate integrated firmware, including the shared I2C2 result, successful IMU readiness, and first current environmental, optical and motion values. Keep the preserved single-optical and synthetic-contention evidence as comparison baselines. Use ordinary physical operation and leave wiring and recovery triggers untouched.
+2. Capture at least two minutes of steady acquisition through quiet and controlled motion periods. Retain per-attempt timing data or use a separately authorized bounded trace or histograms for full-rate metrics. The one-second reporter is a latest-value view and cannot establish a distribution over every 100 ms release. Track the expected ten motion releases per second, one optical release per second and one environmental release per two seconds after their respective startup epochs. Account for reported skips, invalid attempts, and any new initialization epoch explicitly.
+3. Compute sample counts and minimum, median, 95th percentile, 99th percentile and maximum for motion response, release jitter, mutex wait and ownership duration. Keep optical and motion lock measurements separate. Compare the response and misses with the 100 ms deadline. Measure actual on-wire ownership with a passive capture if available. Record lock timeouts, register communication errors, budget denials, clipped or stale frames and skipped releases, including when optical acquisitions overlap a motion release.
+4. Observe repeated quiet-to-motion and motion-to-quiet transitions and compare the valid sample sequence with the two-sample assertion and three-sample clearing rule. Verify one event increment per new assertion and correct event retention through reporter snapshots and failures. Use controlled lighting and ambient conditions to check that optical and environmental readings continue without new faults. Document heap and stack minima for the health and all three acquisition tasks. Stop acceptance if real contention prevents deadlines or sensor continuity and use the captured wait/group timings to diagnose the cause.

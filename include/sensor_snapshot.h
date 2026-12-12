@@ -72,6 +72,17 @@ typedef struct {
     bool has_event;
     bool motion_active;
     bool clipped;
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+    bool initializing;
+    I2c2BusMutexResult mutex_error;
+    float accel_deviation_g;
+    uint32_t initialization_failures;
+    uint32_t budget_exhaustions;
+    uint32_t mutex_wait_ticks;
+    uint32_t mutex_owned_ticks;
+    uint32_t mutex_owned_ticks_max;
+    uint32_t i2c2_transaction_ticks;
+#endif
 } MotionSnapshot;
 
 typedef struct {

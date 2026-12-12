@@ -1,4 +1,4 @@
-#if defined(DESKSENSE_STEP2_ICM20608_BUILD)
+#if defined(DESKSENSE_STEP2_ICM20608_BUILD) || defined(DESKSENSE_MOTION_TASK_BUILD)
 
 #include "icm20608.h"
 
@@ -50,17 +50,47 @@ static Icm20608Result bus_status(HwI2c2Result bus)
     return bus == HW_I2C2_TIMEOUT ? ICM20608_TIMEOUT : ICM20608_COMMUNICATION_FAILURE;
 }
 
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+#define PORT_CONTEXT(dev) (dev)->port.context,
+
+static Icm20608Result begin_access(Icm20608 *dev)
+{
+    return dev->port.begin(dev->port.context);
+}
+
+static void end_access(Icm20608 *dev)
+{
+    dev->port.end(dev->port.context);
+}
+
+static bool wait_ms(Icm20608 *dev, uint32_t ms)
+{
+    return dev->port.delay_ms(dev->port.context, ms);
+}
+
+static bool reserve(Icm20608 *dev, unsigned count)
+{
+    return dev->port.reserve(dev->port.context, count);
+}
+#else
+#define PORT_CONTEXT(dev)
+#define begin_access(dev) ICM20608_OK
+#define end_access(dev) ((void)0)
+#define wait_ms(dev, ms) ((dev)->port.delay_ms(ms), true)
+#define reserve(dev, count) true
+#endif
+
 static Icm20608Result read_reg(Icm20608 *dev, uint8_t reg, uint8_t *buf, uint16_t len)
 {
     dev->last_reg = reg;
-    dev->bus_result = dev->port.read(ICM20608_ADDRESS7, reg, buf, len);
+    dev->bus_result = dev->port.read(PORT_CONTEXT(dev) ICM20608_ADDRESS7, reg, buf, len);
     return bus_status(dev->bus_result);
 }
 
 static Icm20608Result write_reg(Icm20608 *dev, uint8_t reg, uint8_t value)
 {
     dev->last_reg = reg;
-    dev->bus_result = dev->port.write(ICM20608_ADDRESS7, reg, &value, 1U);
+    dev->bus_result = dev->port.write(PORT_CONTEXT(dev) ICM20608_ADDRESS7, reg, &value, 1U);
     return bus_status(dev->bus_result);
 }
 
@@ -80,10 +110,51 @@ static Icm20608Result verify_reg(Icm20608 *dev, Setting s)
     return result == ICM20608_OK ? compare_reg(dev, s, actual) : result;
 }
 
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+static Icm20608Result read_single(Icm20608 *dev, uint8_t reg, uint8_t *buf, uint16_t len)
+{
+    Icm20608Result result = begin_access(dev);
+    if (result == ICM20608_OK) {
+        result = read_reg(dev, reg, buf, len);
+        end_access(dev);
+    }
+    return result;
+}
+
+static Icm20608Result write_single(Icm20608 *dev, uint8_t reg, uint8_t value)
+{
+    Icm20608Result result = begin_access(dev);
+    if (result == ICM20608_OK) {
+        result = write_reg(dev, reg, value);
+        end_access(dev);
+    }
+    return result;
+}
+
+static Icm20608Result verify_single(Icm20608 *dev, Setting setting)
+{
+    uint8_t actual;
+    const Icm20608Result result = read_single(dev, setting.reg, &actual, 1U);
+    return result == ICM20608_OK ? compare_reg(dev, setting, actual) : result;
+}
+#else
+#define read_single read_reg
+#define write_single write_reg
+#define verify_single verify_reg
+#endif
+
 static Icm20608Result write_verify(Icm20608 *dev, Setting s)
 {
-    Icm20608Result result = write_reg(dev, s.reg, s.value);
-    return result == ICM20608_OK ? verify_reg(dev, s) : result;
+    Icm20608Result result = begin_access(dev);
+    if (result != ICM20608_OK) {
+        return result;
+    }
+    result = write_reg(dev, s.reg, s.value);
+    if (result == ICM20608_OK) {
+        result = verify_reg(dev, s);
+    }
+    end_access(dev);
+    return result;
 }
 
 Icm20608Result Icm20608_Init(Icm20608 *dev, const Icm20608Port *port)
@@ -96,13 +167,17 @@ Icm20608Result Icm20608_Init(Icm20608 *dev, const Icm20608Port *port)
     dev->ready = false;
     dev->id_read = false;
     if (port == NULL || port->read == NULL || port->write == NULL ||
-        port->delay_ms == NULL) {
+        port->delay_ms == NULL
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+        || port->begin == NULL || port->end == NULL || port->reserve == NULL
+#endif
+    ) {
         return ICM20608_INVALID_ARGUMENT;
     }
     const Icm20608Port callbacks = *port;
     *dev = (Icm20608){.port = callbacks};
 
-    result = read_reg(dev, REG_WHO_AM_I, &value, 1U);
+    result = read_single(dev, REG_WHO_AM_I, &value, 1U);
     if (result != ICM20608_OK) {
         return result;
     }
@@ -111,7 +186,7 @@ Icm20608Result Icm20608_Init(Icm20608 *dev, const Icm20608Port *port)
     if (value != ICM20608_EXPECTED_ID) {
         return ICM20608_ID_MISMATCH;
     }
-    result = read_reg(dev, REG_PWR1, &value, 1U);
+    result = read_single(dev, REG_PWR1, &value, 1U);
     if (result != ICM20608_OK) {
         return result;
     }
@@ -119,17 +194,19 @@ Icm20608Result Icm20608_Init(Icm20608 *dev, const Icm20608Port *port)
         return ICM20608_INIT_FAILED;
     }
     for (unsigned i = 0U; i < sizeof disabled_features / sizeof disabled_features[0]; ++i) {
-        result = verify_reg(dev, disabled_features[i]);
+        result = verify_single(dev, disabled_features[i]);
         if (result != ICM20608_OK) {
             return result;
         }
     }
-    result = write_reg(dev, REG_PWR1, WAKE_CLOCK);
+    result = write_single(dev, REG_PWR1, WAKE_CLOCK);
     if (result != ICM20608_OK) {
         return result;
     }
-    dev->port.delay_ms(WAKE_DELAY_MS);
-    result = verify_reg(dev, (Setting){REG_PWR1, WAKE_CLOCK, 0xFFU});
+    if (!wait_ms(dev, WAKE_DELAY_MS)) {
+        return ICM20608_BUDGET_EXHAUSTED;
+    }
+    result = verify_single(dev, (Setting){REG_PWR1, WAKE_CLOCK, 0xFFU});
     if (result != ICM20608_OK) {
         return result;
     }
@@ -148,7 +225,9 @@ Icm20608Result Icm20608_Init(Icm20608 *dev, const Icm20608Port *port)
     if (result != ICM20608_OK) {
         return result;
     }
-    dev->port.delay_ms(SETTLE_MS);
+    if (!wait_ms(dev, SETTLE_MS)) {
+        return ICM20608_BUDGET_EXHAUSTED;
+    }
     dev->ready = true;
     return ICM20608_OK;
 }
@@ -207,28 +286,43 @@ static Icm20608Result read_fresh_frame(Icm20608 *dev, uint8_t frame[ICM20608_FRA
 {
     uint8_t status;
     /* Clear any previous conversion. Poll for an update after this read. */
-    Icm20608Result result = read_reg(dev, REG_INT_STATUS, &status, 1U);
+    Icm20608Result result = read_single(dev, REG_INT_STATUS, &status, 1U);
     if (result != ICM20608_OK) {
         return result;
     }
     for (unsigned poll = 0U; poll < READY_POLLS; ++poll) {
-        dev->port.delay_ms(RETRY_DELAY_MS);
-        result = read_reg(dev, REG_INT_STATUS, &status, 1U);
+        if (!wait_ms(dev, RETRY_DELAY_MS)) {
+            return ICM20608_BUDGET_EXHAUSTED;
+        }
+        result = begin_access(dev);
         if (result != ICM20608_OK) {
             return result;
         }
+        result = read_reg(dev, REG_INT_STATUS, &status, 1U);
+        if (result != ICM20608_OK) {
+            end_access(dev);
+            return result;
+        }
         if ((status & DATA_READY) != 0U) {
+            /* Do not start the burst without room for its status post-check. */
+            if (!reserve(dev, 2U)) {
+                end_access(dev);
+                return ICM20608_BUDGET_EXHAUSTED;
+            }
             result = read_reg(dev, REG_ACCEL_XOUT_H, frame, ICM20608_FRAME_BYTES);
             if (result != ICM20608_OK) {
+                end_access(dev);
                 return result;
             }
             /* Discard the frame if a conversion may have crossed the burst. */
             result = read_reg(dev, REG_INT_STATUS, &status, 1U);
+            end_access(dev);
             if (result != ICM20608_OK) {
                 return result;
             }
             return (status & DATA_READY) != 0U ? ICM20608_FRAME_OVERRUN : ICM20608_OK;
         }
+        end_access(dev);
     }
     return ICM20608_DATA_NOT_READY;
 }
@@ -249,7 +343,7 @@ Icm20608Result Icm20608_Read(Icm20608 *dev, Icm20608Sample *sample)
     if (!dev->ready) {
         return ICM20608_NOT_INITIALIZED;
     }
-    result = read_reg(dev, REG_SMPLRT_DIV, settings, sizeof settings);
+    result = read_single(dev, REG_SMPLRT_DIV, settings, sizeof settings);
     if (result != ICM20608_OK) {
         return result;
     }
@@ -270,8 +364,8 @@ Icm20608Result Icm20608_Read(Icm20608 *dev, Icm20608Sample *sample)
               (dev->bus_result == HW_I2C2_BUSY || dev->bus_result == HW_I2C2_NACK))) {
             break;
         }
-        if (i + 1U < FRAME_ATTEMPTS) {
-            dev->port.delay_ms(RETRY_DELAY_MS);
+        if (i + 1U < FRAME_ATTEMPTS && !wait_ms(dev, RETRY_DELAY_MS)) {
+            return ICM20608_BUDGET_EXHAUSTED;
         }
     }
     return result;
@@ -323,6 +417,10 @@ const char *Icm20608_ResultName(Icm20608Result result)
     case ICM20608_COMMUNICATION_FAILURE: return "COMMUNICATION_FAILURE";
     case ICM20608_TIMEOUT:              return "TIMEOUT";
     case ICM20608_CLIPPED:              return "CLIPPED";
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+    case ICM20608_BUDGET_EXHAUSTED:     return "BUDGET_EXHAUSTED";
+    case ICM20608_MUTEX_UNAVAILABLE:    return "MUTEX_UNAVAILABLE";
+#endif
     default:                            return "UNKNOWN";
     }
 }

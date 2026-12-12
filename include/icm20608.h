@@ -21,13 +21,27 @@ typedef enum {
     ICM20608_FRAME_OVERRUN,
     ICM20608_COMMUNICATION_FAILURE,
     ICM20608_TIMEOUT,
-    ICM20608_CLIPPED
+    ICM20608_CLIPPED,
+    ICM20608_BUDGET_EXHAUSTED,
+    ICM20608_MUTEX_UNAVAILABLE
 } Icm20608Result;
 
 typedef struct {
+#if defined(DESKSENSE_MOTION_TASK_BUILD)
+    HwI2c2Result (*read)(void *context, uint8_t address, uint8_t reg,
+                         uint8_t *data, uint16_t len);
+    HwI2c2Result (*write)(void *context, uint8_t address, uint8_t reg,
+                          const uint8_t *data, uint16_t len);
+    bool (*delay_ms)(void *context, uint32_t ms);
+    void *context;
+    Icm20608Result (*begin)(void *context);
+    void (*end)(void *context);
+    bool (*reserve)(void *context, unsigned transfers);
+#else
     HwI2c2Result (*read)(uint8_t address, uint8_t reg, uint8_t *data, uint16_t len);
     HwI2c2Result (*write)(uint8_t address, uint8_t reg, const uint8_t *data, uint16_t len);
     void (*delay_ms)(uint32_t ms);
+#endif
 } Icm20608Port;
 
 typedef struct {
@@ -67,7 +81,8 @@ typedef struct {
 
 extern const Icm20608MotionConfig Icm20608_DefaultMotion;
 
-/* The caller owns the bus and waits for power-up before the address probe.
+/* The caller supplies the power-up delay, and the isolated diagnostic owns
+ * the bus. The integrated port brackets coherent register groups instead.
  * One init attempt. No write is issued unless the identity gate passes. */
 Icm20608Result Icm20608_Init(Icm20608 *dev, const Icm20608Port *port);
 Icm20608Result Icm20608_Read(Icm20608 *dev, Icm20608Sample *sample);

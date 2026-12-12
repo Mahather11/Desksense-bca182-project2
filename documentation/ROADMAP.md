@@ -157,4 +157,4 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 
 - **Step 2.6E.3B functional hardware PASS.** All ten repetitions and 200 events demonstrate handoff, timeout and priority inheritance on the separate test mutex. The 63-second capture falls two seconds short of the planned observation and awaits owner disposition. [Hardware report](../verification/PHASE2_STEP2.6E3B_HARDWARE_REPORT.md)
 
-- **Step 2.6E.4 planned.** After separate authorization, add the software-only IMU producer and shared-bus timing instrumentation. Keep physical concurrent acquisition gated on measured I2C2 ownership, release-to-completion response and the 100 ms IMU deadline. [Motion plan](INTEGRATED_FIRMWARE_DESIGN.md#step-26e4-motion-acquisition-plan)
+- **Step 2.6E.4 software-verified.** Production includes the guarded IMU producer and timing instrumentation. The nine other firmware binaries match the prior evidence. Step 2.6E.5 will measure combined acquisition, shared I2C2 timing, and 100 ms motion response on target after separate authorization. [Motion plan](INTEGRATED_FIRMWARE_DESIGN.md#step-26e4-motion-acquisition-plan)
