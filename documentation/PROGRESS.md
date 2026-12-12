@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6B integrated firmware foundation complete for software verification. The isolated Step 2.5 implementation scope is closed under project-owner authorization; instructor approval is not evidenced. Sensor acquisition and I2C2/mutex integration remain pending Step 2.6C.
+**Current milestone** — Step 2.6C shared I2C2 synchronization foundation complete for software verification. The isolated Step 2.5 implementation scope is closed under project-owner authorization. Production sensor acquisition and I2C2 task use remain pending Step 2.6D.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -20,7 +20,8 @@
 - Step 2.5E: added a separate `desksense_step2_icm20608_coldboot` environment with actual reset/startup/I2C/identity/sensor recording in a 32-entry ring. The 75 new coldboot host checks pass. All eight clean PlatformIO environments pass. The coldboot image uses 1,716 B SRAM and 20,492 B Flash. No COM5 access or upload occurred.
 - Step 2.5E final hardware: the coldboot firmware upload was verified, and three operator-confirmed power cycles produced 183 complete summaries and 1,812 valid samples. Six two-dump boot records contained 42 entries and zero overflow. Capture C local evidence is 17,564 bytes and SHA-256 `0693d4590e9b7743290c68043d881f3a45eda23a8da6980d8f384d6f84964607`, differing from the supplied expectation.
 - Step 2.5F: project-owner authorization was recorded for buffered startup evidence. Original and normalized capture representations were independently compared. Capture C original/local sizes are 17,642/17,564 bytes and original/normalized hashes are `f07b66f1...` / `0693d459...`. Project-level isolated-scope closure is complete; no instructor approval artifact is evidenced.
-- Step 2.6B: added `desksense_step2_integrated`, a minimal FreeRTOS foundation environment with a 32 KiB isolated heap. The clean build passed; RAM 33,356 bytes, Flash 11,852 bytes. No sensor task, queue, I2C2 mutex, Wi-Fi, or MQTT behavior was added.
+- Step 2.6B: added `desksense_step2_integrated`, a minimal FreeRTOS foundation environment with a 32 KiB isolated heap. The clean build passed before mutex integration; RAM 33,356 bytes, Flash 11,852 bytes. No sensor task, queue, I2C2 mutex, Wi-Fi, or MQTT behavior was added.
+- Step 2.6C: added a non-recursive priority-inheritance I2C2 mutex wrapper and 50 host assertions. The integrated environment creates the mutex during startup. The clean integrated build passed at 33,408 bytes RAM and 13,172 bytes Flash after bounded acquisition and ISR-prevention corrections. No production sensor task or snapshot queue uses the mutex yet.
 - Inspected current Git branch, status, remote, tracked files, README, and license.
 - Confirmed Git 2.55.0.windows.5 and Python 3.14.0 are available.
 - Confirmed VS Code 1.150.0 and PlatformIO Core 6.2.0 (`python -m platformio`); standalone `pio`/`platformio` commands are not on PATH.

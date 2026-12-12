@@ -68,21 +68,23 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 
 ## Next recommended action
 
-Step 2.5C verified isolated IMU operation, the readable image's ST-LINK programming, and 22 qualifying powered resets. Step 2.5F records project-owner authorization for buffered startup evidence; no instructor approval artifact is available. Three cold captures contain 183 summaries and 1,812 valid samples with six complete two-dump boot records. Formal closure is CLOSED for the isolated implementation scope; any instructor-controlled rubric confirmation remains pending. The drivers are technically ready for Step 2.6, which awaits authorization. Physical automatic bus clear remains INCONCLUSIVE. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+Step 2.5C verified isolated IMU operation, the readable image's ST-LINK programming, and 22 qualifying powered resets. Step 2.5F records project-owner authorization for buffered startup evidence; no instructor approval artifact is available. Three cold captures contain 183 summaries and 1,812 valid samples with six complete two-dump boot records. Formal closure is CLOSED for the isolated implementation scope; any instructor-controlled rubric confirmation remains pending. Step 2.6C synchronization foundation is complete; production I2C2 task use and sensor integration await separate authorization. Physical automatic bus clear remains INCONCLUSIVE. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
 
 Evidence limitations: Capture C original size is 17,642 bytes and original SHA-256 is `f07b66f1efeb372e6f26b0dc7ded58043a6956b21d5e91e523ba80f36988b805`; the normalized local copy is 17,564 bytes and SHA-256 `0693d4590e9b7743290c68043d881f3a45eda23a8da6980d8f384d6f84964607`. d0=1 proves PINRST was set but not POR/cold power-on by itself. Operator power-cycle confirmation is separate evidence.
+
+## Step 2.6C implementation status
+
+The integrated foundation now creates one priority-inheritance I2C2 mutex. The wrapper provides bounded acquisition, ownership validation, wait/ownership statistics, timeout and owner-mismatch counters, and recursive-lock rejection.
+
+Mocked host tests cover 50 cases. No real hardware contention or priority inheritance is claimed. No AP3216C or ICM20608 task currently uses the mutex.
 
 ## Step 2.6B implementation status
 
 The ninth `desksense_step2_integrated` environment is software-verified. It uses a 32 KiB isolated FreeRTOS heap, one foundation task, TIM6 HAL timebase, FreeRTOS SysTick, USART1 health reporting, and existing fault hooks. It does not create sensor tasks, snapshots, I2C2 mutex logic, Wi-Fi, MQTT, or production sensor acquisition.
 
-Clean integrated memory is 33,356 bytes RAM and 11,852 bytes Flash. ELF verification confirms one `main`, the 32 KiB `ucHeap`, SVC/PendSV/SysTick/TIM6 handlers, FreeRTOS scheduler symbols, and Cortex-M4F hard-float ABI.
+Clean integrated memory after Step 2.6C is 33,408 bytes RAM and 13,172 bytes Flash. ELF verification confirms one `main`, the 32 KiB `ucHeap`, SVC/PendSV/SysTick/TIM6 handlers, FreeRTOS scheduler symbols, I2c2BusMutex_Create, and Cortex-M4F hard-float ABI.
 
-## Step 2.6B implementation handoff
-
-The ninth `desksense_step2_integrated` environment is software-verified. It has one foundation task and 32 KiB heap allocation isolated to the integrated environment. Existing environments remain at 16 KiB. Clean build memory is 33,356 bytes RAM and 11,852 bytes Flash.
-
-No production sensor task, snapshot queue, I2C2 mutex, Wi-Fi, MQTT, LCD, button, buzzer, or LED-matrix application behavior was implemented. Sensor acquisition and shared-bus integration remain for Step 2.6C and later authorized work.
+No production sensor task, snapshot queue, sensor use of I2C2 mutex, Wi-Fi, MQTT, LCD, button, buzzer, or LED-matrix application behavior was implemented. The mutex synchronization foundation is complete; production I2C2 task use remains for later authorized work.
 
 ## Instructions for future AI agents
 

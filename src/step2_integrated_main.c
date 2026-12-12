@@ -12,6 +12,7 @@
 #include "diagnostic_status.h"
 #include "diagnostic_uart.h"
 #include "system_clock.h"
+#include "i2c2_bus_mutex.h"
 
 enum {
     INTEGRATED_FAULT_NONE = 0U,
@@ -25,7 +26,8 @@ enum {
     INTEGRATED_FAULT_MALLOC = 8U,
     INTEGRATED_FAULT_STACK_OVERFLOW = 9U,
     INTEGRATED_FAULT_ASSERT = 10U,
-    INTEGRATED_FAULT_FORMAT = 11U
+    INTEGRATED_FAULT_FORMAT = 11U,
+    INTEGRATED_FAULT_I2C2_MUTEX_CREATE = 12U
 };
 
 #define INTEGRATED_FOUNDATION_TASK_STACK 768U
@@ -37,6 +39,7 @@ static volatile uint32_t s_fault_code;
 static volatile uint32_t s_fault_line;
 static volatile uint32_t s_foundation_task_count;
 static volatile const char *s_fault_task_name;
+static I2c2BusMutex s_i2c2_bus_mutex;
 
 static void Integrated_Fail(uint32_t fault_code)
 {
@@ -174,6 +177,10 @@ int main(void)
             (unsigned long)HAL_GetHalVersion(),
             tskKERNEL_VERSION_NUMBER)) {
         Integrated_Fail(INTEGRATED_FAULT_UART_TX);
+    }
+
+    if (I2c2BusMutex_Create(&s_i2c2_bus_mutex) != I2C2_MUTEX_OK) {
+        Integrated_Fail(INTEGRATED_FAULT_I2C2_MUTEX_CREATE);
     }
 
     task_result = xTaskCreate(

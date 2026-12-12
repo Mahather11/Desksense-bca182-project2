@@ -218,6 +218,7 @@ python -m platformio run -e desksense_step2_icm20608_readable
 | VER-48 | Step 2.5E boot-record software diagnostic | SOFTWARE-VERIFIED. 75 cold-record tests pass. The ring supports chronology, overflow, reset flags, success/failure, and retrieval state. It is not a live UART capture. |
 | VER-49 | Coldboot profile equivalence to live capture | PROJECT-OWNER APPROVED for project-level acceptance. Live startup capture remains the published alternative. Instructor approval is NOT EVIDENCED and remains separate if formal submission is instructor-controlled.
 | VER-50 | Physical automatic I2C2 recovery | INCONCLUSIVE. The historical stuck-SDA fault did not recur in the Step 2.5E captures. No fault was induced.
-| VER-51 | Step 2.6B integrated foundation build | PASS. Clean integrated build, 33,356 bytes RAM and 11,852 bytes Flash. ELF has one main, 32 KiB ucHeap, scheduler/handler symbols and hard-float ABI. |
+| VER-51 | Step 2.6B integrated foundation build | PASS. Clean integrated build, 33,356 bytes RAM and 11,852 bytes Flash before mutex source. ELF has one main, 32 KiB ucHeap, scheduler/handler symbols and hard-float ABI. |
+| VER-52 | Step 2.6C I2C2 mutex software synchronization | PASS. 50 new mutex assertions pass, including allocation, acquisition, timeout, owner mismatch, recursive attempt, release failure, pre-scheduler rejection, bounded timeout rejection and wrap-safe duration accounting. Final integrated build passes at 33,408 bytes RAM and 13,172 bytes Flash. Mock-only; no real FreeRTOS priority inheritance or hardware timing is claimed. |
 
 [Step 2.5C final report and SHA-256 manifest](PHASE2_STEP2.5_FINAL_REPORT.md)

@@ -1,0 +1,59 @@
+DeskSense Step 2.6C I2C2 Mutex Software Verification
+Status: SOFTWARE-VERIFIED / compile-only
+Physical upload, COM5 access, reset, flash, hardware concurrency, or timing: NOT PERFORMED
+
+Repository baseline: 584448df20e2eedce7864c6e12629ee8684dab41
+HEAD and origin/main synchronized at this baseline.
+
+Host regression:
+- Existing assertions: 1913 passed
+- New I2C2 mutex assertions: 50 passed
+- Combined total: 1963 passed
+
+New host coverage:
+- Successful allocation and acquisition
+- Successful release
+- Acquisition timeout
+- Invalid arguments
+- Uninitialized state
+- Recursive acquisition rejection
+- Wrong-owner acquisition/release
+- Release failure
+- 32-bit tick wrap ownership duration
+- Wait and ownership duration statistics
+- Communication-independent mutex counters
+- Bounded timeout rejects 51 ticks and UINT32_MAX
+- Pre-scheduler acquisition and release are rejected
+
+PlatformIO builds:
+- desksense_hw11: SUCCESS
+- desksense_step2_probe: SUCCESS
+- desksense_step2_env: SUCCESS
+- desksense_step2_i2c2_probe: SUCCESS
+- desksense_step2_ap3216c: SUCCESS
+- desksense_step2_icm20608: SUCCESS
+- desksense_step2_icm20608_readable: SUCCESS
+- desksense_step2_icm20608_coldboot: SUCCESS
+- desksense_step2_integrated: SUCCESS
+
+Integrated build:
+- Clean rebuild performed.
+- PlatformIO RAM: 33408 / 131072 bytes
+- PlatformIO Flash: 13172 / 1048576 bytes
+- ELF text/data/bss/dec: 13456 / 124 / 34828 / 48408 bytes
+- ELF size: 149816 bytes
+- BIN size: 13588 bytes
+- ucHeap: 32768 bytes
+- One main symbol.
+- SVC/PendSV/SysTick/TIM6 handlers present.
+- I2c2BusMutex_Create symbol is present.
+- Acquire/Release/Stats symbols are not linked in this foundation because no production caller uses them yet.
+- Cortex-M4F hard-float ABI confirmed.
+
+No compiler or linker warnings were observed in the clean integrated build.
+
+Scope limitation:
+- FreeRTOS mutex priority inheritance is mocked in host tests.
+- No real priority-inheritance behavior or hardware concurrency is claimed.
+- No sensor task uses the mutex yet.
+- No AP3216C or ICM20608 transaction timing was measured.

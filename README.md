@@ -33,7 +33,7 @@ The intended data path is onboard sensors â†’ STM32 acquisition and processing â
 
 ## Current development status
 
-Step 2.5C/2.5E verified isolated IMU acquisition and bench motion response. The coldboot image was programmed and verified. Three hardware cold captures contain 183 summaries and 1,812 valid samples with six complete boot-record dumps. The project owner has approved the buffered-evidence amendment for project-level acceptance; no instructor approval artifact is evidenced. Live UART capture remains the published alternative. Formal closure is CLOSED for the isolated implementation scope and PENDING only any instructor-controlled rubric confirmation. Physical automatic bus clear remains INCONCLUSIVE. [Final report](verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+Step 2.5C/2.5E verified isolated IMU acquisition and bench motion response. The coldboot image was programmed and verified. Three hardware cold captures contain 183 summaries and 1,812 valid samples with six complete boot-record dumps. The project owner has approved the buffered-evidence amendment for project-level acceptance; no instructor approval artifact is evidenced. Live UART capture remains the published alternative. Formal closure is CLOSED for the isolated implementation scope and PENDING only any instructor-controlled rubric confirmation. Physical automatic bus clear remains INCONCLUSIVE. Step 2.6C shared-I2C2 synchronization foundation is software-verified; production sensor integration remains pending. [Final report](verification/PHASE2_STEP2.5_FINAL_REPORT.md)
 
 Step 2.4C verified isolated AP3216C candidate acquisition. The operator confirmed repeated light and proximity changes and manual reset recovery. The post-reset capture yielded 130 valid ALS, PS and IR records over 129.129 seconds. Lux remains provisional. [Step 2.4C final report](verification/PHASE2_STEP2.4_FINAL_REPORT.md)
 
@@ -56,6 +56,7 @@ Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.
 - [Coldboot diagnostic design](documentation/COLDBOOT_DIAGNOSTIC_DESIGN.md)
 - [Development environment audit](documentation/DEVELOPMENT_ENVIRONMENT.md)
 - [Step 2.6B integrated firmware design](documentation/INTEGRATED_FIRMWARE_DESIGN.md)
+- [Step 2.6C I2C2 mutex implementation evidence](verification/evidence/phase2-step2.6c-i2c2-mutex-build.txt)
 - [Step 1.8 LED/UART hardware test procedure and evidence](verification/PHASE1_STEP1.8_HARDWARE_TEST.md)
 - [Phase 1 final review](verification/PHASE1_FINAL_REPORT.md)
 - [Persistent Copilot instructions](.github/copilot-instructions.md)
