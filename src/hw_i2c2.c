@@ -1,5 +1,6 @@
 #if defined(DESKSENSE_STEP2_I2C2_PROBE_BUILD) || \
-    defined(DESKSENSE_STEP2_AP3216C_BUILD)
+    defined(DESKSENSE_STEP2_AP3216C_BUILD) || \
+    defined(DESKSENSE_STEP2_ICM20608_BUILD)
 
 #include "hw_i2c2.h"
 
@@ -56,15 +57,8 @@ HwI2c2Result HwI2c2_Init(void)
     return HW_I2C2_OK;
 }
 
-HwI2c2Result HwI2c2_GetBusState(HwI2c2BusState *state)
+static HwI2c2Result sample_bus(HwI2c2BusState *state)
 {
-    if (state == NULL) {
-        return HW_I2C2_INVALID_ARGUMENT;
-    }
-    *state = (HwI2c2BusState){0};
-    if (!s_initialized) {
-        return HW_I2C2_NOT_INITIALIZED;
-    }
     state->scl_high = HAL_GPIO_ReadPin(GPIOF, SCL_PIN) == GPIO_PIN_SET;
     state->sda_high = HAL_GPIO_ReadPin(GPIOF, SDA_PIN) == GPIO_PIN_SET;
     state->busy = (HAL_I2C_GetState(&s_i2c2) != HAL_I2C_STATE_READY) ||
@@ -74,6 +68,145 @@ HwI2c2Result HwI2c2_GetBusState(HwI2c2BusState *state)
         return HW_I2C2_LINES_LOW;
     }
     return state->busy ? HW_I2C2_BUSY : HW_I2C2_OK;
+}
+
+HwI2c2Result HwI2c2_GetBusState(HwI2c2BusState *state)
+{
+    if (state == NULL) {
+        return HW_I2C2_INVALID_ARGUMENT;
+    }
+    if (!s_initialized) {
+        *state = (HwI2c2BusState){0};
+        return HW_I2C2_NOT_INITIALIZED;
+    }
+    return sample_bus(state);
+}
+
+/* UM10204 Rev 7.0 section 3.1.16, single-controller bus clear.
+ * GPIO SET releases each open-drain output. Read IDR before trusting it. */
+#define CLEAR_CLOCKS 9U
+#define CLOCK_RELEASE_POLLS 5U
+#define EDGE_SETTLE_MS 1U
+
+static bool pin_high(uint16_t pin)
+{
+    return HAL_GPIO_ReadPin(GPIOF, pin) == GPIO_PIN_SET;
+}
+
+static bool wait_scl_high(void)
+{
+    for (unsigned i = 0U; i < CLOCK_RELEASE_POLLS && !pin_high(SCL_PIN); ++i) {
+        HAL_Delay(EDGE_SETTLE_MS);
+    }
+    return pin_high(SCL_PIN);
+}
+
+static bool pull_scl_low(void)
+{
+    HAL_GPIO_WritePin(GPIOF, SCL_PIN, GPIO_PIN_RESET);
+    HAL_Delay(EDGE_SETTLE_MS);
+    return !pin_high(SCL_PIN);
+}
+
+static HwI2c2Result make_stop(void)
+{
+    if (!pull_scl_low()) {
+        return HW_I2C2_RECOVERY_LINE_CONTROL;
+    }
+    HAL_GPIO_WritePin(GPIOF, SDA_PIN, GPIO_PIN_RESET);
+    HAL_Delay(EDGE_SETTLE_MS);
+    if (pin_high(SDA_PIN)) {
+        return HW_I2C2_RECOVERY_LINE_CONTROL;
+    }
+    HAL_GPIO_WritePin(GPIOF, SCL_PIN, GPIO_PIN_SET);
+    if (!wait_scl_high()) {
+        return HW_I2C2_SCL_HELD_LOW;
+    }
+    HAL_Delay(EDGE_SETTLE_MS);
+    if (!pin_high(SCL_PIN)) {
+        return HW_I2C2_SCL_HELD_LOW;
+    }
+    HAL_GPIO_WritePin(GPIOF, SDA_PIN, GPIO_PIN_SET);
+    HAL_Delay(EDGE_SETTLE_MS);
+    if (!pin_high(SCL_PIN)) {
+        return HW_I2C2_SCL_HELD_LOW;
+    }
+    return pin_high(SDA_PIN) ? HW_I2C2_OK : HW_I2C2_SDA_HELD_LOW;
+}
+
+static HwI2c2Result clear_lines(HwI2c2Recovery *recovery)
+{
+    if (!wait_scl_high()) {
+        return HW_I2C2_SCL_HELD_LOW;
+    }
+    while (!pin_high(SDA_PIN) && recovery->pulses < CLEAR_CLOCKS) {
+        if (!pull_scl_low()) {
+            return HW_I2C2_RECOVERY_LINE_CONTROL;
+        }
+        HAL_GPIO_WritePin(GPIOF, SCL_PIN, GPIO_PIN_SET);
+        if (!wait_scl_high()) {
+            return HW_I2C2_SCL_HELD_LOW;
+        }
+        ++recovery->pulses;
+        HAL_Delay(EDGE_SETTLE_MS);
+        if (!pin_high(SCL_PIN)) {
+            return HW_I2C2_SCL_HELD_LOW;
+        }
+    }
+    if (!pin_high(SDA_PIN)) {
+        return HW_I2C2_SDA_HELD_LOW;
+    }
+    if (recovery->pulses == 0U) {
+        return HW_I2C2_OK;
+    }
+    const HwI2c2Result result = make_stop();
+    recovery->stop_sent = result == HW_I2C2_OK;
+    return result;
+}
+
+HwI2c2Result HwI2c2_RecoverBus(HwI2c2Recovery *recovery)
+{
+    if (recovery == NULL) {
+        return HW_I2C2_INVALID_ARGUMENT;
+    }
+    *recovery = (HwI2c2Recovery){0};
+    HwI2c2Result result = HwI2c2_GetBusState(&recovery->after);
+    if (result != HW_I2C2_LINES_LOW && result != HW_I2C2_BUSY) {
+        return result;
+    }
+
+    recovery->attempted = true;
+    s_initialized = false;
+    __HAL_I2C_DISABLE(&s_i2c2);
+    /* Preload both latches before changing from AF open drain to GPIO. */
+    HAL_GPIO_WritePin(GPIOF, SCL_PIN | SDA_PIN, GPIO_PIN_SET);
+    GPIO_InitTypeDef gpio = {
+        .Pin = SCL_PIN | SDA_PIN, .Mode = GPIO_MODE_OUTPUT_OD,
+        .Pull = GPIO_NOPULL, .Speed = GPIO_SPEED_FREQ_LOW
+    };
+    HAL_GPIO_Init(GPIOF, &gpio);
+    HAL_Delay(EDGE_SETTLE_MS);
+    result = clear_lines(recovery);
+    HAL_GPIO_WritePin(GPIOF, SCL_PIN | SDA_PIN, GPIO_PIN_SET);
+    if (result == HW_I2C2_OK) {
+        /* Reset only the I2C2 controller while its GPIOs are released. */
+        __HAL_RCC_I2C2_FORCE_RESET();
+        __HAL_RCC_I2C2_RELEASE_RESET();
+        s_i2c2 = (I2C_HandleTypeDef){.Instance = I2C2};
+        result = HwI2c2_Init();
+    }
+
+    HAL_Delay(EDGE_SETTLE_MS);
+    const HwI2c2Result idle = sample_bus(&recovery->after);
+    if (result == HW_I2C2_OK && idle != HW_I2C2_OK) {
+        result = !recovery->after.scl_high ? HW_I2C2_SCL_HELD_LOW :
+                 !recovery->after.sda_high ? HW_I2C2_SDA_HELD_LOW : HW_I2C2_BUSY;
+    }
+    if (result != HW_I2C2_OK) {
+        __HAL_I2C_DISABLE(&s_i2c2);
+        s_initialized = false;
+    }
+    return result;
 }
 
 static HwI2c2Result prepare(uint8_t address7, uint16_t *hal_address)
@@ -229,6 +362,9 @@ const char *HwI2c2_ResultName(HwI2c2Result result)
     case HW_I2C2_BUS_ERROR:          return "BUS_ERROR";
     case HW_I2C2_ARBITRATION_LOST:   return "ARBITRATION_LOST";
     case HW_I2C2_TRANSFER_ERROR:    return "TRANSFER_ERROR";
+    case HW_I2C2_SCL_HELD_LOW:       return "SCL_HELD_LOW";
+    case HW_I2C2_SDA_HELD_LOW:       return "SDA_HELD_LOW";
+    case HW_I2C2_RECOVERY_LINE_CONTROL: return "LINE_CONTROL_FAILED";
     default:                        return "UNKNOWN";
     }
 }

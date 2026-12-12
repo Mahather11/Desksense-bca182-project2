@@ -27,6 +27,7 @@ extern GPIO_TypeDef fake_gpiof;
 #define GPIO_PIN_0 1U
 #define GPIO_PIN_1 2U
 #define GPIO_MODE_AF_OD 18U
+#define GPIO_MODE_OUTPUT_OD 17U
 #define GPIO_NOPULL 0U
 #define GPIO_SPEED_FREQ_LOW 0U
 #define GPIO_AF4_I2C2 4U
@@ -58,8 +59,12 @@ extern GPIO_TypeDef fake_gpiof;
 
 void Fake_EnableGpiof(void);
 void Fake_EnableI2c2(void);
+void Fake_ForceResetI2c2(void);
+void Fake_ReleaseResetI2c2(void);
 #define __HAL_RCC_GPIOF_CLK_ENABLE() Fake_EnableGpiof()
 #define __HAL_RCC_I2C2_CLK_ENABLE() Fake_EnableI2c2()
+#define __HAL_RCC_I2C2_FORCE_RESET() Fake_ForceResetI2c2()
+#define __HAL_RCC_I2C2_RELEASE_RESET() Fake_ReleaseResetI2c2()
 #define __HAL_I2C_DISABLE(h) ((h)->Instance->CR1 &= ~I2C_CR1_PE)
 #define __HAL_I2C_GET_FLAG(h, flag) ((h)->Instance->SR2 & (flag))
 #define __HAL_I2C_CLEAR_FLAG(h, flags) ((h)->Instance->SR1 &= ~(flags))
@@ -67,6 +72,8 @@ void Fake_EnableI2c2(void);
 uint32_t HAL_RCC_GetPCLK1Freq(void);
 void HAL_GPIO_Init(GPIO_TypeDef *port, GPIO_InitTypeDef *gpio);
 GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *port, uint16_t pin);
+void HAL_GPIO_WritePin(GPIO_TypeDef *port, uint16_t pin, GPIO_PinState value);
+void HAL_Delay(uint32_t ms);
 HAL_StatusTypeDef HAL_I2C_Init(I2C_HandleTypeDef *handle);
 uint32_t HAL_I2C_GetState(I2C_HandleTypeDef *handle);
 uint32_t HAL_I2C_GetError(I2C_HandleTypeDef *handle);

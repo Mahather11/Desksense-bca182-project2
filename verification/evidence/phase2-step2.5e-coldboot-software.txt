@@ -1,0 +1,62 @@
+DeskSense Step 2.5E Coldboot Diagnostic Software Evidence
+Status: SOFTWARE-VERIFIED
+Physical upload, COM5 access, cold boot, flash, reset, and hardware execution: NOT PERFORMED
+
+Acceptance classification:
+- Instructor rubric: live startup output is not identified as a separate mandatory instructor requirement.
+- Project procedure: Step 2.5D and Step 2.5C require live startup output for three cold boots.
+- Project approval: buffered boot-generated evidence may be considered equivalent only after explicit review and approval.
+
+Host validation:
+- Diagnostic status: 13 checks
+- Software I2C: 48 checks
+- AHT environmental: 71 checks
+- Hardware I2C2: 377 checks
+- AP3216C: 367 checks
+- ICM20608: 911 checks
+- ICM20608 reporting: 51 checks
+- Coldboot ring: 75 checks
+- Combined total: 1913 checks
+
+Clean PlatformIO builds:
+- desksense_hw11: SRAM 17308, Flash 12200
+- desksense_step2_probe: SRAM 636, Flash 11324
+- desksense_step2_env: SRAM 764, Flash 12824
+- desksense_step2_i2c2_probe: SRAM 700, Flash 11268
+- desksense_step2_ap3216c: SRAM 924, Flash 14928
+- desksense_step2_icm20608: SRAM 928, Flash 19104
+- desksense_step2_icm20608_readable: SRAM 932, Flash 19368
+- desksense_step2_icm20608_coldboot: SRAM 1716, Flash 20492
+
+Compiler warnings:
+- No compiler or linker warnings were observed in the successful clean environment builds.
+
+Boot record implementation:
+- 32 bounded ring entries
+- Sequence number and HAL tick timestamp
+- Reset-cause stage
+- I2C initialization and physical idle stage
+- Recovery attempt stage
+- Address probe stage
+- WHO_AM_I stage
+- Identity-check stage
+- Sensor initialization and ready stages
+- Overflow count and oldest-entry replacement
+- One startup dump and a repeat every 30 seconds
+- Label: BOOT_GENERATED_NOT_LIVE
+
+Behavior preservation:
+- Internal sensor output: 100 Hz
+- Acquisition target: 100 ms
+- Readable summaries: 1000 ms
+- Existing motion thresholds and hysteresis retained
+- Existing I2C2 recovery implementation retained
+- Existing sensor validity and error reporting retained
+
+Limitations:
+- No live COM5 capture was performed.
+- No board upload or reset was performed.
+- No reset-cause flags were physically observed.
+- The coldboot ring and UART retrieval timing remain to be hardware-verified.
+- Physical automatic I2C2 recovery remains INCONCLUSIVE.
+- Buffered evidence remains pending explicit project acceptance approval.

@@ -68,7 +68,9 @@ For Phase 1 Step 1.3, the schematic baseline is the architect-reviewed `RT-Spark
 
 ## Next recommended action
 
-Step 2.4C evidence satisfies the isolated measurement milestone. Review the proposed Step 2.5 identification and polling strategy for separate authorization. [Step 2.4C final report](../verification/PHASE2_STEP2.4_FINAL_REPORT.md)
+Step 2.5C verified isolated IMU operation, the readable image's ST-LINK programming, and 22 qualifying powered resets. Step 2.5F records project-owner authorization for buffered startup evidence; no instructor approval artifact is available. Three cold captures contain 183 summaries and 1,812 valid samples with six complete two-dump boot records. Formal closure is CLOSED for the isolated implementation scope; any instructor-controlled rubric confirmation remains pending. The drivers are technically ready for Step 2.6, which awaits authorization. Physical automatic bus clear remains INCONCLUSIVE. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+
+Evidence limitations: Capture C original size is 17,642 bytes and original SHA-256 is `f07b66f1efeb372e6f26b0dc7ded58043a6956b21d5e91e523ba80f36988b805`; the normalized local copy is 17,564 bytes and SHA-256 `0693d4590e9b7743290c68043d881f3a45eda23a8da6980d8f384d6f84964607`. d0=1 proves PINRST was set but not POR/cold power-on by itself. Operator power-cycle confirmation is separate evidence.
 
 ## Instructions for future AI agents
 
@@ -115,9 +117,46 @@ Step 2.3C verified all three addresses on the first attempt after the operator-r
 
 The new `desksense_step2_ap3216c` image implements the polling path proposed above. It preserves the existing range and calibration registers, checks default PS timing, verifies mode 3, and reports independent channel validity. Lux is a Rev 0.86 estimate with unity calibration and a non-full-scale raw result. The baseline 200 checks and 367 new mock checks passed. Initial and clean builds passed for all five profiles. Step 2.4C subsequently verified the ST-LINK transcript, independent channel acquisition, operator-confirmed responses and 129.129 seconds of continuity after manual reset. [Driver design](AP3216C_DESIGN.md) · [Hardware test](../verification/PHASE2_STEP2.4_HARDWARE_TEST.md)
 
-### Proposed Step 2.5 ICM20608-G accelerometer and gyroscope
+### Historical Step 2.5 proposal (before implementation)
 
 1. Use the verified PF1 SCL / PF0 SDA hardware I2C2 path at 0x68, shifted once to HAL argument 0xD0. The Step 2.3 ACK proves an address response. Before any configuration or reset, read `WHO_AM_I` at register `0x75` and compare with the ICM20608-G value `0xAF`. An unexpected ID stops initialization. Compare the official documents and fitted marking for any suspected related variant before accepting another ID or register map. PG12 is the schematic interrupt pin. Begin with an isolated polling diagnostic. [TDK InvenSense RM-000030 Rev 1.0, §3.28](https://invensense.tdk.com/wp-content/uploads/2015/03/RM-000030-v1.0.pdf#page=21)
 2. Apply the documented power-up and wake settling windows. If reset is needed after identity verification, issue one device reset and use a bounded wait for the self-clearing bit. Verify wake from the default sleep state, the documented `CLKSEL=1` automatic PLL selection, and enabled accelerometer and gyro axes. Read back the full-scale, sample-rate and filter settings. Start by evaluating ±2 g and ±250 degrees/s. For a 50 Hz candidate rate, enable the filtered 1 kHz path and verify that the selected filter mode permits divider 19. Select the gyro and accelerometer low-pass settings from the tables for the chosen sample rate. Keep all settings and data-ready status observable. [TDK register map §§3.6–3.10 and 3.24–3.25](https://invensense.tdk.com/wp-content/uploads/2015/03/RM-000030-v1.0.pdf#page=8)
 3. Use the existing bounded I2C2 register API with one owner and a data-ready check. Read the contiguous accelerometer, temperature and gyro registers from `0x3B` through `0x48` in one burst. Verify register update coherency against the part documentation and reject partial frames or invalid timings. Decode paired high/low bytes as signed 16-bit values. With the proposed full scales, divide accelerometer counts by 16,384 for g and multiply by 9.80665 for m/s². Divide gyro counts by 131 for degrees/s. Choose scale factors from the read-back configuration and report saturated or invalid data explicitly. [TDK DS-000081 Rev 1.0, §§3.1–3.3 and 6.3](https://invensense.tdk.com/wp-content/uploads/2015/03/DS-000081-v1.01.pdf)
 4. Add host tests for unsupported IDs, reset and wake timeout, config masks and readback, rate and scale conversion, signed limits and byte order, complete burst/error handling, and motion debounce. On hardware, first record stationary gyro bias and the magnitude of gravity. Then change the board orientation to verify that the gravity component moves between axes with the expected sign. Record repeated manual movements and stationary intervals. Derive a preliminary motion indicator from measured stationary variation with hysteresis or consecutive samples, and check for missed motion and false triggers. Keep the diagnostic isolated and defer PG12 interrupt and multi-task integration to separate verification.
+
+### Step 2.5A handoff before physical testing
+
+The driver uses the established PF1/PF0 I2C2 bus, address 0x68 and a 0xAF identity gate. The selected profile uses 100 Hz sensor output, ±2 g, ±250 degrees/s and a 100 ms host poll. The implemented initialization preserves factory offsets and uses wake and readback without issuing a device reset. The documented data-ready source is enabled in the sensor for polling. STM32 PG12 and EXTI remain unused. The firmware keeps raw values and reports invalid conversions explicitly.
+
+All 1,478 strict GCC host checks and six initial and clean PlatformIO builds passed. Host tests cover a retained data-ready enable bit after an MCU-only reset. Physical candidate ID, actual motion response and continuity still need evidence. Run the manual test before closure. Step 2.6 requires separate authorization. [Design](ICM20608_DESIGN.md) · [Build evidence](../verification/evidence/phase2-step2.5-icm20608-build.txt) · [Hardware procedure](../verification/PHASE2_STEP2.5_HARDWARE_TEST.md)
+
+Use `desksense_step2_icm20608_readable` for manual observation and `desksense_step2_icm20608` to collect per-sample evidence. The optional one-second display preserves 100 ms motion updates and latches events between summaries. Both builds and 1,529 host checks passed. [Commands and field meanings](../verification/PHASE2_STEP2.5_HARDWARE_TEST.md#optional-one-second-view)
+
+### Step 2.5D handoff before final evidence review
+
+The pre-recovery full-rate capture reproduces the reported 1,298 valid records over 130.991 s. Its supplied and local checksums differ. Keep the original as found. Step 2.5D passed software validation with bounded open-drain recovery before the unchanged probe and identity gate. Next, manually exercise cold and repeated warm resets on the readable image, and save actual recovery and continuity evidence if the fault recurs. Physical recovery remains open. [Manual verification](../verification/PHASE2_STEP2.5_HARDWARE_TEST.md#step-25d-cold-and-warm-reset-verification)
+
+### Step 2.5E boot-record diagnostic
+
+The `desksense_step2_icm20608_coldboot` profile starts I2C/sensor initialization immediately, records reset and startup stages in a 32-entry bounded RAM ring, and repeats a labeled boot-generated record every 30 seconds. It does not wait for COM5, alter ICM timing, or substitute fabricated success values.
+
+Host validation added 75 checks. All eight PlatformIO environments clean-build; the coldboot image uses 1,716 B SRAM and 20,492 B Flash. The live-capture requirement remains active unless project acceptance explicitly approves buffered evidence. Physical automatic I2C2 recovery remains INCONCLUSIVE.
+
+### Step 2.6 planning handoff
+
+**Planning only.** Reuse the isolated environmental, AP3216C and ICM20608 drivers and leave the existing diagnostic build profiles available. The environmental AHT10/AHT21 identity discrepancy remains open. The IMU functional results support integration planning. Formal Step 2.5 closure and physical automatic bus recovery retain the statuses in the [final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md).
+
+| Proposed role | Target period | Initial priority | Initial stack budget |
+|---|---:|---:|---:|
+| Motion acquisition and motion state | 100 ms | 3 | 512 words |
+| AP3216C acquisition | 1,000 ms | 2 | 384 words |
+| Environmental acquisition | 2,000 ms | 2 | 384 words |
+| Readable serial reporter | 1,000 ms | 1 | 512 words |
+
+These are starting allocations with 1,792 words (7,168 bytes) of task stack before TCBs, queues, mutex and scheduler overhead. Confirm minimum heap and task stack high-water marks under concurrent activity before accepting the budgets. Use absolute periodic waits and instrument acquisition lateness and processing duration. TIM6 remains the HAL tick. FreeRTOS SysTick remains at its configured 1,000 Hz.
+
+1. Complete startup bus checking before concurrent access. Use a shared priority-inheriting I2C2 mutex for complete HAL register transactions, including repeated START. Release it during conversion waits. Give any permitted recovery one exclusive owner and quiesce pending users first. Preserve the current bounded timeouts and startup recovery policy. Keep target reset and write replay outside unreviewed automatic recovery. The environmental driver retains its separate PE0/PE1 software bus and existing readiness gate.
+2. Publish one latest timestamped snapshot per sensor using length-one queues and overwrite semantics. Create the queues and I2C2 mutex once at startup from the existing FreeRTOS heap. The current configuration enables dynamic allocation and disables static allocation. Check setup failures and avoid allocations in acquisition and reporting loops. Include planned-period sequence, acquisition completion tick, last successful tick, raw/scaled data where applicable, validity and error. Consumers compare elapsed ticks using wrap-safe subtraction. Track staleness separately from a recent failed read. Start with a three-period stale deadline per sensor and refine it from timing evidence.
+3. Keep motion confirmation in the 100 ms acquisition path. Carry a monotonic motion event counter with the snapshot so a later overwrite cannot erase a brief confirmed event. Track the latest event timestamp and retain the per-window motion and peak values for the reporter.
+4. Give the reporter sole UART ownership. Poll or peek snapshots at its own one-second cadence. Bound line formatting and transmit time so slow serial output does not delay sensor acquisition. Validate all three cadences, timeout/error/stale handling, retained events, I2C2 mutual exclusion, normal restart, stack headroom and continued operation under load.
+5. Preserve the original diagnostics as regression and evidence entry points. Keep the unresolved genuine SDA-low recovery and post-clear continuity case in Phase 6 reliability verification. Capture it only if it occurs naturally or under a separately approved safe test plan. No instructor requirement changes.

@@ -36,8 +36,10 @@ ST DS8626 Rev 12 Table 9 confirms the MCU alternate-function assignment. The boa
 | I2C2 SCL | PF1 | AF4 open-drain | Shared | - |
 | I2C2 SDA | PF0 | AF4 open-drain | Shared | - |
 | AP3216C | PF1/PF0 | 0x1E (HAL 0x3C) | I2C2 | PG13 (untested in Step 2.4C) |
-| ICM20608-G | PF1/PF0 | 0x68 | I2C2 | PG12 |
+| ICM20608-G | PF1/PF0 | 0x68 (HAL 0xD0) | I2C2 | PG12 (STM32 interrupt unconfigured in Step 2.5A) |
 | ES8388 | PF1/PF0 | 0x10 | I2C2 | Interrupt not supplied |
+
+Step 2.5A uses only PF1/PF0 to poll the ICM20608-G candidate. The sensor's data-ready event supplies the status bit read over I2C. The diagnostic leaves STM32 PG12 and EXTI unconfigured. [Driver design](ICM20608_DESIGN.md)
 
 I2C2 is a shared resource. A future implementation must use a mutex or equivalent serialized bus-owner policy for all I2C2 transactions. A 7-bit address must be shifted left once for HAL 8-bit addressing only after confirming the selected HAL API.
 

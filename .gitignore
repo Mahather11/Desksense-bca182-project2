@@ -48,3 +48,5 @@ influxdb-token*
 # Instructor-provided source PDF (keep a local copy out of Git)
 BCA182 - Project 2.pdf
 RT-Spark-schematic-HW1.1.pdf
+# Raw evidence retained locally before privacy redaction
+/verification/local-only-evidence/

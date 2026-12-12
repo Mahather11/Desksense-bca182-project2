@@ -1,0 +1,434 @@
+summary end_ms=18293 accel_g=(-0.024,0.016,1.012) gyro_dps=(-18.779,8.412,-10.504) accel_mag_g=1.012 gyro_mag_dps=23.103 motion=1 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=23.103 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=19293 accel_g=(-0.040,-0.010,1.011) gyro_dps=(2.290,0.145,3.550) accel_mag_g=1.012 gyro_mag_dps=4.227 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=9.893 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=20293 accel_g=(-0.017,0.098,1.024) gyro_dps=(-1.557,-2.023,-3.374) accel_mag_g=1.029 gyro_mag_dps=4.231 motion=0 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=18.013 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.045,0.033,1.029) gyro_dps=(-7.656,-6.176,4.160) accel_mag_g=1.031 gyro_mag_dps=10.680 motion=0 peak_accel_g=1.049 peak_delta_g=0.049 peak_gyro_dps=15.334 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.068,0.069,1.021) gyro_dps=(-3.756,0.832,-0.504) accel_mag_g=1.025 gyro_mag_dps=3.880 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=7.748 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.063,0.081,1.027) gyro_dps=(-1.977,2.519,-3.046) accel_mag_g=1.032 gyro_mag_dps=4.419 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=6.173 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.100,0.120,1.014) gyro_dps=(-2.191,-5.122,9.702) accel_mag_g=1.026 gyro_mag_dps=11.188 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=11.920 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.069,0.090,1.042) gyro_dps=(-8.832,-1.153,1.115) accel_mag_g=1.048 gyro_mag_dps=8.976 motion=0 peak_accel_g=1.048 peak_delta_g=0.048 peak_gyro_dps=15.783 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.074,0.058,1.017) gyro_dps=(-11.382,0.756,-0.328) accel_mag_g=1.022 gyro_mag_dps=11.411 motion=0 peak_accel_g=1.069 peak_delta_g=0.069 peak_gyro_dps=19.166 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.032,0.043,1.052) gyro_dps=(-5.901,-0.687,-0.992) accel_mag_g=1.053 gyro_mag_dps=6.023 motion=0 peak_accel_g=1.053 peak_delta_g=0.053 peak_gyro_dps=22.437 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.101,0.056,1.015) gyro_dps=(-3.656,2.519,-2.382) accel_mag_g=1.021 gyro_mag_dps=5.039 motion=0 peak_accel_g=1.044 peak_delta_g=0.044 peak_gyro_dps=8.492 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.030,-0.005,1.040) gyro_dps=(-0.687,1.542,-1.328) accel_mag_g=1.040 gyro_mag_dps=2.148 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=13.705 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.015,-0.010,1.032) gyro_dps=(6.878,5.733,-8.351) accel_mag_g=1.032 gyro_mag_dps=12.244 motion=0 peak_accel_g=1.044 peak_delta_g=0.044 peak_gyro_dps=12.244 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.028,0.024,1.091) gyro_dps=(-31.466,-12.099,11.290) accel_mag_g=1.091 gyro_mag_dps=35.552 motion=0 peak_accel_g=1.091 peak_delta_g=0.091 peak_gyro_dps=35.552 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.011,-0.107,1.039) gyro_dps=(-8.504,-3.550,0.756) accel_mag_g=1.044 gyro_mag_dps=9.246 motion=1 peak_accel_g=1.046 peak_delta_g=0.046 peak_gyro_dps=16.577 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.040,-0.106,1.023) gyro_dps=(-1.290,0.496,2.863) accel_mag_g=1.029 gyro_mag_dps=3.179 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=33.485 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.021,-0.060,1.026) gyro_dps=(-2.458,0.344,-1.038) accel_mag_g=1.028 gyro_mag_dps=2.690 motion=0 peak_accel_g=1.035 peak_delta_g=0.035 peak_gyro_dps=15.044 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.020,-0.064,1.024) gyro_dps=(-2.863,0.359,-0.916) accel_mag_g=1.026 gyro_mag_dps=3.027 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=4.712 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.032,-0.029,1.022) gyro_dps=(-1.458,0.947,2.511) accel_mag_g=1.023 gyro_mag_dps=3.054 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=7.705 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.023,-0.110,1.004) gyro_dps=(-8.313,1.534,-3.260) accel_mag_g=1.010 gyro_mag_dps=9.060 motion=0 peak_accel_g=1.079 peak_delta_g=0.079 peak_gyro_dps=17.368 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.008,-0.008,1.028) gyro_dps=(-3.649,1.305,1.947) accel_mag_g=1.028 gyro_mag_dps=4.337 motion=0 peak_accel_g=1.052 peak_delta_g=0.052 peak_gyro_dps=16.417 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.016,-0.091,1.017) gyro_dps=(8.878,0.534,-7.031) accel_mag_g=1.022 gyro_mag_dps=11.337 motion=0 peak_accel_g=1.059 peak_delta_g=0.059 peak_gyro_dps=15.877 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(0.037,-0.085,1.040) gyro_dps=(7.802,1.092,-2.275) accel_mag_g=1.044 gyro_mag_dps=8.199 motion=0 peak_accel_g=1.050 peak_delta_g=0.050 peak_gyro_dps=13.432 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.033,-0.008,1.013) gyro_dps=(2.214,5.313,-4.534) accel_mag_g=1.014 gyro_mag_dps=7.327 motion=0 peak_accel_g=1.052 peak_delta_g=0.052 peak_gyro_dps=14.403 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.066,0.036,1.020) gyro_dps=(0.534,3.305,-0.817) accel_mag_g=1.022 gyro_mag_dps=3.446 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=9.553 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.164,-0.074,0.969) gyro_dps=(13.130,11.061,-10.664) accel_mag_g=0.986 gyro_mag_dps=20.210 motion=1 peak_accel_g=1.053 peak_delta_g=0.053 peak_gyro_dps=22.382 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.032,0.008,1.032) gyro_dps=(-1.824,-0.435,-0.214) accel_mag_g=1.033 gyro_mag_dps=1.888 motion=1 peak_accel_g=1.152 peak_delta_g=0.152 peak_gyro_dps=67.632 event=0 motion_seen=1 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.013,-0.020,1.044) gyro_dps=(-4.641,5.756,-0.282) accel_mag_g=1.044 gyro_mag_dps=7.399 motion=0 peak_accel_g=1.044 peak_delta_g=0.044 peak_gyro_dps=26.779 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.018,-0.009,1.027) gyro_dps=(-3.427,1.145,-1.824) accel_mag_g=1.028 gyro_mag_dps=4.048 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=30.504 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=14293 accel_g=(-0.042,0.056,1.024) gyro_dps=(101.847,5.786,20.870) accel_mag_g=1.027 gyro_mag_dps=104.125 motion=1 peak_accel_g=1.035 peak_delta_g=0.035 peak_gyro_dps=104.125 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.029,-0.010,1.025) gyro_dps=(-1.916,0.382,-1.557) accel_mag_g=1.025 gyro_mag_dps=2.498 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=14.619 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.036,0.028,1.024) gyro_dps=(0.725,1.137,-1.244) accel_mag_g=1.025 gyro_mag_dps=1.835 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=5.282 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.034,0.015,1.028) gyro_dps=(-4.947,1.405,-3.473) accel_mag_g=1.028 gyro_mag_dps=6.205 motion=0 peak_accel_g=1.045 peak_delta_g=0.045 peak_gyro_dps=7.399 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.060,0.032,1.026) gyro_dps=(-6.916,0.321,0.527) accel_mag_g=1.028 gyro_mag_dps=6.943 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=8.980 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.009,-0.041,1.027) gyro_dps=(-2.344,-0.168,1.985) accel_mag_g=1.028 gyro_mag_dps=3.076 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=12.670 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.016,-0.034,1.024) gyro_dps=(-2.977,0.389,-0.481) accel_mag_g=1.025 gyro_mag_dps=3.041 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=5.994 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.020,-0.015,1.024) gyro_dps=(-3.710,2.328,-0.305) accel_mag_g=1.024 gyro_mag_dps=4.391 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=5.404 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.011,-0.028,1.024) gyro_dps=(-5.763,0.779,-2.557) accel_mag_g=1.024 gyro_mag_dps=6.353 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=6.735 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.027,-0.010,1.027) gyro_dps=(-2.893,3.130,-2.565) accel_mag_g=1.028 gyro_mag_dps=4.974 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=5.927 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.002,-0.074,1.025) gyro_dps=(-2.473,0.954,-0.328) accel_mag_g=1.028 gyro_mag_dps=2.671 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=10.772 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.000,-0.033,1.028) gyro_dps=(-5.962,-0.069,-0.481) accel_mag_g=1.028 gyro_mag_dps=5.982 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=7.453 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.002,-0.042,1.021) gyro_dps=(53.496,-4.504,0.107) accel_mag_g=1.022 gyro_mag_dps=53.686 motion=1 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=53.686 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.028,0.026,1.026) gyro_dps=(1.565,2.137,-0.939) accel_mag_g=1.027 gyro_mag_dps=2.811 motion=0 peak_accel_g=1.044 peak_delta_g=0.044 peak_gyro_dps=10.399 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.020,-0.018,1.020) gyro_dps=(-3.122,0.908,-0.084) accel_mag_g=1.020 gyro_mag_dps=3.253 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=6.616 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.012,-0.021,1.017) gyro_dps=(-3.458,1.153,-1.794) accel_mag_g=1.017 gyro_mag_dps=4.063 motion=0 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=15.815 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.017,0.018,1.025) gyro_dps=(-7.611,2.160,-3.244) accel_mag_g=1.025 gyro_mag_dps=8.551 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=15.296 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.005,-0.043,1.016) gyro_dps=(-1.374,-1.046,5.023) accel_mag_g=1.017 gyro_mag_dps=5.311 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=16.424 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.006,-0.006,1.027) gyro_dps=(-5.771,0.374,0.168) accel_mag_g=1.027 gyro_mag_dps=5.786 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=15.740 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.007,-0.040,1.022) gyro_dps=(-7.611,-1.183,4.489) accel_mag_g=1.023 gyro_mag_dps=8.915 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=20.841 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.010,0.013,1.024) gyro_dps=(-14.374,-2.275,3.000) accel_mag_g=1.024 gyro_mag_dps=14.859 motion=1 peak_accel_g=1.058 peak_delta_g=0.058 peak_gyro_dps=26.467 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.006,0.009,1.033) gyro_dps=(-3.511,-1.344,2.229) accel_mag_g=1.033 gyro_mag_dps=4.371 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=9.129 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.013,0.000,1.026) gyro_dps=(-2.954,0.893,-1.656) accel_mag_g=1.026 gyro_mag_dps=3.503 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=7.471 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.022,0.009,1.023) gyro_dps=(-5.580,1.473,5.221) accel_mag_g=1.023 gyro_mag_dps=7.783 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=31.963 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.014,-0.008,1.018) gyro_dps=(-1.000,0.115,-2.496) accel_mag_g=1.018 gyro_mag_dps=2.691 motion=0 peak_accel_g=1.058 peak_delta_g=0.058 peak_gyro_dps=13.894 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.042,0.047,1.025) gyro_dps=(9.359,0.534,2.649) accel_mag_g=1.027 gyro_mag_dps=9.741 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=14.145 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.033,0.023,1.016) gyro_dps=(0.305,1.305,-7.382) accel_mag_g=1.017 gyro_mag_dps=7.502 motion=0 peak_accel_g=1.051 peak_delta_g=0.051 peak_gyro_dps=24.307 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.012,0.024,1.042) gyro_dps=(7.237,3.397,4.290) accel_mag_g=1.042 gyro_mag_dps=9.073 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=13.370 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.014,0.057,1.016) gyro_dps=(2.969,8.824,-12.626) accel_mag_g=1.018 gyro_mag_dps=15.688 motion=1 peak_accel_g=1.053 peak_delta_g=0.053 peak_gyro_dps=17.269 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.025,0.019,1.032) gyro_dps=(-0.351,-0.489,-0.313) accel_mag_g=1.032 gyro_mag_dps=0.678 motion=1 peak_accel_g=1.061 peak_delta_g=0.061 peak_gyro_dps=31.830 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.039,0.055,1.020) gyro_dps=(0.321,5.847,-9.130) accel_mag_g=1.023 gyro_mag_dps=10.847 motion=1 peak_accel_g=1.050 peak_delta_g=0.050 peak_gyro_dps=13.254 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(0.019,-0.037,1.019) gyro_dps=(-3.107,1.687,4.649) accel_mag_g=1.019 gyro_mag_dps=5.840 motion=1 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=26.641 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.040,0.037,1.027) gyro_dps=(-5.725,-0.397,1.542) accel_mag_g=1.028 gyro_mag_dps=5.942 motion=0 peak_accel_g=1.052 peak_delta_g=0.052 peak_gyro_dps=8.745 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.039,0.026,1.023) gyro_dps=(-4.298,0.534,-0.542) accel_mag_g=1.024 gyro_mag_dps=4.365 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=5.806 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.016,-0.010,1.020) gyro_dps=(-8.275,-0.458,2.351) accel_mag_g=1.020 gyro_mag_dps=8.615 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=8.615 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.008,-0.033,1.026) gyro_dps=(0.031,-0.260,-3.740) accel_mag_g=1.027 gyro_mag_dps=3.750 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=11.200 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=14293 accel_g=(0.010,-0.040,1.033) gyro_dps=(-0.046,0.389,-3.275) accel_mag_g=1.034 gyro_mag_dps=3.298 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=7.921 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.018,-0.088,1.032) gyro_dps=(-3.298,-3.000,5.206) accel_mag_g=1.036 gyro_mag_dps=6.854 motion=1 peak_accel_g=1.045 peak_delta_g=0.045 peak_gyro_dps=27.263 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.007,-0.012,1.034) gyro_dps=(0.160,0.947,6.977) accel_mag_g=1.034 gyro_mag_dps=7.043 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=11.443 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.019,-0.143,1.009) gyro_dps=(-4.756,-1.473,-3.015) accel_mag_g=1.019 gyro_mag_dps=5.821 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=14.217 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.023,-0.134,1.015) gyro_dps=(1.122,0.840,-0.450) accel_mag_g=1.024 gyro_mag_dps=1.472 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=9.843 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.009,-0.130,1.001) gyro_dps=(-7.847,3.000,1.939) accel_mag_g=1.009 gyro_mag_dps=8.622 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=12.125 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.020,-0.188,1.014) gyro_dps=(-6.061,0.412,0.229) accel_mag_g=1.031 gyro_mag_dps=6.079 motion=0 peak_accel_g=1.041 peak_delta_g=0.041 peak_gyro_dps=8.367 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(0.027,-0.168,1.006) gyro_dps=(1.237,-0.260,-1.359) accel_mag_g=1.021 gyro_mag_dps=1.856 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=9.861 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.037,-0.102,1.038) gyro_dps=(10.847,2.336,-7.527) accel_mag_g=1.044 gyro_mag_dps=13.408 motion=0 peak_accel_g=1.046 peak_delta_g=0.046 peak_gyro_dps=13.408 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.009,-0.029,1.026) gyro_dps=(-1.771,5.053,-7.298) accel_mag_g=1.026 gyro_mag_dps=9.052 motion=1 peak_accel_g=1.082 peak_delta_g=0.129 peak_gyro_dps=33.929 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.024,0.028,1.023) gyro_dps=(-0.542,3.443,-2.313) accel_mag_g=1.023 gyro_mag_dps=4.183 motion=1 peak_accel_g=1.053 peak_delta_g=0.053 peak_gyro_dps=16.234 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.000,-0.024,1.026) gyro_dps=(-2.107,0.427,-1.206) accel_mag_g=1.026 gyro_mag_dps=2.465 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=7.617 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.003,-0.044,1.033) gyro_dps=(-1.198,1.031,1.847) accel_mag_g=1.034 gyro_mag_dps=2.431 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=8.310 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.041,-0.036,1.053) gyro_dps=(-10.763,4.687,-11.847) accel_mag_g=1.055 gyro_mag_dps=16.679 motion=1 peak_accel_g=1.060 peak_delta_g=0.060 peak_gyro_dps=38.798 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.024,-0.051,1.007) gyro_dps=(0.771,-3.000,-2.573) accel_mag_g=1.009 gyro_mag_dps=4.026 motion=0 peak_accel_g=1.035 peak_delta_g=0.035 peak_gyro_dps=13.231 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.042,-0.099,1.040) gyro_dps=(5.832,1.565,1.076) accel_mag_g=1.046 gyro_mag_dps=6.134 motion=0 peak_accel_g=1.054 peak_delta_g=0.054 peak_gyro_dps=17.371 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.001,0.032,1.026) gyro_dps=(-1.344,1.519,-5.504) accel_mag_g=1.026 gyro_mag_dps=5.866 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=14.686 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.004,0.029,1.024) gyro_dps=(-6.000,-0.122,-3.832) accel_mag_g=1.024 gyro_mag_dps=7.120 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=11.976 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.008,-0.003,1.019) gyro_dps=(-5.534,-0.710,-2.618) accel_mag_g=1.019 gyro_mag_dps=6.163 motion=0 peak_accel_g=1.035 peak_delta_g=0.035 peak_gyro_dps=24.195 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(0.022,-0.042,1.029) gyro_dps=(-11.305,-2.153,6.977) accel_mag_g=1.030 gyro_mag_dps=13.458 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=13.458 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.031,-0.062,1.029) gyro_dps=(2.099,0.511,-2.435) accel_mag_g=1.031 gyro_mag_dps=3.255 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=25.188 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.010,0.028,1.029) gyro_dps=(0.053,1.824,-0.939) accel_mag_g=1.030 gyro_mag_dps=2.053 motion=0 peak_accel_g=1.035 peak_delta_g=0.035 peak_gyro_dps=13.078 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(0.006,-0.004,1.030) gyro_dps=(2.015,0.718,-2.947) accel_mag_g=1.030 gyro_mag_dps=3.641 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=19.804 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.014,0.031,1.025) gyro_dps=(-5.000,0.466,-0.824) accel_mag_g=1.025 gyro_mag_dps=5.089 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=5.089 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.068,0.018,0.968) gyro_dps=(-17.924,-3.061,4.756) accel_mag_g=0.971 gyro_mag_dps=18.795 motion=0 peak_accel_g=1.047 peak_delta_g=0.047 peak_gyro_dps=18.795 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.061,-0.099,1.029) gyro_dps=(-3.939,-2.176,3.756) accel_mag_g=1.035 gyro_mag_dps=5.861 motion=1 peak_accel_g=1.054 peak_delta_g=0.054 peak_gyro_dps=32.561 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.012,-0.029,1.011) gyro_dps=(-3.656,2.939,8.206) accel_mag_g=1.012 gyro_mag_dps=9.452 motion=0 peak_accel_g=1.059 peak_delta_g=0.059 peak_gyro_dps=14.289 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.013,0.002,1.029) gyro_dps=(1.908,2.023,-1.771) accel_mag_g=1.029 gyro_mag_dps=3.297 motion=0 peak_accel_g=1.047 peak_delta_g=0.047 peak_gyro_dps=14.066 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(0.003,-0.051,1.015) gyro_dps=(-2.969,0.710,-1.206) accel_mag_g=1.016 gyro_mag_dps=3.283 motion=0 peak_accel_g=1.060 peak_delta_g=0.060 peak_gyro_dps=14.052 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.011,-0.004,1.025) gyro_dps=(-6.061,0.962,0.115) accel_mag_g=1.025 gyro_mag_dps=6.138 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=6.774 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.017,0.007,1.026) gyro_dps=(-5.695,2.031,-0.718) accel_mag_g=1.027 gyro_mag_dps=6.088 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=7.910 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.015,0.013,1.025) gyro_dps=(-6.527,1.000,0.786) accel_mag_g=1.025 gyro_mag_dps=6.650 motion=0 peak_accel_g=1.051 peak_delta_g=0.051 peak_gyro_dps=9.092 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.018,0.019,1.023) gyro_dps=(0.908,-0.374,-0.244) accel_mag_g=1.023 gyro_mag_dps=1.012 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=15.001 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.007,-0.019,1.017) gyro_dps=(-5.458,-0.847,7.603) accel_mag_g=1.018 gyro_mag_dps=9.398 motion=0 peak_accel_g=1.068 peak_delta_g=0.068 peak_gyro_dps=9.398 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.006,0.002,1.027) gyro_dps=(-5.069,1.542,-0.809) accel_mag_g=1.027 gyro_mag_dps=5.359 motion=0 peak_accel_g=1.059 peak_delta_g=0.059 peak_gyro_dps=9.207 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.022,0.014,1.012) gyro_dps=(10.481,1.832,3.458) accel_mag_g=1.013 gyro_mag_dps=11.188 motion=0 peak_accel_g=1.047 peak_delta_g=0.047 peak_gyro_dps=31.058 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.033,-0.015,1.018) gyro_dps=(-12.458,0.763,-1.221) accel_mag_g=1.019 gyro_mag_dps=12.541 motion=0 peak_accel_g=1.044 peak_delta_g=0.044 peak_gyro_dps=13.538 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.007,0.028,1.033) gyro_dps=(-0.221,2.298,0.985) accel_mag_g=1.034 gyro_mag_dps=2.510 motion=0 peak_accel_g=1.056 peak_delta_g=0.056 peak_gyro_dps=22.019 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.027,0.001,1.025) gyro_dps=(-6.427,-2.275,-1.168) accel_mag_g=1.025 gyro_mag_dps=6.917 motion=1 peak_accel_g=1.069 peak_delta_g=0.069 peak_gyro_dps=23.094 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.015,0.021,1.021) gyro_dps=(0.740,-3.603,2.527) accel_mag_g=1.022 gyro_mag_dps=4.463 motion=0 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=18.090 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.025,-0.032,1.053) gyro_dps=(-35.061,0.786,-2.191) accel_mag_g=1.054 gyro_mag_dps=35.138 motion=1 peak_accel_g=1.054 peak_delta_g=0.054 peak_gyro_dps=35.138 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(0.007,-0.023,1.024) gyro_dps=(-13.076,0.183,1.221) accel_mag_g=1.024 gyro_mag_dps=13.135 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=22.170 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.051,0.025,1.016) gyro_dps=(-8.573,5.366,-6.130) accel_mag_g=1.017 gyro_mag_dps=11.826 motion=0 peak_accel_g=1.071 peak_delta_g=0.071 peak_gyro_dps=18.568 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.028,-0.009,1.021) gyro_dps=(0.130,-2.153,9.618) accel_mag_g=1.021 gyro_mag_dps=9.857 motion=0 peak_accel_g=1.056 peak_delta_g=0.056 peak_gyro_dps=20.798 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(0.010,0.052,0.997) gyro_dps=(4.038,-3.298,9.595) accel_mag_g=0.998 gyro_mag_dps=10.920 motion=1 peak_accel_g=1.069 peak_delta_g=0.069 peak_gyro_dps=19.556 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.097,-0.194,1.015) gyro_dps=(-35.115,-5.092,17.137) accel_mag_g=1.038 gyro_mag_dps=39.404 motion=1 peak_accel_g=1.051 peak_delta_g=0.051 peak_gyro_dps=39.404 event=0 motion_seen=1 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.015,0.129,1.018) gyro_dps=(-6.885,-0.267,1.115) accel_mag_g=1.026 gyro_mag_dps=6.980 motion=1 peak_accel_g=1.081 peak_delta_g=0.081 peak_gyro_dps=47.167 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(0.014,0.030,1.019) gyro_dps=(2.229,1.763,0.298) accel_mag_g=1.019 gyro_mag_dps=2.858 motion=0 peak_accel_g=1.047 peak_delta_g=0.047 peak_gyro_dps=18.513 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=14293 accel_g=(0.026,0.003,1.057) gyro_dps=(-6.008,-2.107,1.191) accel_mag_g=1.057 gyro_mag_dps=6.477 motion=0 peak_accel_g=1.057 peak_delta_g=0.057 peak_gyro_dps=20.798 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=15293 accel_g=(0.003,0.013,1.028) gyro_dps=(-5.153,0.511,-0.802) accel_mag_g=1.028 gyro_mag_dps=5.240 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=7.070 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.017,-0.036,1.025) gyro_dps=(2.221,0.237,-3.122) accel_mag_g=1.026 gyro_mag_dps=3.839 motion=0 peak_accel_g=1.045 peak_delta_g=0.045 peak_gyro_dps=32.488 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.022,-0.045,1.039) gyro_dps=(-4.916,2.252,5.947) accel_mag_g=1.040 gyro_mag_dps=8.037 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=8.204 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.015,0.004,1.023) gyro_dps=(-6.237,-0.557,-2.794) accel_mag_g=1.023 gyro_mag_dps=6.857 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=17.001 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.016,0.027,1.030) gyro_dps=(-3.901,0.458,0.183) accel_mag_g=1.030 gyro_mag_dps=3.932 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=4.986 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.095,-0.008,1.083) gyro_dps=(-65.924,56.962,10.550) accel_mag_g=1.087 gyro_mag_dps=87.760 motion=1 peak_accel_g=1.087 peak_delta_g=0.087 peak_gyro_dps=87.760 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.069,0.091,1.048) gyro_dps=(-44.405,20.580,-36.153) accel_mag_g=1.054 gyro_mag_dps=60.847 motion=1 peak_accel_g=1.130 peak_delta_g=0.130 peak_gyro_dps=64.701 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.105,0.025,1.005) gyro_dps=(22.084,-26.313,14.985) accel_mag_g=1.011 gyro_mag_dps=37.478 motion=1 peak_accel_g=1.050 peak_delta_g=0.050 peak_gyro_dps=148.555 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.182,-0.090,1.031) gyro_dps=(-59.924,20.321,-37.908) accel_mag_g=1.051 gyro_mag_dps=73.762 motion=1 peak_accel_g=1.081 peak_delta_g=0.081 peak_gyro_dps=107.230 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.119,0.224,0.950) gyro_dps=(-27.237,-17.557,19.466) accel_mag_g=0.983 gyro_mag_dps=37.802 motion=1 peak_accel_g=1.106 peak_delta_g=0.118 peak_gyro_dps=98.136 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(0.007,0.153,0.997) gyro_dps=(-2.580,-2.847,9.038) accel_mag_g=1.009 gyro_mag_dps=9.821 motion=0 peak_accel_g=1.068 peak_delta_g=0.068 peak_gyro_dps=17.111 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.085,0.197,1.026) gyro_dps=(-4.885,-0.305,3.870) accel_mag_g=1.049 gyro_mag_dps=6.240 motion=0 peak_accel_g=1.049 peak_delta_g=0.049 peak_gyro_dps=12.744 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.076,0.019,1.042) gyro_dps=(6.992,-1.275,10.298) accel_mag_g=1.045 gyro_mag_dps=12.512 motion=1 peak_accel_g=1.067 peak_delta_g=0.067 peak_gyro_dps=51.899 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.039,0.020,1.003) gyro_dps=(-6.580,-5.504,4.397) accel_mag_g=1.004 gyro_mag_dps=9.640 motion=0 peak_accel_g=1.087 peak_delta_g=0.087 peak_gyro_dps=25.870 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=14293 accel_g=(-0.060,0.049,1.027) gyro_dps=(0.718,3.809,-0.458) accel_mag_g=1.030 gyro_mag_dps=3.903 motion=0 peak_accel_g=1.063 peak_delta_g=0.063 peak_gyro_dps=12.579 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=15293 accel_g=(-0.031,0.077,1.009) gyro_dps=(9.809,-5.344,-0.344) accel_mag_g=1.012 gyro_mag_dps=11.175 motion=0 peak_accel_g=1.046 peak_delta_g=0.046 peak_gyro_dps=11.175 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.078,0.052,1.028) gyro_dps=(-3.733,0.015,-0.229) accel_mag_g=1.033 gyro_mag_dps=3.740 motion=0 peak_accel_g=1.051 peak_delta_g=0.051 peak_gyro_dps=21.736 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.113,0.075,1.026) gyro_dps=(1.954,12.305,-7.565) accel_mag_g=1.035 gyro_mag_dps=14.576 motion=0 peak_accel_g=1.050 peak_delta_g=0.050 peak_gyro_dps=14.576 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.085,0.065,1.025) gyro_dps=(-4.481,2.992,-7.679) accel_mag_g=1.030 gyro_mag_dps=9.381 motion=0 peak_accel_g=1.068 peak_delta_g=0.068 peak_gyro_dps=14.453 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.097,0.051,1.029) gyro_dps=(-3.412,-1.947,5.443) accel_mag_g=1.035 gyro_mag_dps=6.712 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=12.661 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.116,0.037,1.001) gyro_dps=(-0.878,2.557,-1.466) accel_mag_g=1.008 gyro_mag_dps=3.075 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=10.757 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.139,-0.099,0.989) gyro_dps=(-77.725,32.466,12.901) accel_mag_g=1.004 gyro_mag_dps=85.215 motion=1 peak_accel_g=1.041 peak_delta_g=0.041 peak_gyro_dps=85.215 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.108,0.149,1.011) gyro_dps=(-3.366,-1.000,-0.534) accel_mag_g=1.028 gyro_mag_dps=3.552 motion=0 peak_accel_g=1.074 peak_delta_g=0.074 peak_gyro_dps=107.759 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.081,0.137,1.008) gyro_dps=(-2.962,0.550,-1.908) accel_mag_g=1.020 gyro_mag_dps=3.566 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=14.054 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.095,0.145,1.014) gyro_dps=(-3.611,0.015,-0.641) accel_mag_g=1.029 gyro_mag_dps=3.667 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=3.881 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.096,0.148,1.015) gyro_dps=(-3.748,-0.351,-0.588) accel_mag_g=1.031 gyro_mag_dps=3.810 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=4.105 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.071,0.136,0.997) gyro_dps=(-2.214,-5.679,9.840) accel_mag_g=1.008 gyro_mag_dps=11.575 motion=0 peak_accel_g=1.065 peak_delta_g=0.065 peak_gyro_dps=11.575 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.058,0.151,1.016) gyro_dps=(-3.626,-0.031,0.008) accel_mag_g=1.029 gyro_mag_dps=3.626 motion=0 peak_accel_g=1.052 peak_delta_g=0.052 peak_gyro_dps=9.935 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.034,0.091,1.004) gyro_dps=(28.198,6.351,0.366) accel_mag_g=1.009 gyro_mag_dps=28.907 motion=1 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=57.211 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.109,0.179,1.016) gyro_dps=(-0.511,6.847,-16.817) accel_mag_g=1.038 gyro_mag_dps=18.165 motion=0 peak_accel_g=1.076 peak_delta_g=0.076 peak_gyro_dps=29.221 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.093,0.155,1.011) gyro_dps=(-3.702,-0.641,-1.489) accel_mag_g=1.027 gyro_mag_dps=4.042 motion=0 peak_accel_g=1.039 peak_delta_g=0.039 peak_gyro_dps=5.231 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.087,0.153,1.014) gyro_dps=(-4.397,-0.771,-1.061) accel_mag_g=1.029 gyro_mag_dps=4.588 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=4.588 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.081,0.141,1.002) gyro_dps=(-4.282,0.023,-1.244) accel_mag_g=1.015 gyro_mag_dps=4.460 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=4.460 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.082,0.154,1.015) gyro_dps=(-4.137,-0.748,-1.702) accel_mag_g=1.030 gyro_mag_dps=4.536 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=5.164 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.095,0.161,1.006) gyro_dps=(-3.962,-0.168,-0.527) accel_mag_g=1.024 gyro_mag_dps=4.000 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=9.369 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.085,0.156,1.008) gyro_dps=(-2.458,0.618,-0.397) accel_mag_g=1.023 gyro_mag_dps=2.565 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=6.062 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.075,0.153,1.001) gyro_dps=(-3.221,-1.389,-0.458) accel_mag_g=1.015 gyro_mag_dps=3.538 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=5.973 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.102,0.143,1.026) gyro_dps=(-4.855,1.046,-0.389) accel_mag_g=1.041 gyro_mag_dps=4.982 motion=0 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=4.982 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.092,0.162,1.008) gyro_dps=(-3.580,0.160,-0.954) accel_mag_g=1.025 gyro_mag_dps=3.709 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=6.204 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.076,0.165,1.007) gyro_dps=(-4.298,-0.679,-0.779) accel_mag_g=1.023 gyro_mag_dps=4.420 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=4.841 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.065,0.146,1.019) gyro_dps=(-2.634,-0.267,7.214) accel_mag_g=1.031 gyro_mag_dps=7.684 motion=0 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=7.684 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.045,0.140,1.014) gyro_dps=(-2.305,2.527,-0.710) accel_mag_g=1.025 gyro_mag_dps=3.493 motion=0 peak_accel_g=1.060 peak_delta_g=0.060 peak_gyro_dps=12.265 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.078,0.114,1.001) gyro_dps=(-0.031,12.198,-5.565) accel_mag_g=1.011 gyro_mag_dps=13.408 motion=0 peak_accel_g=1.098 peak_delta_g=0.098 peak_gyro_dps=44.937 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.074,0.154,1.011) gyro_dps=(-2.489,2.321,0.527) accel_mag_g=1.025 gyro_mag_dps=3.443 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=6.766 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.080,0.159,1.009) gyro_dps=(-3.061,0.168,0.008) accel_mag_g=1.024 gyro_mag_dps=3.066 motion=0 peak_accel_g=1.042 peak_delta_g=0.042 peak_gyro_dps=6.007 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.070,0.154,1.014) gyro_dps=(-2.931,-0.634,-0.992) accel_mag_g=1.028 gyro_mag_dps=3.159 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=4.577 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.108,0.178,1.004) gyro_dps=(-3.832,-0.237,0.145) accel_mag_g=1.026 gyro_mag_dps=3.842 motion=0 peak_accel_g=1.041 peak_delta_g=0.041 peak_gyro_dps=8.318 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.069,0.117,1.019) gyro_dps=(-4.237,-1.832,1.374) accel_mag_g=1.028 gyro_mag_dps=4.816 motion=0 peak_accel_g=1.056 peak_delta_g=0.056 peak_gyro_dps=15.169 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.070,0.158,1.037) gyro_dps=(-6.519,-2.786,-3.008) accel_mag_g=1.051 gyro_mag_dps=7.701 motion=0 peak_accel_g=1.065 peak_delta_g=0.065 peak_gyro_dps=15.820 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.047,0.128,1.017) gyro_dps=(-2.740,0.420,-0.595) accel_mag_g=1.026 gyro_mag_dps=2.836 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=8.874 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.054,0.132,1.016) gyro_dps=(-2.611,-0.328,-0.573) accel_mag_g=1.026 gyro_mag_dps=2.693 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=4.321 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.050,0.132,1.014) gyro_dps=(-3.336,1.061,-0.466) accel_mag_g=1.024 gyro_mag_dps=3.531 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=4.369 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.037,0.110,1.005) gyro_dps=(-3.023,-0.725,1.557) accel_mag_g=1.011 gyro_mag_dps=3.477 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=7.520 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.013,0.132,1.025) gyro_dps=(-2.794,-0.282,3.893) accel_mag_g=1.033 gyro_mag_dps=4.800 motion=0 peak_accel_g=1.063 peak_delta_g=0.063 peak_gyro_dps=13.788 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.038,0.082,1.015) gyro_dps=(-5.038,-0.649,9.542) accel_mag_g=1.019 gyro_mag_dps=10.810 motion=1 peak_accel_g=1.059 peak_delta_g=0.059 peak_gyro_dps=31.090 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.009,0.112,1.015) gyro_dps=(-1.939,3.069,-4.550) accel_mag_g=1.021 gyro_mag_dps=5.820 motion=0 peak_accel_g=1.046 peak_delta_g=0.046 peak_gyro_dps=10.383 event=0 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.062,0.107,0.989) gyro_dps=(-4.557,-3.779,-0.466) accel_mag_g=0.997 gyro_mag_dps=5.938 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=14.461 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.046,0.133,1.016) gyro_dps=(-3.115,1.290,-1.076) accel_mag_g=1.026 gyro_mag_dps=3.539 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=7.445 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.057,0.152,1.005) gyro_dps=(-3.504,2.122,-0.893) accel_mag_g=1.018 gyro_mag_dps=4.193 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=5.287 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.030,0.127,1.022) gyro_dps=(-3.695,0.359,-1.588) accel_mag_g=1.031 gyro_mag_dps=4.037 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=7.399 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.029,0.119,1.019) gyro_dps=(-5.840,-0.634,1.191) accel_mag_g=1.027 gyro_mag_dps=5.993 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=11.466 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.036,0.125,1.017) gyro_dps=(-4.084,-0.061,-0.542) accel_mag_g=1.025 gyro_mag_dps=4.120 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=4.652 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.041,0.128,1.016) gyro_dps=(-2.962,-1.595,-0.939) accel_mag_g=1.025 gyro_mag_dps=3.493 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=4.801 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.037,0.124,1.019) gyro_dps=(-2.908,1.534,-0.221) accel_mag_g=1.027 gyro_mag_dps=3.296 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=4.220 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.039,0.129,1.017) gyro_dps=(-4.023,1.351,-0.298) accel_mag_g=1.026 gyro_mag_dps=4.254 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=4.559 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.013,0.143,1.054) gyro_dps=(-5.870,-4.153,0.618) accel_mag_g=1.064 gyro_mag_dps=7.217 motion=0 peak_accel_g=1.064 peak_delta_g=0.064 peak_gyro_dps=9.215 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.001,0.127,1.018) gyro_dps=(-3.641,0.618,-0.427) accel_mag_g=1.026 gyro_mag_dps=3.718 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=45.047 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.001,0.125,1.025) gyro_dps=(-2.802,1.443,-0.656) accel_mag_g=1.032 gyro_mag_dps=3.219 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=3.638 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.011,0.114,1.023) gyro_dps=(-3.061,1.290,-1.855) accel_mag_g=1.030 gyro_mag_dps=3.805 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=5.863 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.032,0.107,1.020) gyro_dps=(-3.763,1.504,-1.985) accel_mag_g=1.026 gyro_mag_dps=4.513 motion=0 peak_accel_g=1.074 peak_delta_g=0.074 peak_gyro_dps=24.266 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(0.046,0.113,1.034) gyro_dps=(-1.046,-2.351,7.183) accel_mag_g=1.041 gyro_mag_dps=7.630 motion=0 peak_accel_g=1.041 peak_delta_g=0.041 peak_gyro_dps=7.630 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.018,0.119,1.034) gyro_dps=(-4.626,-3.023,1.168) accel_mag_g=1.041 gyro_mag_dps=5.648 motion=0 peak_accel_g=1.045 peak_delta_g=0.045 peak_gyro_dps=12.246 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.056,0.161,1.012) gyro_dps=(-2.366,1.550,1.603) accel_mag_g=1.026 gyro_mag_dps=3.251 motion=0 peak_accel_g=1.047 peak_delta_g=0.047 peak_gyro_dps=17.694 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.038,0.143,1.012) gyro_dps=(-3.443,0.290,-1.061) accel_mag_g=1.023 gyro_mag_dps=3.614 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=5.000 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.040,0.142,1.016) gyro_dps=(-3.420,0.664,-0.351) accel_mag_g=1.026 gyro_mag_dps=3.501 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=4.244 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.037,0.141,1.015) gyro_dps=(-3.366,0.763,-0.840) accel_mag_g=1.025 gyro_mag_dps=3.553 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=5.161 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(-0.036,0.143,1.018) gyro_dps=(-3.099,1.244,-0.511) accel_mag_g=1.029 gyro_mag_dps=3.379 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=3.626 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.027,0.140,1.015) gyro_dps=(-4.947,0.534,-7.221) accel_mag_g=1.025 gyro_mag_dps=8.769 motion=0 peak_accel_g=1.037 peak_delta_g=0.037 peak_gyro_dps=9.995 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(-0.062,0.152,1.014) gyro_dps=(-4.534,-1.221,-0.206) accel_mag_g=1.027 gyro_mag_dps=4.700 motion=0 peak_accel_g=1.080 peak_delta_g=0.080 peak_gyro_dps=16.183 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=14293 accel_g=(0.045,0.054,1.016) gyro_dps=(36.397,-4.870,7.771) accel_mag_g=1.018 gyro_mag_dps=37.535 motion=1 peak_accel_g=1.082 peak_delta_g=0.082 peak_gyro_dps=120.563 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(-0.004,0.122,1.015) gyro_dps=(-2.519,-0.786,-2.008) accel_mag_g=1.022 gyro_mag_dps=3.316 motion=0 peak_accel_g=1.123 peak_delta_g=0.123 peak_gyro_dps=25.068 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.012,0.125,1.016) gyro_dps=(-3.443,0.229,-0.641) accel_mag_g=1.024 gyro_mag_dps=3.509 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=3.885 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.010,0.123,1.018) gyro_dps=(-3.427,0.550,-0.412) accel_mag_g=1.026 gyro_mag_dps=3.496 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=4.078 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(-0.014,0.122,1.016) gyro_dps=(-3.244,0.656,-0.725) accel_mag_g=1.024 gyro_mag_dps=3.389 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=5.066 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.012,0.123,1.017) gyro_dps=(-3.076,0.779,-0.298) accel_mag_g=1.024 gyro_mag_dps=3.187 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=3.701 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(-0.010,0.124,1.018) gyro_dps=(-3.076,0.687,-0.420) accel_mag_g=1.026 gyro_mag_dps=3.180 motion=0 peak_accel_g=1.027 peak_delta_g=0.027 peak_gyro_dps=4.025 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.015,0.125,1.019) gyro_dps=(-3.359,0.389,-0.634) accel_mag_g=1.027 gyro_mag_dps=3.440 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=3.754 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(-0.014,0.122,1.020) gyro_dps=(-3.511,0.435,-0.420) accel_mag_g=1.027 gyro_mag_dps=3.563 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=3.563 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(-0.014,0.125,1.018) gyro_dps=(-3.321,0.473,-0.771) accel_mag_g=1.025 gyro_mag_dps=3.442 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=3.555 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.013,0.122,1.019) gyro_dps=(-3.191,0.649,-0.542) accel_mag_g=1.026 gyro_mag_dps=3.301 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=3.885 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.003,0.110,0.998) gyro_dps=(-4.176,-5.435,6.008) accel_mag_g=1.004 gyro_mag_dps=9.114 motion=0 peak_accel_g=1.043 peak_delta_g=0.043 peak_gyro_dps=13.466 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.030,0.120,1.024) gyro_dps=(-2.168,2.214,1.855) accel_mag_g=1.031 gyro_mag_dps=3.611 motion=0 peak_accel_g=1.065 peak_delta_g=0.065 peak_gyro_dps=9.950 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.054,0.065,1.049) gyro_dps=(-2.359,0.115,2.405) accel_mag_g=1.052 gyro_mag_dps=3.370 motion=0 peak_accel_g=1.052 peak_delta_g=0.052 peak_gyro_dps=29.386 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(-0.013,0.153,1.042) gyro_dps=(-11.183,-3.282,-15.229) accel_mag_g=1.053 gyro_mag_dps=19.177 motion=0 peak_accel_g=1.053 peak_delta_g=0.053 peak_gyro_dps=19.177 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(-0.001,0.111,1.013) gyro_dps=(-3.328,-2.015,5.328) accel_mag_g=1.019 gyro_mag_dps=6.598 motion=0 peak_accel_g=1.060 peak_delta_g=0.060 peak_gyro_dps=13.149 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.035,0.130,1.029) gyro_dps=(-1.298,1.832,-1.214) accel_mag_g=1.038 gyro_mag_dps=2.552 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=5.028 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(-0.004,0.124,1.011) gyro_dps=(-3.733,0.328,-1.405) accel_mag_g=1.019 gyro_mag_dps=4.002 motion=0 peak_accel_g=1.038 peak_delta_g=0.038 peak_gyro_dps=8.281 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.001,0.133,1.017) gyro_dps=(-3.267,0.443,-0.145) accel_mag_g=1.026 gyro_mag_dps=3.300 motion=0 peak_accel_g=1.026 peak_delta_g=0.026 peak_gyro_dps=3.815 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.003,0.133,1.018) gyro_dps=(-4.427,-1.427,-2.489) accel_mag_g=1.026 gyro_mag_dps=5.276 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=5.276 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.000,0.126,1.008) gyro_dps=(-2.824,0.603,-0.550) accel_mag_g=1.016 gyro_mag_dps=2.940 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=5.399 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(0.001,0.132,1.015) gyro_dps=(-3.023,1.137,-0.328) accel_mag_g=1.023 gyro_mag_dps=3.246 motion=0 peak_accel_g=1.035 peak_delta_g=0.035 peak_gyro_dps=4.651 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(-0.004,0.134,1.024) gyro_dps=(-3.328,1.351,-0.550) accel_mag_g=1.032 gyro_mag_dps=3.634 motion=0 peak_accel_g=1.034 peak_delta_g=0.034 peak_gyro_dps=6.716 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.005,0.139,1.006) gyro_dps=(-3.595,1.443,-2.794) accel_mag_g=1.016 gyro_mag_dps=4.776 motion=0 peak_accel_g=1.056 peak_delta_g=0.056 peak_gyro_dps=10.919 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(-0.003,0.147,1.016) gyro_dps=(-1.565,2.901,2.122) accel_mag_g=1.027 gyro_mag_dps=3.920 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=15.821 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.017,0.137,1.016) gyro_dps=(-3.733,0.405,-0.977) accel_mag_g=1.025 gyro_mag_dps=3.880 motion=0 peak_accel_g=1.080 peak_delta_g=0.080 peak_gyro_dps=59.439 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.022,0.116,1.019) gyro_dps=(-5.260,-1.847,-0.328) accel_mag_g=1.026 gyro_mag_dps=5.584 motion=0 peak_accel_g=1.036 peak_delta_g=0.036 peak_gyro_dps=5.584 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.012,0.141,1.010) gyro_dps=(-3.160,0.885,-1.809) accel_mag_g=1.020 gyro_mag_dps=3.748 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=5.792 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.059,0.088,1.025) gyro_dps=(-7.687,-3.107,-0.420) accel_mag_g=1.030 gyro_mag_dps=8.302 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=13.601 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(0.061,0.095,1.022) gyro_dps=(1.595,5.832,-2.321) accel_mag_g=1.029 gyro_mag_dps=6.476 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=7.357 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.019,0.137,1.022) gyro_dps=(-2.328,2.710,-11.038) accel_mag_g=1.031 gyro_mag_dps=11.602 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=11.602 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(-0.027,0.159,0.998) gyro_dps=(-2.702,2.244,-1.137) accel_mag_g=1.011 gyro_mag_dps=3.692 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=12.031 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.023,0.123,1.020) gyro_dps=(-3.931,-0.038,-0.527) accel_mag_g=1.028 gyro_mag_dps=3.967 motion=0 peak_accel_g=1.033 peak_delta_g=0.033 peak_gyro_dps=5.171 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(0.022,0.120,1.014) gyro_dps=(-3.267,1.053,-0.817) accel_mag_g=1.021 gyro_mag_dps=3.529 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=5.466 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(0.048,0.175,1.032) gyro_dps=(-1.099,1.183,-4.611) accel_mag_g=1.048 gyro_mag_dps=4.885 motion=0 peak_accel_g=1.048 peak_delta_g=0.048 peak_gyro_dps=11.102 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.036,0.127,1.011) gyro_dps=(-1.038,3.733,-3.496) accel_mag_g=1.019 gyro_mag_dps=5.219 motion=0 peak_accel_g=1.069 peak_delta_g=0.069 peak_gyro_dps=9.548 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.042,0.140,1.010) gyro_dps=(0.107,10.290,-3.023) accel_mag_g=1.021 gyro_mag_dps=10.725 motion=0 peak_accel_g=1.068 peak_delta_g=0.068 peak_gyro_dps=51.096 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bu�DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.049,0.124,1.016) gyro_dps=(-0.550,4.260,1.397) accel_mag_g=1.025 gyro_mag_dps=4.516 motion=0 peak_accel_g=1.048 peak_delta_g=0.048 peak_gyro_dps=47.453 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.046,0.115,1.012) gyro_dps=(-3.427,0.695,-0.168) accel_mag_g=1.019 gyro_mag_dps=3.501 motion=0 peak_accel_g=1.032 peak_delta_g=0.032 peak_gyro_dps=5.399 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.046,0.109,1.016) gyro_dps=(-3.389,0.573,-0.855) accel_mag_g=1.022 gyro_mag_dps=3.542 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=3.719 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.046,0.112,1.016) gyro_dps=(-3.137,1.023,-0.504) accel_mag_g=1.024 gyro_mag_dps=3.338 motion=0 peak_accel_g=1.027 peak_delta_g=0.027 peak_gyro_dps=4.049 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(0.048,0.111,1.014) gyro_dps=(-3.626,0.313,-0.366) accel_mag_g=1.021 gyro_mag_dps=3.658 motion=0 peak_accel_g=1.026 peak_delta_g=0.026 peak_gyro_dps=4.088 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.035,0.092,1.009) gyro_dps=(-4.221,-1.809,5.779) accel_mag_g=1.014 gyro_mag_dps=7.381 motion=0 peak_accel_g=1.031 peak_delta_g=0.031 peak_gyro_dps=7.381 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(0.035,0.105,1.015) gyro_dps=(0.847,5.405,3.664) accel_mag_g=1.021 gyro_mag_dps=6.584 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=7.996 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.051,0.062,1.010) gyro_dps=(-8.687,-2.542,-2.832) accel_mag_g=1.013 gyro_mag_dps=9.484 motion=0 peak_accel_g=1.072 peak_delta_g=0.072 peak_gyro_dps=18.572 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(0.095,0.107,1.031) gyro_dps=(-3.344,0.015,-8.580) accel_mag_g=1.041 gyro_mag_dps=9.209 motion=0 peak_accel_g=1.041 peak_delta_g=0.041 peak_gyro_dps=11.740 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(0.048,0.118,1.016) gyro_dps=(-1.473,3.244,-9.954) accel_mag_g=1.024 gyro_mag_dps=10.573 motion=0 peak_accel_g=1.054 peak_delta_g=0.054 peak_gyro_dps=14.722 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.039,0.099,0.994) gyro_dps=(-3.267,1.473,2.366) accel_mag_g=1.000 gyro_mag_dps=4.295 motion=0 peak_accel_g=1.046 peak_delta_g=0.046 peak_gyro_dps=13.680 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.035,0.124,1.015) gyro_dps=(-3.687,-0.092,0.053) accel_mag_g=1.023 gyro_mag_dps=3.689 motion=0 peak_accel_g=1.040 peak_delta_g=0.040 peak_gyro_dps=6.389 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=13293 accel_g=(0.015,0.133,0.941) gyro_dps=(2.573,-18.542,2.748) accel_mag_g=0.950 gyro_mag_dps=18.920 motion=1 peak_accel_g=1.077 peak_delta_g=0.077 peak_gyro_dps=21.843 event=1 motion_seen=1 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+DeskSense PHASE2-STEP2.5 ICM20608 diagnostic
+ADDRESS=0x68
+I2C2_INIT=OK SCL=PF1 SDA=PF0 BUS_CLOCK_TARGET=100000
+I2C2_IDLE=OK scl_high=1 sda_high=1 busy=0
+PROBE=ACK attempts=1
+WHO_AM_I=0xAF EXPECTED=0xAF ID_CHECK=PASS
+SENSOR_INIT=OK ACCEL_RANGE_G=2 GYRO_RANGE_DPS=250 GYRO_DLPF=6 ACCEL_DLPF=6
+ODR_HZ=100 POLL_MS=100
+REPORT_MS=1000 MODE=SUMMARY
+summary end_ms=1293 accel_g=(0.024,0.150,1.015) gyro_dps=(-3.466,-0.023,2.511) accel_mag_g=1.027 gyro_mag_dps=4.280 motion=0 peak_accel_g=1.053 peak_delta_g=0.053 peak_gyro_dps=14.878 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=2293 accel_g=(0.021,0.135,1.012) gyro_dps=(-3.649,0.282,-1.008) accel_mag_g=1.021 gyro_mag_dps=3.796 motion=0 peak_accel_g=1.030 peak_delta_g=0.030 peak_gyro_dps=5.324 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=3293 accel_g=(0.013,0.145,1.013) gyro_dps=(-3.008,1.344,-0.481) accel_mag_g=1.023 gyro_mag_dps=3.329 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=11.102 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=4293 accel_g=(0.022,0.151,1.018) gyro_dps=(-2.221,1.802,0.550) accel_mag_g=1.029 gyro_mag_dps=2.912 motion=0 peak_accel_g=1.029 peak_delta_g=0.029 peak_gyro_dps=3.887 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=5293 accel_g=(0.016,0.146,1.011) gyro_dps=(-3.221,0.588,0.305) accel_mag_g=1.021 gyro_mag_dps=3.289 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=3.747 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=6293 accel_g=(0.007,0.149,1.010) gyro_dps=(-3.641,0.198,-1.366) accel_mag_g=1.021 gyro_mag_dps=3.894 motion=0 peak_accel_g=1.028 peak_delta_g=0.028 peak_gyro_dps=4.043 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=7293 accel_g=(0.012,0.150,1.016) gyro_dps=(-3.458,0.359,-0.878) accel_mag_g=1.027 gyro_mag_dps=3.586 motion=0 peak_accel_g=1.027 peak_delta_g=0.027 peak_gyro_dps=3.646 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=8293 accel_g=(0.009,0.154,1.016) gyro_dps=(-3.473,0.527,-0.595) accel_mag_g=1.027 gyro_mag_dps=3.563 motion=0 peak_accel_g=1.027 peak_delta_g=0.027 peak_gyro_dps=4.102 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=9293 accel_g=(0.010,0.148,1.013) gyro_dps=(-3.046,1.084,-0.473) accel_mag_g=1.023 gyro_mag_dps=3.267 motion=0 peak_accel_g=1.025 peak_delta_g=0.025 peak_gyro_dps=4.414 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=10293 accel_g=(0.011,0.148,1.013) gyro_dps=(-3.145,0.649,-0.763) accel_mag_g=1.024 gyro_mag_dps=3.301 motion=0 peak_accel_g=1.027 peak_delta_g=0.027 peak_gyro_dps=3.601 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=11293 accel_g=(0.012,0.150,1.014) gyro_dps=(-3.282,0.550,-0.702) accel_mag_g=1.025 gyro_mag_dps=3.401 motion=0 peak_accel_g=1.026 peak_delta_g=0.026 peak_gyro_dps=3.742 event=0 motion_seen=0 valid=1 ok=9 invalid=0 comm_errors=0 error=NONE bus=OK
+summary end_ms=12293 accel_g=(0.008,0.152,1.013) gyro_dps=(-3.420,0.504,-0.344) accel_mag_g=1.024 gyro_mag_dps=3.474 motion=0 peak_accel_g=1.027 peak_delta_g=0.027 peak_gyro_dps=3.832 event=0 motion_seen=0 valid=1 ok=10 invalid=0 comm_errors=0 error=NONE bus=OK

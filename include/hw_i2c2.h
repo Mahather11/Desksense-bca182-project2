@@ -25,7 +25,10 @@ typedef enum {
     HW_I2C2_NOT_READY_OR_ERROR,
     HW_I2C2_BUS_ERROR,
     HW_I2C2_ARBITRATION_LOST,
-    HW_I2C2_TRANSFER_ERROR
+    HW_I2C2_TRANSFER_ERROR,
+    HW_I2C2_SCL_HELD_LOW,
+    HW_I2C2_SDA_HELD_LOW,
+    HW_I2C2_RECOVERY_LINE_CONTROL
 } HwI2c2Result;
 
 typedef struct {
@@ -34,7 +37,17 @@ typedef struct {
     bool busy;
 } HwI2c2BusState;
 
+typedef struct {
+    HwI2c2BusState after;
+    unsigned pulses;
+    bool attempted;
+    bool stop_sent;
+} HwI2c2Recovery;
+
 HwI2c2Result HwI2c2_Init(void);
+/* Startup only, after Init. Caller owns the single-controller bus with
+ * no active transfer, IRQ or DMA. A failed attempt leaves I2C2 disabled. */
+HwI2c2Result HwI2c2_RecoverBus(HwI2c2Recovery *recovery);
 HwI2c2Result HwI2c2_GetBusState(HwI2c2BusState *state);
 /* One address-only HAL trial. attempted is true if the HAL call was made. */
 HwI2c2Result HwI2c2_Probe(uint8_t address7, bool *attempted);

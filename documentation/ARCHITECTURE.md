@@ -252,3 +252,7 @@ The Step 2.2C captures verify output from this isolated path. Future MQTT teleme
 ## Step 2.4A isolated AP3216C polling
 
 The new profile uses the single-owner I2C2 wrapper for the AP3216C candidate at seven-bit 0x1E. It reads ALS, PS and IR as independent low/high register pairs, reports channel validity, and prints provisional lux under its documented conversion conditions. The diagnostic runs outside the planned FreeRTOS acquisition tasks. Step 2.4C verified the isolated path on the board, with 130 valid records after reset. Concurrent acquisition and telemetry remain later phases. [Capture analysis](../verification/PHASE2_STEP2.4_FINAL_REPORT.md) [AP3216C design](AP3216C_DESIGN.md)
+
+## Step 2.5A isolated ICM20608-G polling
+
+The IMU diagnostic is a separate build profile. Its single synchronous caller owns I2C2 through the existing adapter. It checks identity, verifies the range and filter registers, and reports raw and converted readings with explicit validity. Motion is a provisional helper applied to valid samples only. The diagnostic uses TIM6 and the existing bounded USART1 transport. It starts no FreeRTOS tasks. Combined sensor scheduling and interrupt handling belong to later integration. [IMU design](ICM20608_DESIGN.md)

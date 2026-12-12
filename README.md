@@ -33,6 +33,8 @@ The intended data path is onboard sensors → STM32 acquisition and processing �
 
 ## Current development status
 
+Step 2.5C/2.5E verified isolated IMU acquisition and bench motion response. The coldboot image was programmed and verified. Three hardware cold captures contain 183 summaries and 1,812 valid samples with six complete boot-record dumps. The project owner has approved the buffered-evidence amendment for project-level acceptance; no instructor approval artifact is evidenced. Live UART capture remains the published alternative. Formal closure is CLOSED for the isolated implementation scope and PENDING only any instructor-controlled rubric confirmation. Physical automatic bus clear remains INCONCLUSIVE. [Final report](verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+
 Step 2.4C verified isolated AP3216C candidate acquisition. The operator confirmed repeated light and proximity changes and manual reset recovery. The post-reset capture yielded 130 valid ALS, PS and IR records over 129.129 seconds. Lux remains provisional. [Step 2.4C final report](verification/PHASE2_STEP2.4_FINAL_REPORT.md)
 
 Step 2.3 passed physical I2C2 address verification. The operator’s post-reset capture shows ACKs on the first attempt at 0x1E, 0x68 and 0x10. All four firmware builds and 200 host checks passed during closure. Peripheral measurements and integrated acquisition remain pending. [Step 2.3C final report](verification/PHASE2_STEP2.3_FINAL_REPORT.md)
@@ -51,6 +53,7 @@ Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.
 - [Persistent project handoff](documentation/PROJECT_HANDOFF.md)
 - [Sources and dependency acknowledgments](documentation/SOURCES.md)
 - [Verification matrix](verification/VERIFICATION.md)
+- [Coldboot diagnostic design](documentation/COLDBOOT_DIAGNOSTIC_DESIGN.md)
 - [Development environment audit](documentation/DEVELOPMENT_ENVIRONMENT.md)
 - [Step 1.8 LED/UART hardware test procedure and evidence](verification/PHASE1_STEP1.8_HARDWARE_TEST.md)
 - [Phase 1 final review](verification/PHASE1_FINAL_REPORT.md)

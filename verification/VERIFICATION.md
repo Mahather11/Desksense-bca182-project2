@@ -2,13 +2,18 @@
 
 **Step 2.2C status** — PASS for isolated environmental measurement, preliminary responsiveness, manual reset recovery and two-minute continuity. All 132 host checks and all three firmware builds passed during this review. [Final report](PHASE2_STEP2.2_FINAL_REPORT.md)
 
+**Step 2.5C status** — CLOSED for the isolated implementation scope. The readable image passed programming verification and 22 powered restarts met the formal capture requirement. The original live-capture gap is superseded for project-level acceptance by the project-owner-approved buffered-evidence amendment. [Final report](PHASE2_STEP2.5_FINAL_REPORT.md)
+
+**Step 2.5E status** — SOFTWARE-VERIFIED and HARDWARE-EVIDENCE-PASS for the isolated diagnostic scope. The separate coldboot diagnostic is implemented and all eight builds pass. The project owner authorized buffered startup evidence; no instructor approval artifact is evidenced. Live startup capture remains the published alternative.
+**Step 2.5E hardware evidence** — Three cold captures supplied. Combined: 183 summaries, 1,812 valid samples, zero invalid/communication errors, six two-dump retrievals and 42 boot entries. The actual Capture C file differs from the previously supplied size/hash expectation and is preserved as-is.
+
 **Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
 | Test ID | Requirement IDs | Verification area / procedure | Expected result | Observed result | Evidence path | Pass/fail status |
 |---|---|---|---|---|---|---|
 | VER-01 | REQ-21–REQ-22 | AHT10 individual hardware test: acquire temperature and humidity; record units, setup, and repeatability. | Both valid measurements are demonstrated from the real sensor and documented; no fabricated samples. | Temperature and humidity acquired on the fitted board, including 62 consecutive valid readings in the continuous run. Exact AHT10/AHT21 identity unresolved | [Step 2.2C](PHASE2_STEP2.2_FINAL_REPORT.md) | PASS for acquisition / PARTIAL for named-part verification |
 | VER-02 | REQ-21, REQ-23 | AP3216C individual hardware test: exercise light and proximity channels under controlled changes. | Both channels respond and are demonstrated with setup and limitations recorded. | Not run | None | NOT TESTED |
-| VER-03 | REQ-21, REQ-24 | ICM20608 hardware test: stationary and controlled motion; capture acceleration, angular rate, and derived event. | Raw measurements are shown and the documented motion event distinguishes tested conditions repeatably. | Not run | None | NOT TESTED |
+| VER-03 | REQ-21, REQ-24 | ICM20608 hardware test: stationary and controlled motion; capture acceleration, angular rate, and derived event. | Raw measurements are shown and the documented motion event distinguishes tested conditions repeatably. | Raw and scaled stationary readings, orientation-dependent axis changes, signed gyro excursions and five motion events are recorded. Calibration and combined operation remain open. | [Step 2.5C final report](PHASE2_STEP2.5_FINAL_REPORT.md) | PASS (isolated bench responsiveness) |
 | VER-04 | REQ-20, REQ-26–REQ-27 | Inventory and fitted peripheral test for every component confirmed by board sources: buttons, LEDs/RGB, buzzer, LCD, matrix, IR receiver, Wi-Fi, RTC, Flash, microSD, and any additional module. | Each fitted/relevant item is identified, mapped from a verified source, and individually demonstrated or explicitly dispositioned with evidence. | Not run; fitted parts unverified | None | NOT TESTED |
 | VER-05 | REQ-11-REQ-12, REQ-17, REQ-29-REQ-32 | Build and target test for STM32Cube HAL/LL, FreeRTOS portable layer, and absence of Arduino framework. | Reproducible non-Arduino build succeeds; FreeRTOS port starts correctly on hardware. | STM32Cube/FreeRTOS build and ELF checks pass; limited Step 1.8 diagnostic runtime evidence is in HW-20; no broader system runtime test | verification/evidence/phase1-step1.6-freertos-build.txt | PARTIAL / SOFTWARE-VERIFIED |
 | VER-06 | REQ-33–REQ-35, REQ-65 | FreeRTOS concurrency and timing: observe sensing, communications, and control during normal and stressed operation. | Responsibilities progress concurrently within measured timing budgets without starvation or unsafe blocking. Budgets must be defined before test. | Not run | None | NOT TESTED |
@@ -58,7 +63,7 @@
 | HW-07 | Hardware pin mapping confirmation | Compare board-level measurements/source evidence with PIN_MAPPING.md | Confirmed pins match or discrepancies are recorded | Not observed | None | NOT TESTED |
 | HW-08 | Software I2C address probe | Run the one-shot 0x38 probe on configured PE0/PE1 | Address responds; sensor model/data behavior requires separate evidence | Serial reports `I2C_INIT=OK`, `I2C_IDLE=OK`, and one `0x38 ACK model=UNIDENTIFIED`. | `verification/evidence/phase2-step2.1-hardware-probe.txt` | LIMITED PASS (ADDRESS ONLY) |
 | HW-09 | I2C2 AP3216C | Probe PF0/PF1 and address 0x1E | Device is fitted and communicates with repeatable light/proximity data | Step 2.3C ACK and Step 2.4C operator-confirmed ALS/PS response with valid ALS/PS/IR records. Exact identity, accuracy and PG13 remain open. | [Step 2.4C](PHASE2_STEP2.4_FINAL_REPORT.md) | PASS for isolated acquisition and response |
-| HW-10 | I2C2 ICM20608-G | Probe PF0/PF1 and address 0x68 | Device is fitted and communicates with identifiable axes | 0x68 ACK on first attempt. Device identity and functional test pending. | [Step 2.3C](PHASE2_STEP2.3_FINAL_REPORT.md) | PASS for address only |
+| HW-10 | I2C2 ICM20608-G | Probe PF0/PF1 and address 0x68 | Device is fitted and communicates with identifiable axes | 0x68 ACK, 0xAF ID and six-axis response recorded. Exact physical marking and board-axis mapping remain open. | [Step 2.5C](PHASE2_STEP2.5_FINAL_REPORT.md) | PASS for interface and functional response |
 | HW-11 | I2C2 ES8388/audio | Probe PF0/PF1 and address 0x10; identify fitted microphone/output | Codec fitting and a safe test path are confirmed | 0x10 ACK on first attempt. Device identity and functional test pending. | [Step 2.3C](PHASE2_STEP2.3_FINAL_REPORT.md) | PASS for address only |
 | HW-12 | Shared SPI2 operation | Test W25Q128 and RW007 separately with mutually exclusive CS | One device remains deselected during the other transaction; bus recovers | Not observed | None | NOT TESTED |
 | HW-13 | RW007 identity | Inspect module and boot indicators/documentation | Firmware, boot-selection, and protocol are identified | Not observed | None | NOT TESTED |
@@ -152,3 +157,64 @@ The Step 2.1C acceptance package is **PASS for its defined software and physical
 | VER-34 | Physical AP3216C ALS, PS and IR measurement and recovery | PASS. Historical ST-LINK verify, complete startup, operator-confirmed stimuli and reset, 64 valid response records and 130 valid post-reset records spanning 129.129 seconds. Standalone light log unavailable. [Step 2.4C](PHASE2_STEP2.4_FINAL_REPORT.md) |
 
 [Build and host-test evidence](evidence/phase2-step2.4-ap3216c-build.txt) · [Manual hardware procedure](PHASE2_STEP2.4_HARDWARE_TEST.md)
+
+## Phase 2 Step 2.5A software verification
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-35 | Reproduce baseline and run strict GCC host regression and IMU mocks | PASS. Baseline 567/567 checks. Final 1,478/1,478 including 911 new checks for identity and write gate, wake and readback, signed conversions, freshness and partial bursts, error paths, and motion. |
+| VER-36 | Initial and clean builds of all six profiles and ELF inspection | PASS. The five prior profiles reproduce baseline sizes. The IMU diagnostic uses 928 B SRAM and 18,228 B flash. All ELFs retain ARM hard-float, startup and TIM6 symbols. |
+| VER-37 | Physical ID, stationary and directed response, motion, reset recovery and at least 120 seconds of valid acquisition | CLOSED for isolated implementation scope. Normal powered reset and continuity pass; instructor-controlled formal acceptance is not claimed. |
+
+[Software build evidence](evidence/phase2-step2.5-icm20608-build.txt) · [Manual hardware procedure](PHASE2_STEP2.5_HARDWARE_TEST.md)
+
+### Optional Step 2.5 readable serial profile
+
+Software-only check passed. The six existing GCC suites passed 1,478 assertions. The reporting suite added 51 assertions for interval boundaries and tick wrap, peaks, brief and sustained motion, invalid readings, recovered retry accounting and window reset. Both PlatformIO builds passed. The original `desksense_step2_icm20608` remained byte-identical at 928 B SRAM and 18,228 B flash. The readable profile uses 932 B SRAM and 18,492 B flash. Estimated worst-case summary length is 359 bytes within the 383-byte payload limit. Physical verification remains open.
+
+```powershell
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_BUILD=1 -DDESKSENSE_STEP2_ICM20608_READABLE_BUILD=1 src/icm20608.c src/icm20608_report.c tests/icm20608_report_test.c -o "$env:TEMP\desksense_icm20608_report_test.exe" -lm
+& "$env:TEMP\desksense_icm20608_report_test.exe"
+python -m platformio run -e desksense_step2_icm20608
+python -m platformio run -e desksense_step2_icm20608_readable
+```
+
+## Step 2.5D bus recovery and reset reliability
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-38 | Inspect pre-recovery full-rate continuity capture | Sequences 1562–2859 inclusive, 1,298 complete valid records, 130.991 s from 157,966 to 288,957 ms. Acquisition intervals 98–110 ms, mean 100.995 ms. Zero missing/duplicate records, clipping, communication errors or motion assertions. Mean magnitudes 1.025204 g and 3.303391 degrees/s. One partial leading row excluded. No startup banner in this capture. |
+| VER-39 | Strict GCC suites before and after recovery change | PASS. Baseline 1,529/1,529. Final 1,838/1,838, including all existing checks and 309 additional I2C2 assertions for line control, bounded pulses, STOP, controller reset/readback and failed recovery. |
+| VER-40 | Build all seven PlatformIO environments | PASS before and after. Zero compiler or linker warnings. SRAM unchanged. See table below. |
+| VER-41 | Cold startup, repeated physical RESET and acquisition after actual recovery | PARTIAL overall. The 22 qualifying powered resets meet the requirement. The cold logs confirm acquisition resumption but miss startup checks. Automatic stuck-bus recovery remains INCONCLUSIVE. |
+
+[Historical continuity capture](evidence/phase2-step2.5-hardware-serial.txt) was read and preserved. Its local SHA-256 was `7fcf259436aa3b27660be7f06760d427c585c7116ce071c9d22a153b93e76587` before and after the work. The supplied digest was `c916749ea229e6217e49f5b382a8c0869f47ac372293571ee7f8146c4b7bfa57`. Step 2.5C located the raw original with the supplied digest and proved that removing one extra carriage return per line reproduces the saved file byte for byte. The operator-reported stuck-bus event is separate from this continuity capture.
+
+| PlatformIO environment | SRAM (B) | Baseline flash (B) | Step 2.5D flash (B) |
+|---|---:|---:|---:|
+| desksense_hw11 | 17,308 | 12,200 | 12,200 |
+| desksense_step2_probe | 636 | 11,324 | 11,324 |
+| desksense_step2_env | 764 | 12,824 | 12,824 |
+| desksense_step2_i2c2_probe | 700 | 11,212 | 11,268 |
+| desksense_step2_ap3216c | 924 | 14,872 | 14,928 |
+| desksense_step2_icm20608 | 928 | 18,228 | 19,104 |
+| desksense_step2_icm20608_readable | 932 | 18,492 | 19,368 |
+
+[Manual reset procedure](PHASE2_STEP2.5_HARDWARE_TEST.md#step-25d-cold-and-warm-reset-verification)
+
+## Step 2.5C final verification
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-42 | Post-fix normal-operation continuity | PASS. 134 summaries over 133 s, 1,327 valid samples and zero invalid or failed I2C reads. Thirteen windows contain nine samples. |
+| VER-43 | Step 2.5 ST-LINK programming verification | PASS. The readable image programmed and verified, the target reset, and PlatformIO reported SUCCESS in 3.355 s. The PowerShell NativeCommandError diagnostic is preserved. [Transcript](evidence/phase2-step2.5-post-fix-upload-readable.txt) |
+| VER-44 | Automatic I2C2 recovery on a genuinely stuck bus | INCONCLUSIVE. Five historical SDA-low failures are preserved. The post-fix reset captures contain no stuck-bus event and no automatic recovery activation. Carry this item into Phase 6 integrated reliability. |
+| VER-45 | Final software regression and evidence preservation | PASS. The prior 1,838 assertions and seven builds remain on record. Formal reset originals and exact evidence copies match the supplied hashes. |
+| VER-46 | Powered restart acceptance | PASS. 24 successful restarts, 22 with at least ten complete summaries. The qualifying subset has 275 summaries and 2,729 valid samples. Zero startup failures, invalid samples, communication errors or recovery activations. |
+| VER-47 | Cold-start acceptance | PARTIAL. Three resumptions, 336 valid samples, one clipped sample and zero communication errors. Missing on all three boots are the banner, idle and probe checks, identity, and initialization evidence. |
+| VER-47E | Step 2.5E buffered cold-start evidence | CLOSED for project-level isolated scope: three cold trials, 183 summaries, 1,812 valid samples, no invalid/communication errors, and six complete two-dump retrievals. Project-owner authorization is recorded. Instructor approval, if applicable, remains separate. |
+| VER-48 | Step 2.5E boot-record software diagnostic | SOFTWARE-VERIFIED. 75 cold-record tests pass. The ring supports chronology, overflow, reset flags, success/failure, and retrieval state. It is not a live UART capture. |
+| VER-49 | Coldboot profile equivalence to live capture | PROJECT-OWNER APPROVED for project-level acceptance. Live startup capture remains the published alternative. Instructor approval is NOT EVIDENCED and remains separate if formal submission is instructor-controlled.
+| VER-50 | Physical automatic I2C2 recovery | INCONCLUSIVE. The historical stuck-SDA fault did not recur in the Step 2.5E captures. No fault was induced.
+
+[Step 2.5C final report and SHA-256 manifest](PHASE2_STEP2.5_FINAL_REPORT.md)

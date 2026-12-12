@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.4C passed for isolated ALS, proximity and IR acquisition, preliminary responsiveness, continuity and reset recovery. Step 2.5 ICM20608-G integration is proposed.
+**Current milestone** — Step 2.5F final acceptance and pre-commit review. The isolated Step 2.5 implementation scope is closed under project-owner authorization; instructor approval is not evidenced. Physical stuck-bus recovery remains INCONCLUSIVE. Step 2.6 awaits separate authorization.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -8,7 +8,7 @@
 
 - [x] **Phase 0 — Repository creation:** Existing Git repository, branch, remote, starter files, and clean baseline confirmed.
 - [x] **Phase 1 - Diagnostic foundation scope:** Steps 1.2B-1.9A documentation, build/host checks, and startup-to-120-second diagnostic capture are complete. This closure is limited to the diagnostic foundation; assignment-wide hardware/application requirements remain tracked in `PROJECT_REQUIREMENTS.md` and later phase gates.
-- [ ] **Phase 2 — Onboard hardware integration.** The address probe and isolated environmental measurement milestone are complete. The hardware I2C2 address probe is complete. Peripheral measurements and integrated acquisition remain pending.
+- [ ] **Phase 2 — Onboard hardware integration.** Environmental, AP3216C and IMU acquisition have isolated physical evidence. Step 2.5 cold-start evidence and integrated acquisition remain open.
 - [ ] **Phase 3 — Wi-Fi and MQTT communication:** Not started.
 - [ ] **Phase 4 — Backend and InfluxDB logging:** Not started.
 - [ ] **Phase 5 — Grafana monitoring and control interface:** Not started.
@@ -17,6 +17,9 @@
 
 ## Completed in current step
 
+- Step 2.5E: added a separate `desksense_step2_icm20608_coldboot` environment with actual reset/startup/I2C/identity/sensor recording in a 32-entry ring. The 75 new coldboot host checks pass. All eight clean PlatformIO environments pass. The coldboot image uses 1,716 B SRAM and 20,492 B Flash. No COM5 access or upload occurred.
+- Step 2.5E final hardware: the coldboot firmware upload was verified, and three operator-confirmed power cycles produced 183 complete summaries and 1,812 valid samples. Six two-dump boot records contained 42 entries and zero overflow. Capture C local evidence is 17,564 bytes and SHA-256 `0693d4590e9b7743290c68043d881f3a45eda23a8da6980d8f384d6f84964607`, differing from the supplied expectation.
+- Step 2.5F: project-owner authorization was recorded for buffered startup evidence. Original and normalized capture representations were independently compared. Capture C original/local sizes are 17,642/17,564 bytes and original/normalized hashes are `f07b66f1...` / `0693d459...`. Project-level isolated-scope closure is complete; no instructor approval artifact is evidenced.
 - Inspected current Git branch, status, remote, tracked files, README, and license.
 - Confirmed Git 2.55.0.windows.5 and Python 3.14.0 are available.
 - Confirmed VS Code 1.150.0 and PlatformIO Core 6.2.0 (`python -m platformio`); standalone `pio`/`platformio` commands are not on PATH.
@@ -107,3 +110,29 @@ The isolated `desksense_step2_ap3216c` image checks the retained timing fields, 
 ## Step 2.4C physical verification and closure
 
 The historical ST-LINK upload transcript records successful verification and reset. The operator confirmed repeated shading and target motion and pressed RESET during capture. The response segment contained 64 valid records, with proximity peaks of 392 and 598 counts and a provisional light peak of 120.05 lux. The post-reset segment contained 130 valid records over 129.129 seconds. Each adjacent interval was 1,001 ms. Both segments had zero reported measurement errors or overflow. The light-response log was not saved separately. The earlier firmware transition is unexplained. All five firmware builds and 567 host checks passed again. Phase 2 remains open. [Step 2.4C final report](../verification/PHASE2_STEP2.4_FINAL_REPORT.md)
+
+## Step 2.5A ICM20608-G software validation
+
+The isolated `desksense_step2_icm20608` profile checks I2C2 idle, probes 0x68, and requires WHO_AM_I 0xAF before register writes. It verifies ±2 g, ±250 degrees/s and a 100 Hz filtered sensor rate, then reports at about 10 Hz. The acquisition uses a data-ready-guarded burst and preserves raw counts. The sensor event supplies the polled status flag. PG12 and the STM32 EXTI are left unconfigured.
+
+The five baseline builds and 567 host checks passed before edits. Afterward all six initial and clean builds passed and 1,478 host checks passed, including 911 new checks. The IMU image uses 928 B SRAM and 18,228 B flash. Its reset entry, hard-float ABI and TIM6 handler were confirmed from ELF metadata. The polling image starts no scheduler. Device identity, live measurements, response and continuity remain NOT TESTED. [Build evidence](../verification/evidence/phase2-step2.5-icm20608-build.txt) · [Manual hardware test](../verification/PHASE2_STEP2.5_HARDWARE_TEST.md)
+
+## Step 2.5 readable serial profile
+
+Added optional `desksense_step2_icm20608_readable` output at one summary per 1,000 ms. The sensor rate stays 100 Hz and the acquisition target stays 100 ms. The report keeps within-window peaks, motion transitions and sample and read-error counts. All 1,478 existing checks and 51 reporting checks passed. Both firmware builds passed. The readable image uses 932 B static SRAM and 18,492 B flash. The rebuilt full-rate image matches its previous binary SHA-256. The physical Step 2.5 evidence procedure still uses the full-rate image. [Manual procedure](../verification/PHASE2_STEP2.5_HARDWARE_TEST.md)
+
+## Step 2.5D I2C2 reset reliability
+
+The existing full-rate capture contains one partial leading row and 1,298 consecutive valid records over 130.991 s. The local raw SHA-256 differs from the operator-supplied checksum, so both are recorded in the verification matrix. The evidence was preserved. The operator also reported intermittent SDA low after RESET and restoration only after removing and restoring USB power. The cause and affected target remain unknown.
+
+Both IMU images now make a bounded startup recovery attempt when needed. Host coverage increased from 1,529 passing assertions to 1,838. All seven profiles built before and after the change. Physical reset reliability and post-recovery acquisition remain to be verified. [Recovery design](HARDWARE_I2C2_DESIGN.md#step-25d-startup-recovery) · [Manual tests](../verification/PHASE2_STEP2.5_HARDWARE_TEST.md#step-25d-cold-and-warm-reset-verification)
+
+## Step 2.5C initial final review (before formal upload and reset evidence)
+
+Independently verified 1,298 valid full-rate samples over 130.991 s, controlled orientation and five motion events, 20 normal powered restarts, three cold acquisition resumptions, and 134 post-fix summaries over 133 s. Each raw capture matched its supplied checksum. The corresponding evidence copies differ by serial newline normalization. The 1,838 host checks and seven firmware profiles passed. Formal Step 2.5 is PARTIAL because the programming verification transcript is missing, cold banners were missed, and reset observation lengths are short. Automatic bus clear on hardware remains INCONCLUSIVE. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)
+
+## Step 2.5C acceptance reassessment
+
+The original ST-LINK transcript records programming, verification and reset of the post-fix readable image. Two formal reset logs contain 24 successful powered restarts, of which 22 qualify. These 22 trials have 275 complete summaries and 2,729 valid samples. There were zero startup failures, invalid samples, communication errors or automatic bus-clear activations. Earlier short excerpts remain outside the formal count.
+
+Cold acquisition resumed in all three existing trials. Their startup checks were outside the captures. The only remaining mandatory evidence is three cold boots from banner through identity, initialization and ten complete summaries. The Step 2.6 drivers are technically ready for integration when authorized. [Final report](../verification/PHASE2_STEP2.5_FINAL_REPORT.md)

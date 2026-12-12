@@ -1,0 +1,4 @@
+# Preserve the exact bytes used for the Step 2.2 evidence hashes.
+verification/evidence/phase2-step2.2-hardware-serial.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
+verification/evidence/phase2-step2.2-environment-response.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
+verification/evidence/phase2-step2.2-environmental-driver-build.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol

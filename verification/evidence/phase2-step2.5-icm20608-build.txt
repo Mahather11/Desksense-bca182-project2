@@ -1,0 +1,256 @@
+DeskSense Phase 2 Step 2.5A - actual build and host-test evidence
+Date (Asia/Manila): 2026-12-12
+Baseline HEAD: 308f9b2b1912dbf4b78be3d825a04338686af56e
+Host GCC: 16.2.0
+PlatformIO Core, version 6.2.0
+Command paths shortened to python and <host-test-temp>. Output excerpted.
+Software validation only. Physical tests pending.
+
+Before edits
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c -o <host-test-temp>/diagnostic_status.exe
+exit=0
+
+> <host-test-temp>/diagnostic_status.exe
+diagnostic_status: 13 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c -o <host-test-temp>/soft_i2c.exe
+exit=0
+
+> <host-test-temp>/soft_i2c.exe
+soft_i2c: 48 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/aht_sensor.c src/aht_sensor_soft_i2c.c src/soft_i2c.c tests/aht_sensor_test.c -o <host-test-temp>/aht_sensor.exe
+exit=0
+
+> <host-test-temp>/aht_sensor.exe
+aht_sensor: 71 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_I2C2_PROBE_BUILD=1 src/hw_i2c2.c src/i2c2_address_probe.c tests/hw_i2c2_test.c -o <host-test-temp>/hw_i2c2.exe
+exit=0
+
+> <host-test-temp>/hw_i2c2.exe
+hw_i2c2: 68 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_AP3216C_BUILD=1 src/ap3216c.c tests/ap3216c_test.c -o <host-test-temp>/ap3216c.exe
+exit=0
+
+> <host-test-temp>/ap3216c.exe
+ap3216c: 367 checks passed
+exit=0
+
+> python -m platformio run -e desksense_hw11
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.842 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_probe
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.767 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_env
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.630 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_i2c2_probe
+Processing desksense_step2_i2c2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11212 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.650 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_ap3216c
+Processing desksense_step2_ap3216c (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.7% (used 924 bytes from 131072 bytes)
+Flash: [          ]   1.4% (used 14872 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.645 =========================
+exit=0
+
+567 assertions passed, 5 build commands passed, 0 clean commands passed.
+Compiler and linker warnings/errors in full log: zero.
+
+After edits
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/diagnostic_status.c tests/diagnostic_status_test.c -o <host-test-temp>/diagnostic_status.exe
+exit=0
+
+> <host-test-temp>/diagnostic_status.exe
+diagnostic_status: 13 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/soft_i2c.c tests/soft_i2c_test.c -o <host-test-temp>/soft_i2c.exe
+exit=0
+
+> <host-test-temp>/soft_i2c.exe
+soft_i2c: 48 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include src/aht_sensor.c src/aht_sensor_soft_i2c.c src/soft_i2c.c tests/aht_sensor_test.c -o <host-test-temp>/aht_sensor.exe
+exit=0
+
+> <host-test-temp>/aht_sensor.exe
+aht_sensor: 71 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -I tests/mocks -DDESKSENSE_STEP2_I2C2_PROBE_BUILD=1 src/hw_i2c2.c src/i2c2_address_probe.c tests/hw_i2c2_test.c -o <host-test-temp>/hw_i2c2.exe
+exit=0
+
+> <host-test-temp>/hw_i2c2.exe
+hw_i2c2: 68 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_AP3216C_BUILD=1 src/ap3216c.c tests/ap3216c_test.c -o <host-test-temp>/ap3216c.exe
+exit=0
+
+> <host-test-temp>/ap3216c.exe
+ap3216c: 367 checks passed
+exit=0
+
+> gcc -std=c11 -Wall -Wextra -Werror -pedantic -I include -DDESKSENSE_STEP2_ICM20608_BUILD=1 src/icm20608.c tests/icm20608_test.c -o <host-test-temp>/icm20608.exe -lm
+exit=0
+
+> <host-test-temp>/icm20608.exe
+ICM20608: 911 checks passed
+exit=0
+
+> python -m platformio run -e desksense_hw11
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.858 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_probe
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.815 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_env
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.793 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_i2c2_probe
+Processing desksense_step2_i2c2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11212 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.720 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_ap3216c
+Processing desksense_step2_ap3216c (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.7% (used 924 bytes from 131072 bytes)
+Flash: [          ]   1.4% (used 14872 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.673 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608
+Processing desksense_step2_icm20608 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.7% (used 928 bytes from 131072 bytes)
+Flash: [          ]   1.7% (used 18228 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:01.990 =========================
+exit=0
+
+> python -m platformio run -e desksense_hw11 -t clean
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:00.857 =========================
+exit=0
+
+> python -m platformio run -e desksense_hw11
+Processing desksense_hw11 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [=         ]  13.2% (used 17308 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12200 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.201 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_probe -t clean
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:01.024 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_probe
+Processing desksense_step2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 636 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11324 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.414 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_env -t clean
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:01.191 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_env
+Processing desksense_step2_env (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.6% (used 764 bytes from 131072 bytes)
+Flash: [          ]   1.2% (used 12824 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.599 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_i2c2_probe -t clean
+Processing desksense_step2_i2c2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:01.182 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_i2c2_probe
+Processing desksense_step2_i2c2_probe (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.5% (used 700 bytes from 131072 bytes)
+Flash: [          ]   1.1% (used 11212 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.339 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_ap3216c -t clean
+Processing desksense_step2_ap3216c (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:01.203 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_ap3216c
+Processing desksense_step2_ap3216c (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.7% (used 924 bytes from 131072 bytes)
+Flash: [          ]   1.4% (used 14872 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.111 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608 -t clean
+Processing desksense_step2_icm20608 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+========================= 1 succeeded in 00:00:01.028 =========================
+exit=0
+
+> python -m platformio run -e desksense_step2_icm20608
+Processing desksense_step2_icm20608 (platform: ststm32@20.0.0; board: desksense_rtspark_hw11; framework: stm32cube)
+RAM:   [          ]   0.7% (used 928 bytes from 131072 bytes)
+Flash: [          ]   1.7% (used 18228 bytes from 1048576 bytes)
+========================= 1 succeeded in 00:00:05.290 =========================
+exit=0
+
+1478 assertions passed, 12 build commands passed, 6 clean commands passed.
+Compiler and linker warnings/errors in full log: zero.
+
+Clean ELF verification (arm-none-eabi-readelf -h -A and arm-none-eabi-nm --defined-only)
+desksense_hw11: ARM 7E-M, VFPv4-D16, hard-float VFP args, startup and TIM6 symbols, scheduler linked=True.
+desksense_step2_probe: ARM 7E-M, VFPv4-D16, hard-float VFP args, startup and TIM6 symbols, scheduler linked=False.
+desksense_step2_env: ARM 7E-M, VFPv4-D16, hard-float VFP args, startup and TIM6 symbols, scheduler linked=False.
+desksense_step2_i2c2_probe: ARM 7E-M, VFPv4-D16, hard-float VFP args, startup and TIM6 symbols, scheduler linked=False.
+desksense_step2_ap3216c: ARM 7E-M, VFPv4-D16, hard-float VFP args, startup and TIM6 symbols, scheduler linked=False.
+desksense_step2_icm20608: ARM 7E-M, VFPv4-D16, hard-float VFP args, startup and TIM6 symbols, scheduler linked=False.
+
+Source scope verification
+git diff --check passed. Index empty. Prior hardware evidence and excluded source files matched HEAD.
+Previous profile sizes matched baseline. The IMU image creates no FreeRTOS tasks.
+No hardware commands or serial access performed.
