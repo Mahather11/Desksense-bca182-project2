@@ -1,4 +1,5 @@
-#if defined(DESKSENSE_STEP2_I2C2_PROBE_BUILD)
+#if defined(DESKSENSE_STEP2_I2C2_PROBE_BUILD) || \
+    defined(DESKSENSE_STEP2_AP3216C_BUILD)
 
 #include "hw_i2c2.h"
 

@@ -87,3 +87,13 @@ The Step 2.2 driver and its software-I2C adapter are original project code. The 
 | [Everest Semiconductor ES8388 datasheet](https://www.alldatasheet.com/html-pdf/1132934/EVEREST/ES8388/3821/11/ES8388.html) | Rev 5.0, July 2018, §5 two-wire timing, Tables 3–4, manufacturer document mirrored by a third party | Address field 001000 plus the select bit yields 0x10 or 0x11. The board documentation specifies 0x10. |
 
 These references establish MCU functions and manufacturer address conventions. Board-specific routing comes from the project's architect-reviewed HW1.1 schematic mapping. Source documents were consulted as references without adding PDFs to Git.
+
+## Step 2.4A AP3216C references
+
+| Source | Revision and pages | Use |
+|---|---|---|
+| [Lite-On Semiconductor AP3216C](https://dtsheet.com/doc/949392/liteon-ap3216c) | Rev 0.80, pp. 9–19 | Compare addressing, registers, latch order and ALS scales. |
+| [Lite-On Semiconductor AP3216C](https://openhacks.com/uploadsproductos/datasheet_my.pdf#page=18) · [readable mirror](https://device.report/m/5d492369365e9a621a41055004c360e24a3001a5571a1fa9be7908b76c0d3b2c) | Rev 0.86, pp. 4, 9–27 | Stabilization, probe address, combined register reads, mode timing, channel encodings, interrupt semantics and the selected provisional ALS profile. |
+| [RT-Thread Studio RT-Spark board SDK AP3216C example](https://github.com/RT-Thread-Studio/sdk-bsp-stm32f407-spark/tree/main/projects/03_driver_als_ps) | Main branch, hardware description, exact revision not pinned | Corroborates board PF1/PF0/PG13 mapping. This project reuses its own STM32Cube HAL I2C2 code. |
+
+The driver, polling diagnostic, and mocks are original project code. The datasheets were consulted via public mirrors. The documented scale discrepancy and fitted-part limits are in the [AP3216C design](AP3216C_DESIGN.md).

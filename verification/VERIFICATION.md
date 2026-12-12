@@ -57,7 +57,7 @@
 | HW-06 | Virtual serial port enumeration | Enumerate host serial ports after board/debugger connection | A documented virtual COM port is identified | Verified: COM5, STMicroelectronics STLink Virtual COM Port, VID:PID 0483:374B | User-provided PlatformIO `device list` terminal output | SOFTWARE-VERIFIED |
 | HW-07 | Hardware pin mapping confirmation | Compare board-level measurements/source evidence with PIN_MAPPING.md | Confirmed pins match or discrepancies are recorded | Not observed | None | NOT TESTED |
 | HW-08 | Software I2C address probe | Run the one-shot 0x38 probe on configured PE0/PE1 | Address responds; sensor model/data behavior requires separate evidence | Serial reports `I2C_INIT=OK`, `I2C_IDLE=OK`, and one `0x38 ACK model=UNIDENTIFIED`. | `verification/evidence/phase2-step2.1-hardware-probe.txt` | LIMITED PASS (ADDRESS ONLY) |
-| HW-09 | I2C2 AP3216C | Probe PF0/PF1 and address 0x1E | Device is fitted and communicates with repeatable light/proximity data | 0x1E ACK on first attempt. Device identity and functional test pending. | [Step 2.3C](PHASE2_STEP2.3_FINAL_REPORT.md) | PASS for address only |
+| HW-09 | I2C2 AP3216C | Probe PF0/PF1 and address 0x1E | Device is fitted and communicates with repeatable light/proximity data | Step 2.3C ACK and Step 2.4C operator-confirmed ALS/PS response with valid ALS/PS/IR records. Exact identity, accuracy and PG13 remain open. | [Step 2.4C](PHASE2_STEP2.4_FINAL_REPORT.md) | PASS for isolated acquisition and response |
 | HW-10 | I2C2 ICM20608-G | Probe PF0/PF1 and address 0x68 | Device is fitted and communicates with identifiable axes | 0x68 ACK on first attempt. Device identity and functional test pending. | [Step 2.3C](PHASE2_STEP2.3_FINAL_REPORT.md) | PASS for address only |
 | HW-11 | I2C2 ES8388/audio | Probe PF0/PF1 and address 0x10; identify fitted microphone/output | Codec fitting and a safe test path are confirmed | 0x10 ACK on first attempt. Device identity and functional test pending. | [Step 2.3C](PHASE2_STEP2.3_FINAL_REPORT.md) | PASS for address only |
 | HW-12 | Shared SPI2 operation | Test W25Q128 and RW007 separately with mutually exclusive CS | One device remains deselected during the other transaction; bus recovers | Not observed | None | NOT TESTED |
@@ -142,3 +142,13 @@ The Step 2.1C acceptance package is **PASS for its defined software and physical
 | VER-31 | Verify physical I2C2 idle and independent address responses at 0x1E, 0x68 and 0x10 | PASS. Operator capture shows I2C2 init and idle success after reported manual reset. All three addresses ACKed on the first attempt. Zero failures and skips. Historical ST-LINK upload transcript unavailable. |
 
 [Actual build and host evidence](evidence/phase2-step2.3-hardware-i2c2-build.txt) · [Step 2.3C final report and capture hashes](PHASE2_STEP2.3_FINAL_REPORT.md). HW-09 through HW-11 retain their separate peripheral verification criteria.
+
+## Phase 2 Step 2.4A software verification
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-32 | Baseline and full GCC host regression | PASS. Existing suites 200/200 before changes. Final suites 567/567 including 367 AP3216C mock checks. Step 2.4C reproduced 567/567. |
+| VER-33 | Initial and clean builds and ABI inspection | PASS. All five profiles passed. The new profile uses 924 B SRAM and 14,872 B flash. Hard-float Cortex-M4F and TIM6 confirmed. Step 2.4C reproduced all five builds and memory figures. |
+| VER-34 | Physical AP3216C ALS, PS and IR measurement and recovery | PASS. Historical ST-LINK verify, complete startup, operator-confirmed stimuli and reset, 64 valid response records and 130 valid post-reset records spanning 129.129 seconds. Standalone light log unavailable. [Step 2.4C](PHASE2_STEP2.4_FINAL_REPORT.md) |
+
+[Build and host-test evidence](evidence/phase2-step2.4-ap3216c-build.txt) · [Manual hardware procedure](PHASE2_STEP2.4_HARDWARE_TEST.md)

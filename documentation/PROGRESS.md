@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.3C passed for isolated physical I2C2 address verification. Step 2.4 AP3216C measurement integration is proposed.
+**Current milestone** — Step 2.4C passed for isolated ALS, proximity and IR acquisition, preliminary responsiveness, continuity and reset recovery. Step 2.5 ICM20608-G integration is proposed.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -98,4 +98,12 @@ The probe checks initial bus state and reports one independent result per docume
 
 ## Step 2.3C closure
 
-The operator's post-reset capture reports initialization and idle success and three first-attempt ACKs. The 3/3 result, capture anomalies and missing original ST-LINK upload transcript are recorded in the final report. All four builds and 200 host checks passed again. Actual bus timing, peripheral identity and measurements remain open. The proposed Step 2.4 polling diagnostic awaits authorization. [Step 2.3C final report](../verification/PHASE2_STEP2.3_FINAL_REPORT.md)
+The operator's post-reset capture reports initialization and idle success and three first-attempt ACKs. The 3/3 result, capture anomalies and missing original ST-LINK upload transcript are recorded in the final report. All four builds and 200 host checks passed again. Actual bus timing, peripheral identity and measurements remain open. [Step 2.3C final report](../verification/PHASE2_STEP2.3_FINAL_REPORT.md)
+
+## Step 2.4A AP3216C software validation
+
+The isolated `desksense_step2_ap3216c` image checks the retained timing fields, verifies continuous ALS+PS+IR mode, and polls at a nominal one-second interval. Rev 0.86 supplies provisional lux scaling. The output retains raw counts and marks invalid or unavailable values as NA. The 200 baseline checks passed before edits. Afterward, all 567 checks passed and all five images passed initial and clean builds. The AP3216C image uses 924 B SRAM and 14,872 B flash. Physical response, fitted revision, calibrated accuracy and PG13 behavior remain unverified. [Build and test evidence](../verification/evidence/phase2-step2.4-ap3216c-build.txt) · [Manual hardware procedure](../verification/PHASE2_STEP2.4_HARDWARE_TEST.md)
+
+## Step 2.4C physical verification and closure
+
+The historical ST-LINK upload transcript records successful verification and reset. The operator confirmed repeated shading and target motion and pressed RESET during capture. The response segment contained 64 valid records, with proximity peaks of 392 and 598 counts and a provisional light peak of 120.05 lux. The post-reset segment contained 130 valid records over 129.129 seconds. Each adjacent interval was 1,001 ms. Both segments had zero reported measurement errors or overflow. The light-response log was not saved separately. The earlier firmware transition is unexplained. All five firmware builds and 567 host checks passed again. Phase 2 remains open. [Step 2.4C final report](../verification/PHASE2_STEP2.4_FINAL_REPORT.md)

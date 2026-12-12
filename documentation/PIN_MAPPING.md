@@ -35,7 +35,7 @@ ST DS8626 Rev 12 Table 9 confirms the MCU alternate-function assignment. The boa
 |---|---|---:|---|---|
 | I2C2 SCL | PF1 | AF4 open-drain | Shared | - |
 | I2C2 SDA | PF0 | AF4 open-drain | Shared | - |
-| AP3216C | PF1/PF0 | 0x1E | I2C2 | PG13 |
+| AP3216C | PF1/PF0 | 0x1E (HAL 0x3C) | I2C2 | PG13 (untested in Step 2.4C) |
 | ICM20608-G | PF1/PF0 | 0x68 | I2C2 | PG12 |
 | ES8388 | PF1/PF0 | 0x10 | I2C2 | Interrupt not supplied |
 
@@ -172,3 +172,5 @@ The onboard microphone and output circuitry are documented by the schematic. Fit
 ## Phase 2 Step 2.1 software state
 
 The software adapter now configures only the schematic-documented PE0 (SCL) and PE1 (SDA) as GPIO open-drain outputs with GPIO_NOPULL, using the schematic external pull-ups. It preloads both pins released before output mode; writing SET releases an open-drain line and does not drive high. These are SOFTWARE-VERIFIED source/configuration choices only. Physical pin routing, pull-up rail, idle levels, waveform timing, and ACK remain PHYSICAL-CONFIRMATION-PENDING. TIM6 and FreeRTOS SysTick assignments are unchanged.
+
+Step 2.4C verified physical polling acquisition at `0x1E` on this I2C2 bus. PG13 is still a schematic-derived interrupt mapping. [Hardware evidence](../verification/PHASE2_STEP2.4_FINAL_REPORT.md)
