@@ -7,7 +7,7 @@
 **Step 2.5E status** — SOFTWARE-VERIFIED and HARDWARE-EVIDENCE-PASS for the isolated diagnostic scope. The separate coldboot diagnostic is implemented and all eight builds pass. The project owner authorized buffered startup evidence; no instructor approval artifact is evidenced. Live startup capture remains the published alternative.
 **Step 2.5E hardware evidence** — Three cold captures supplied. Combined: 183 summaries, 1,812 valid samples, zero invalid/communication errors, six two-dump retrievals and 42 boot entries. The actual Capture C file differs from the previously supplied size/hash expectation and is preserved as-is.
 
-**Step 2.6E.3 status** — SOFTWARE-VERIFIED. Integrated environmental and optical acquisition, physical mutex contention and IMU deadline compliance remain unverified.
+**Step 2.6E.3A status** — PASS for the measured integrated hardware checkpoint. One recorded startup and 118 seconds of post-reset observation support environmental and optical operation. Target contention, priority inheritance and the IMU deadline remain unverified. [Hardware report](PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
 
 **Status:** Phase 1 diagnostic foundation PASS; Phase 2 Step 2.1C PASS for defined software/address-probe scope: recovered upload transcript verifies ST-LINK programming/verification, and serial capture reports I2C_INIT=OK, I2C_IDLE=OK, and one 0x38 ACK. U8 part identification and electrical bus characterization remain open. The Step 1.9A evidence includes: the user-provided continuity capture has a startup banner followed by 120 consecutive one-second records through the 120-second runtime mark, and the target build plus 13 host checks pass. Broader assignment hardware/end-to-end criteria remain open or NOT TESTED. No hardware action was performed during this review.
 
@@ -259,6 +259,17 @@ python -m platformio run -e desksense_step2_icm20608_readable
 |---|---|---|
 | VER-62 | Optical acquisition, mutex boundaries and snapshot validity | PASS in host software. 61 new assertions and 2,505 total. The real AP3216C driver runs with mocked hardware, RTOS ownership and publication. Checks include guarded low/high reads and mode readback, startup and initialization failures, independent channel timestamps and overflow, timeout, skipped releases and tick wrap. |
 | VER-63 | Build all nine profiles, clean integrated image and bounded diagnostics | PASS. 33,532 B SRAM, 26,004 B flash and the existing 32 KiB heap. ELF checks confirm both producers, actual I2C2 acquire/release, startup recovery and scheduler symbols. All eight isolated memory reports match the baseline. The UART host harness checked record sizes, value gating and timeout resynchronization. |
-| VER-64 | Integrated sensors, physical I2C2 and future motion deadline | NOT TESTED. Measure startup, sensor behavior, ownership durations, heap and stack margins. Verify contention, timeout and actual priority inheritance before concurrent use. Physical automatic I2C2 recovery remains INCONCLUSIVE. |
+| VER-64 | Integrated sensors, physical I2C2 and future motion deadline | Step 2.6E.3A verifies startup, integrated sensor behavior, observed heap and stack margins, and uncontended I2C2 timing. Shared-bus contention and the future IMU deadline need separate target evidence. Physical automatic recovery remains INCONCLUSIVE. |
 
 [Step 2.6E.3 evidence](evidence/phase2-step2.6e3-optical-task-build.txt)
+
+## Step 2.6E.3A integrated hardware checkpoint
+
+| ID | Check | Observed result |
+|---|---|---|
+| VER-65 | Program and start the integrated image | PASS. ST-LINK programming and verify passed. The post-reset banner and I2C2 status report high lines, no BUSY and no recovery activation. |
+| VER-66 | Sensor response and approximately two-minute continuity | PASS. 119 consecutive health records over 118 seconds, 119 complete environmental reports with 60 unique valid snapshots, and 118 complete optical groups. Repeated light and object response is documented. Zero reported errors, deadline misses, skipped periods or faults. |
+| VER-67 | Runtime resources and uncontended mutex instrumentation | PASS for the observed workload. Free and minimum-ever free heap remained 24,512 B. Post-reset stack margins were 1,020 B environmental, 1,464 B optical, and 1,680 B health reporter. All complete optical timing records show wait 0, held 6, maximum hold 2 and I/O 0 ticks. |
+| VER-68 | Target contention, handoff, timeout and priority inheritance | PLANNED for Step 2.6E.3B. Single-user timing leaves concurrent access and the IMU deadline open. [Diagnostic plan](../documentation/INTEGRATED_FIRMWARE_DESIGN.md#step-26e3b-target-contention-diagnostic-plan) |
+
+[Hardware report, exclusions and evidence hashes](PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)

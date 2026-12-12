@@ -1,6 +1,6 @@
 # Project progress
 
-**Current milestone** — Step 2.6E.3 optical acquisition is software-verified. Integrated environmental and optical operation and target mutex contention still require evidence.
+**Current milestone** — Step 2.6E.3A hardware verification passed for integrated environmental and optical operation. Step 2.6E.3B target mutex contention is planned and awaits authorization.
 **Overall status** — Phase 1 diagnostics, the Step 2.1 address probe and Step 2.2 isolated environmental acquisition have passed their defined scopes. The two-minute run yielded 62/62 valid records, zero missing and zero reported errors. Step 2.3C verified the three I2C2 address responses on the fitted board.
 **Step 2.2C evidence** — Review of the operator’s saved captures and local software validation. The physical U8 model, reference accuracy and integrated acquisition remain open. [Final report](../verification/PHASE2_STEP2.2_FINAL_REPORT.md)
 
@@ -8,7 +8,7 @@
 
 - [x] **Phase 0 — Repository creation:** Existing Git repository, branch, remote, starter files, and clean baseline confirmed.
 - [x] **Phase 1 - Diagnostic foundation scope:** Steps 1.2B-1.9A documentation, build/host checks, and startup-to-120-second diagnostic capture are complete. This closure is limited to the diagnostic foundation; assignment-wide hardware/application requirements remain tracked in `PROJECT_REQUIREMENTS.md` and later phase gates.
-- [ ] **Phase 2 — Onboard hardware integration.** Environmental, AP3216C and IMU acquisition have isolated physical evidence. Integrated environmental and optical verification, concurrent I2C2 use and remaining Phase 2 peripherals are open.
+- [ ] **Phase 2 — Onboard hardware integration.** Environmental, AP3216C and IMU acquisition have isolated physical evidence. Integrated environmental and optical operation has hardware evidence. Concurrent I2C2 use and remaining Phase 2 peripherals remain open.
 - [ ] **Phase 3 — Wi-Fi and MQTT communication:** Not started.
 - [ ] **Phase 4 — Backend and InfluxDB logging:** Not started.
 - [ ] **Phase 5 — Grafana monitoring and control interface:** Not started.
@@ -158,3 +158,9 @@ The 2,409 baseline checks and 35 new task checks passed. All nine builds passed,
 The fetched baseline `f03753f694e8b63a56387c15996cbf1cae3599d6` passed 2,444 assertions and nine builds before editing. The integrated AP3216C task now polls hardware I2C2 every 1,000 ms, using the existing mutex, guarded register pairs and scheduler-aware waits. I2C2 startup has one owner and one bounded recovery opportunity. A startup failure leaves optical data unavailable while the environmental and health tasks continue. ALS, proximity and IR validity and freshness are independent.
 
 All 61 new assertions and the baseline passed. Nine builds and a clean integrated rebuild passed at 33,532 B SRAM and 26,004 B flash for the integrated image. Physical timing, restart, bus recovery, priority inheritance and actual memory margins remain open. [Step 2.6E.3 evidence](../verification/evidence/phase2-step2.6e3-optical-task-build.txt)
+
+## Step 2.6E.3A integrated hardware verification
+
+The project owner's ST-LINK transcript verifies programming and reset of the integrated image. The serial capture has 119 consecutive health records from 1,000 to 119,000 ticks, spanning 118 seconds. There are 60 distinct valid environmental snapshots and 118 complete optical groups with repeated light and object response. The partial restart and end-of-capture records remain in the archived bytes and were excluded from measurements. No post-reset fault, communication error, deadline miss, skipped period or mutex timeout was reported.
+
+Free and minimum-ever free heap remained 24,512 B. Post-reset environmental, optical and health stack high-water margins were 1,020, 1,464 and 1,680 B. The sole runtime I2C2 user reported 0 wait ticks, 6 total ownership ticks, and a 2-tick maximum group hold. Physical bus recovery remains inconclusive. Step 2.6E.3A is closed for this capture scope. Step 2.6E.3B awaits authorization. [Hardware report](../verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)

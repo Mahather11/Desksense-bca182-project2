@@ -1,0 +1,616 @@
+rtTick=463000 rtDelta=1000 halTick=463040 halDelta=1000 a=463 b=0 heapFree=24512B heapMin=24512B stackA=1672B stackB=0B fault=0
+env seq=232 state=CURRENT valid=1 age_ms=920 temp_c=27.54 rh_pct=56.22 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=464 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/8 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1448B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=464000 rtDelta=1000 halTick=464040 halDelta=1000 a=464 b=0 heapFree=24512B heapMin=24512B stackA=1672B stackB=0B fault=0
+env seq=232 state=CURRENT valid=1 age_ms=1921 temp_c=27.54 rh_pct=56.22 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=465 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1448B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=465000 rtDelta=1000 halTick=465040 halDelta=1000 a=465 b=0 heapFree=24512B heapMin=24512B stackA=1672B stackB=0B fault=0
+env seq=233 state=CURRENT valid=1 age_ms=920 temp_c=27.55 rh_pct=56.36 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=466 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1448B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=466000 rtDelta=1000 halTick=466040 halDelta=1000 a=466 b=0 heapFree=24512B heapMin=24512B stackA=1672B stackB=0B fault=0
+env seq=233 state=CURRENT valid=1 age_ms=1921 temp_c=27.55 rh_pct=56.36 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=467 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1448B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=467000 rtDelta=1000 halTick=467040 halDelta=1000 a=467 b=0 heapFree=24512B heapMin=24512B stackA=1672B stackB=0B fault=0
+env seq=234 state=CURRENT valid=1 age_ms=920 temp_c=27.57 rh_pct=56.44 error=NDeskSense PHASE2-6B INTEGRATED FOUNDATION MCU=STM32F407ZGT6 HAL=0x01080500 FreeRTOS=V10.3.1 HEAP=32768B ENV=0x38 ENV_MODEL=UNCONFIRMED OPT=0x1E
+i2c2 init=OK final=OK scl=1 sda=1 busy=0 recovery=0 pulses=0 stop=0
+rtTick=1000 rtDelta=1000 halTick=1040 halDelta=1000 a=1 b=0 heapFree=24512B heapMin=24512B stackA=2388B stackB=0B fault=0
+env seq=1 state=CURRENT valid=1 age_ms=819 temp_c=27.58 rh_pct=56.39 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1044B
+opt seq=2 als=CURRENT/64 lux_est=22.4000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=2000 rtDelta=1000 halTick=2040 halDelta=1000 a=2 b=0 heapFree=24512B heapMin=24512B stackA=1776B stackB=0B fault=0
+env seq=1 state=CURRENT valid=1 age_ms=1819 temp_c=27.58 rh_pct=56.39 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=3 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=3000 rtDelta=1000 halTick=3040 halDelta=1000 a=3 b=0 heapFree=24512B heapMin=24512B stackA=1776B stackB=0B fault=0
+env seq=2 state=CURRENT valid=1 age_ms=920 temp_c=27.53 rh_pct=56.27 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=4 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/0 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=4000 rtDelta=1000 halTick=4040 halDelta=1000 a=4 b=0 heapFree=24512B heapMin=24512B stackA=1776B stackB=0B fault=0
+env seq=2 state=CURRENT valid=1 age_ms=1920 temp_c=27.53 rh_pct=56.27 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=5 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=5000 rtDelta=1000 halTick=5040 halDelta=1000 a=5 b=0 heapFree=24512B heapMin=24512B stackA=1776B stackB=0B fault=0
+env seq=3 state=CURRENT valid=1 age_ms=920 temp_c=27.53 rh_pct=56.24 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=6 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/12 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=6000 rtDelta=1000 halTick=6040 halDelta=1000 a=6 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=3 state=CURRENT valid=1 age_ms=1920 temp_c=27.53 rh_pct=56.24 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=7 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=7000 rtDelta=1000 halTick=7040 halDelta=1000 a=7 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=4 state=CURRENT valid=1 age_ms=920 temp_c=27.52 rh_pct=56.19 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=8 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=8000 rtDelta=1000 halTick=8040 halDelta=1000 a=8 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=4 state=CURRENT valid=1 age_ms=1920 temp_c=27.52 rh_pct=56.19 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=9 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=9000 rtDelta=1000 halTick=9040 halDelta=1000 a=9 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=5 state=CURRENT valid=1 age_ms=920 temp_c=27.48 rh_pct=56.14 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=10 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=10000 rtDelta=1000 halTick=10040 halDelta=1000 a=10 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=5 state=CURRENT valid=1 age_ms=1921 temp_c=27.48 rh_pct=56.14 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=11 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/11 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=11000 rtDelta=1000 halTick=11040 halDelta=1000 a=11 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=6 state=CURRENT valid=1 age_ms=920 temp_c=27.50 rh_pct=56.14 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=12 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=12000 rtDelta=1000 halTick=12040 halDelta=1000 a=12 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=6 state=CURRENT valid=1 age_ms=1921 temp_c=27.50 rh_pct=56.14 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=13 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/5 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=13000 rtDelta=1000 halTick=13040 halDelta=1000 a=13 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=7 state=CURRENT valid=1 age_ms=920 temp_c=27.51 rh_pct=56.09 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=14 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=14000 rtDelta=1000 halTick=14040 halDelta=1000 a=14 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=7 state=CURRENT valid=1 age_ms=1921 temp_c=27.51 rh_pct=56.09 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=15 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=15000 rtDelta=1000 halTick=15040 halDelta=1000 a=15 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=8 state=CURRENT valid=1 age_ms=920 temp_c=27.53 rh_pct=56.07 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=16 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=16000 rtDelta=1000 halTick=16040 halDelta=1000 a=16 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=8 state=CURRENT valid=1 age_ms=1921 temp_c=27.53 rh_pct=56.07 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=17 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/8 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=17000 rtDelta=1000 halTick=17040 halDelta=1000 a=17 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=9 state=CURRENT valid=1 age_ms=920 temp_c=27.55 rh_pct=56.04 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=18 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=18000 rtDelta=1000 halTick=18040 halDelta=1000 a=18 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=9 state=CURRENT valid=1 age_ms=1921 temp_c=27.55 rh_pct=56.04 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=19 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/8 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=19000 rtDelta=1000 halTick=19040 halDelta=1000 a=19 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=10 state=CURRENT valid=1 age_ms=920 temp_c=27.52 rh_pct=55.98 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=20 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=20000 rtDelta=1000 halTick=20040 halDelta=1000 a=20 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=10 state=CURRENT valid=1 age_ms=1921 temp_c=27.52 rh_pct=55.98 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=21 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=21000 rtDelta=1000 halTick=21040 halDelta=1000 a=21 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=11 state=CURRENT valid=1 age_ms=920 temp_c=27.45 rh_pct=56.02 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=22 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=22000 rtDelta=1000 halTick=22040 halDelta=1000 a=22 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=11 state=CURRENT valid=1 age_ms=1921 temp_c=27.45 rh_pct=56.02 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=23 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=23000 rtDelta=1000 halTick=23040 halDelta=1000 a=23 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=12 state=CURRENT valid=1 age_ms=920 temp_c=27.45 rh_pct=56.04 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=24 als=CURRENT/64 lux_est=22.4000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=24000 rtDelta=1000 halTick=24040 halDelta=1000 a=24 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=12 state=CURRENT valid=1 age_ms=1921 temp_c=27.45 rh_pct=56.04 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=25 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=25000 rtDelta=1000 halTick=25040 halDelta=1000 a=25 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=13 state=CURRENT valid=1 age_ms=920 temp_c=27.43 rh_pct=56.04 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=26 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=26000 rtDelta=1000 halTick=26040 halDelta=1000 a=26 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=13 state=CURRENT valid=1 age_ms=1921 temp_c=27.43 rh_pct=56.04 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=27 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=27000 rtDelta=1000 halTick=27040 halDelta=1000 a=27 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=14 state=CURRENT valid=1 age_ms=920 temp_c=27.37 rh_pct=56.02 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=28 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=28000 rtDelta=1000 halTick=28040 halDelta=1000 a=28 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=14 state=CURRENT valid=1 age_ms=1921 temp_c=27.37 rh_pct=56.02 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=29 als=CURRENT/64 lux_est=22.4000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/0 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=29000 rtDelta=1000 halTick=29040 halDelta=1000 a=29 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=15 state=CURRENT valid=1 age_ms=920 temp_c=27.43 rh_pct=56.02 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=30 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/19 obj=0 ps_ov=0 ir=CURRENT/0 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=30000 rtDelta=1000 halTick=30040 halDelta=1000 a=30 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=15 state=CURRENT valid=1 age_ms=1921 temp_c=27.43 rh_pct=56.02 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=31 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/26 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=31000 rtDelta=1000 halTick=31040 halDelta=1000 a=31 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=16 state=CURRENT valid=1 age_ms=920 temp_c=27.42 rh_pct=56.09 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=32 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/108 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=32000 rtDelta=1000 halTick=32040 halDelta=1000 a=32 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=16 state=CURRENT valid=1 age_ms=1921 temp_c=27.42 rh_pct=56.09 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=33 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/67 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=33000 rtDelta=1000 halTick=33040 halDelta=1000 a=33 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=17 state=CURRENT valid=1 age_ms=920 temp_c=27.40 rh_pct=56.14 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=34 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/57 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=34000 rtDelta=1000 halTick=34040 halDelta=1000 a=34 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=17 state=CURRENT valid=1 age_ms=1921 temp_c=27.40 rh_pct=56.14 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=35 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/60 obj=0 ps_ov=0 ir=CURRENT/0 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=35000 rtDelta=1000 halTick=35040 halDelta=1000 a=35 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=18 state=CURRENT valid=1 age_ms=920 temp_c=27.40 rh_pct=56.18 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=36 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/63 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=36000 rtDelta=1000 halTick=36040 halDelta=1000 a=36 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=18 state=CURRENT valid=1 age_ms=1921 temp_c=27.40 rh_pct=56.18 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=37 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=37000 rtDelta=1000 halTick=37040 halDelta=1000 a=37 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=19 state=CURRENT valid=1 age_ms=920 temp_c=27.41 rh_pct=56.19 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=38 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/10 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=38000 rtDelta=1000 halTick=38040 halDelta=1000 a=38 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=19 state=CURRENT valid=1 age_ms=1921 temp_c=27.41 rh_pct=56.19 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=39 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=39000 rtDelta=1000 halTick=39040 halDelta=1000 a=39 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=20 state=CURRENT valid=1 age_ms=920 temp_c=27.42 rh_pct=56.18 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=40 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=40000 rtDelta=1000 halTick=40040 halDelta=1000 a=40 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=20 state=CURRENT valid=1 age_ms=1921 temp_c=27.42 rh_pct=56.18 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=41 als=CURRENT/69 lux_est=24.1500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=41000 rtDelta=1000 halTick=41040 halDelta=1000 a=41 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=21 state=CURRENT valid=1 age_ms=920 temp_c=27.41 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=42 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/46 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=42000 rtDelta=1000 halTick=42040 halDelta=1000 a=42 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=21 state=CURRENT valid=1 age_ms=1921 temp_c=27.41 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=43 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/106 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=43000 rtDelta=1000 halTick=43040 halDelta=1000 a=43 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=22 state=CURRENT valid=1 age_ms=920 temp_c=27.41 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=44 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/132 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=44000 rtDelta=1000 halTick=44040 halDelta=1000 a=44 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=22 state=CURRENT valid=1 age_ms=1921 temp_c=27.41 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=45 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/120 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=45000 rtDelta=1000 halTick=45040 halDelta=1000 a=45 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=23 state=CURRENT valid=1 age_ms=920 temp_c=27.45 rh_pct=56.23 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=46 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/113 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=46000 rtDelta=1000 halTick=46040 halDelta=1000 a=46 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=23 state=CURRENT valid=1 age_ms=1921 temp_c=27.45 rh_pct=56.23 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=47 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/151 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=47000 rtDelta=1000 halTick=47040 halDelta=1000 a=47 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=24 state=CURRENT valid=1 age_ms=920 temp_c=27.44 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=48 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/188 obj=0 ps_ov=0 ir=CURRENT/8 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=48000 rtDelta=1000 halTick=48040 halDelta=1000 a=48 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=24 state=CURRENT valid=1 age_ms=1921 temp_c=27.44 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=49 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/12 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=49000 rtDelta=1000 halTick=49040 halDelta=1000 a=49 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=25 state=CURRENT valid=1 age_ms=920 temp_c=27.41 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=50 als=CURRENT/69 lux_est=24.1500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=50000 rtDelta=1000 halTick=50040 halDelta=1000 a=50 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=25 state=CURRENT valid=1 age_ms=1921 temp_c=27.41 rh_pct=56.20 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=51 als=CURRENT/64 lux_est=22.4000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=51000 rtDelta=1000 halTick=51040 halDelta=1000 a=51 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=26 state=CURRENT valid=1 age_ms=920 temp_c=27.38 rh_pct=56.19 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=52 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=52000 rtDelta=1000 halTick=52040 halDelta=1000 a=52 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=26 state=CURRENT valid=1 age_ms=1921 temp_c=27.38 rh_pct=56.19 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=53 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=53000 rtDelta=1000 halTick=53040 halDelta=1000 a=53 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=27 state=CURRENT valid=1 age_ms=920 temp_c=27.36 rh_pct=56.21 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=54 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/10 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=54000 rtDelta=1000 halTick=54040 halDelta=1000 a=54 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=27 state=CURRENT valid=1 age_ms=1921 temp_c=27.36 rh_pct=56.21 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=55 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/5 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=55000 rtDelta=1000 halTick=55040 halDelta=1000 a=55 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=28 state=CURRENT valid=1 age_ms=920 temp_c=27.36 rh_pct=56.25 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=56 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=56000 rtDelta=1000 halTick=56040 halDelta=1000 a=56 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=28 state=CURRENT valid=1 age_ms=1921 temp_c=27.36 rh_pct=56.25 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=57 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=57000 rtDelta=1000 halTick=57040 halDelta=1000 a=57 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=29 state=CURRENT valid=1 age_ms=920 temp_c=27.32 rh_pct=56.36 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=58 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/8 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=58000 rtDelta=1000 halTick=58040 halDelta=1000 a=58 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=29 state=CURRENT valid=1 age_ms=1921 temp_c=27.32 rh_pct=56.36 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=59 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=59000 rtDelta=1000 halTick=59040 halDelta=1000 a=59 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=30 state=CURRENT valid=1 age_ms=920 temp_c=27.36 rh_pct=56.35 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=60 als=CURRENT/8 lux_est=2.8000 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=60000 rtDelta=1000 halTick=60040 halDelta=1000 a=60 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=30 state=CURRENT valid=1 age_ms=1921 temp_c=27.36 rh_pct=56.35 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=61 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/864 obj=1 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=61000 rtDelta=1000 halTick=61040 halDelta=1000 a=61 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=31 state=CURRENT valid=1 age_ms=920 temp_c=27.32 rh_pct=56.36 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=62 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/1023 obj=1 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=62000 rtDelta=1000 halTick=62040 halDelta=1000 a=62 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=31 state=CURRENT valid=1 age_ms=1921 temp_c=27.32 rh_pct=56.36 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=63 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/1023 obj=1 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=63000 rtDelta=1000 halTick=63040 halDelta=1000 a=63 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=32 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=56.78 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=64 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/1023 obj=1 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=64000 rtDelta=1000 halTick=64040 halDelta=1000 a=64 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=32 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=56.78 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=65 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/896 obj=1 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=65000 rtDelta=1000 halTick=65040 halDelta=1000 a=65 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=33 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=56.79 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=66 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/7 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=66000 rtDelta=1000 halTick=66040 halDelta=1000 a=66 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=33 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=56.79 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=67 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=67000 rtDelta=1000 halTick=67040 halDelta=1000 a=67 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=34 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=56.74 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=68 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=68000 rtDelta=1000 halTick=68040 halDelta=1000 a=68 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=34 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=56.74 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=69 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=69000 rtDelta=1000 halTick=69040 halDelta=1000 a=69 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=35 state=CURRENT valid=1 age_ms=920 temp_c=27.33 rh_pct=56.66 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=70 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/568 obj=1 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=70000 rtDelta=1000 halTick=70040 halDelta=1000 a=70 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=35 state=CURRENT valid=1 age_ms=1921 temp_c=27.33 rh_pct=56.66 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=71 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/984 obj=1 ps_ov=0 ir=CURRENT/8 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=71000 rtDelta=1000 halTick=71040 halDelta=1000 a=71 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=36 state=CURRENT valid=1 age_ms=920 temp_c=27.30 rh_pct=56.72 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=72 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/1023 obj=1 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=72000 rtDelta=1000 halTick=72040 halDelta=1000 a=72 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=36 state=CURRENT valid=1 age_ms=1921 temp_c=27.30 rh_pct=56.72 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=73 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/1023 obj=1 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=73000 rtDelta=1000 halTick=73040 halDelta=1000 a=73 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=37 state=CURRENT valid=1 age_ms=920 temp_c=27.33 rh_pct=56.74 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=74 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/1023 obj=1 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=74000 rtDelta=1000 halTick=74040 halDelta=1000 a=74 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=37 state=CURRENT valid=1 age_ms=1921 temp_c=27.33 rh_pct=56.74 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=75 als=CURRENT/5 lux_est=1.7500 sat=0 ps=CURRENT/199 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=75000 rtDelta=1000 halTick=75040 halDelta=1000 a=75 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=38 state=CURRENT valid=1 age_ms=920 temp_c=27.33 rh_pct=56.70 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=76 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=76000 rtDelta=1000 halTick=76040 halDelta=1000 a=76 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=38 state=CURRENT valid=1 age_ms=1921 temp_c=27.33 rh_pct=56.70 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=77 als=CURRENT/64 lux_est=22.4000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/0 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=77000 rtDelta=1000 halTick=77040 halDelta=1000 a=77 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=39 state=CURRENT valid=1 age_ms=920 temp_c=27.31 rh_pct=56.70 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=78 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/5 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=78000 rtDelta=1000 halTick=78040 halDelta=1000 a=78 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=39 state=CURRENT valid=1 age_ms=1921 temp_c=27.31 rh_pct=56.70 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=79 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/202 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=79000 rtDelta=1000 halTick=79040 halDelta=1000 a=79 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=40 state=CURRENT valid=1 age_ms=920 temp_c=27.33 rh_pct=56.68 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=80 als=CURRENT/0 lux_est=0.0000 sat=0 ps=CURRENT/932 obj=1 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=80000 rtDelta=1000 halTick=80040 halDelta=1000 a=80 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=40 state=CURRENT valid=1 age_ms=1921 temp_c=27.33 rh_pct=56.68 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=81 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/733 obj=1 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=81000 rtDelta=1000 halTick=81040 halDelta=1000 a=81 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=41 state=CURRENT valid=1 age_ms=920 temp_c=27.36 rh_pct=56.66 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=82 als=CURRENT/1 lux_est=0.3500 sat=0 ps=CURRENT/627 obj=1 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=82000 rtDelta=1000 halTick=82040 halDelta=1000 a=82 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=41 state=CURRENT valid=1 age_ms=1921 temp_c=27.36 rh_pct=56.66 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=83 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/593 obj=1 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=83000 rtDelta=1000 halTick=83040 halDelta=1000 a=83 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=42 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=56.64 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=84 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/450 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=84000 rtDelta=1000 halTick=84040 halDelta=1000 a=84 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=42 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=56.64 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=85 als=CURRENT/3 lux_est=1.0500 sat=0 ps=CURRENT/132 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=85000 rtDelta=1000 halTick=85040 halDelta=1000 a=85 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=43 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=56.62 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=86 als=CURRENT/4 lux_est=1.4000 sat=0 ps=CURRENT/222 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=86000 rtDelta=1000 halTick=86040 halDelta=1000 a=86 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=43 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=56.62 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=87 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=87000 rtDelta=1000 halTick=87040 halDelta=1000 a=87 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=44 state=CURRENT valid=1 age_ms=920 temp_c=27.33 rh_pct=56.57 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=88 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=88000 rtDelta=1000 halTick=88040 halDelta=1000 a=88 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=44 state=CURRENT valid=1 age_ms=1921 temp_c=27.33 rh_pct=56.57 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=89 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=89000 rtDelta=1000 halTick=89040 halDelta=1000 a=89 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=45 state=CURRENT valid=1 age_ms=920 temp_c=27.29 rh_pct=56.60 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=90 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/10 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=90000 rtDelta=1000 halTick=90040 halDelta=1000 a=90 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=45 state=CURRENT valid=1 age_ms=1921 temp_c=27.29 rh_pct=56.60 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=91 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=91000 rtDelta=1000 halTick=91040 halDelta=1000 a=91 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=46 state=CURRENT valid=1 age_ms=920 temp_c=27.27 rh_pct=56.59 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=92 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=92000 rtDelta=1000 halTick=92040 halDelta=1000 a=92 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=46 state=CURRENT valid=1 age_ms=1921 temp_c=27.27 rh_pct=56.59 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=93 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/5 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=93000 rtDelta=1000 halTick=93040 halDelta=1000 a=93 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=47 state=CURRENT valid=1 age_ms=920 temp_c=27.27 rh_pct=56.61 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=94 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=94000 rtDelta=1000 halTick=94040 halDelta=1000 a=94 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=47 state=CURRENT valid=1 age_ms=1921 temp_c=27.27 rh_pct=56.61 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=95 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=95000 rtDelta=1000 halTick=95040 halDelta=1000 a=95 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=48 state=CURRENT valid=1 age_ms=920 temp_c=27.26 rh_pct=56.67 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=96 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=96000 rtDelta=1000 halTick=96040 halDelta=1000 a=96 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=48 state=CURRENT valid=1 age_ms=1921 temp_c=27.26 rh_pct=56.67 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=97 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/8 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=97000 rtDelta=1000 halTick=97040 halDelta=1000 a=97 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=49 state=CURRENT valid=1 age_ms=920 temp_c=27.24 rh_pct=56.67 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=98 als=CURRENT/64 lux_est=22.4000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=98000 rtDelta=1000 halTick=98040 halDelta=1000 a=98 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=49 state=CURRENT valid=1 age_ms=1921 temp_c=27.24 rh_pct=56.67 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=99 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=99000 rtDelta=1000 halTick=99040 halDelta=1000 a=99 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=50 state=CURRENT valid=1 age_ms=920 temp_c=27.20 rh_pct=56.79 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=100 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=100000 rtDelta=1000 halTick=100040 halDelta=1000 a=100 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=50 state=CURRENT valid=1 age_ms=1921 temp_c=27.20 rh_pct=56.79 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=101 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/5 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=101000 rtDelta=1000 halTick=101040 halDelta=1000 a=101 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=51 state=CURRENT valid=1 age_ms=920 temp_c=27.20 rh_pct=56.89 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=102 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/0 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=102000 rtDelta=1000 halTick=102040 halDelta=1000 a=102 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=51 state=CURRENT valid=1 age_ms=1921 temp_c=27.20 rh_pct=56.89 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=103 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=103000 rtDelta=1000 halTick=103040 halDelta=1000 a=103 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=52 state=CURRENT valid=1 age_ms=920 temp_c=27.20 rh_pct=57.00 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=104 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/12 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=104000 rtDelta=1000 halTick=104040 halDelta=1000 a=104 b=0 heapFree=24512B heapMin=24512B stackA=1712B stackB=0B fault=0
+env seq=52 state=CURRENT valid=1 age_ms=1921 temp_c=27.20 rh_pct=57.00 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=105 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=105000 rtDelta=1000 halTick=105040 halDelta=1000 a=105 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=53 state=CURRENT valid=1 age_ms=920 temp_c=27.26 rh_pct=57.17 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=106 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/10 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=106000 rtDelta=1000 halTick=106040 halDelta=1000 a=106 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=53 state=CURRENT valid=1 age_ms=1921 temp_c=27.26 rh_pct=57.17 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=107 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/7 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=107000 rtDelta=1000 halTick=107040 halDelta=1000 a=107 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=54 state=CURRENT valid=1 age_ms=920 temp_c=27.27 rh_pct=57.10 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=108 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=108000 rtDelta=1000 halTick=108040 halDelta=1000 a=108 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=54 state=CURRENT valid=1 age_ms=1921 temp_c=27.27 rh_pct=57.10 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=109 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=109000 rtDelta=1000 halTick=109040 halDelta=1000 a=109 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=55 state=CURRENT valid=1 age_ms=920 temp_c=27.31 rh_pct=57.11 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=110 als=CURRENT/63 lux_est=22.0500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=110000 rtDelta=1000 halTick=110040 halDelta=1000 a=110 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=55 state=CURRENT valid=1 age_ms=1921 temp_c=27.31 rh_pct=57.11 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=111 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/4 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=111000 rtDelta=1000 halTick=111040 halDelta=1000 a=111 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=56 state=CURRENT valid=1 age_ms=920 temp_c=27.35 rh_pct=57.05 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=112 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/5 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=112000 rtDelta=1000 halTick=112040 halDelta=1000 a=112 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=56 state=CURRENT valid=1 age_ms=1921 temp_c=27.35 rh_pct=57.05 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=113 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/3 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=113000 rtDelta=1000 halTick=113040 halDelta=1000 a=113 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=57 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=57.00 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=114 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/1 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=114000 rtDelta=1000 halTick=114040 halDelta=1000 a=114 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=57 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=57.00 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=115 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/5 obj=0 ps_ov=0 ir=CURRENT/7 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=115000 rtDelta=1000 halTick=115040 halDelta=1000 a=115 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=58 state=CURRENT valid=1 age_ms=920 temp_c=27.32 rh_pct=56.99 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=116 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/12 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=116000 rtDelta=1000 halTick=116040 halDelta=1000 a=116 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=58 state=CURRENT valid=1 age_ms=1921 temp_c=27.32 rh_pct=56.99 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=117 als=CURRENT/65 lux_est=22.7500 sat=0 ps=CURRENT/8 obj=0 ps_ov=0 ir=CURRENT/3 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=117000 rtDelta=1000 halTick=117040 halDelta=1000 a=117 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=59 state=CURRENT valid=1 age_ms=920 temp_c=27.34 rh_pct=56.91 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=118 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/11 obj=0 ps_ov=0 ir=CURRENT/4 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=118000 rtDelta=1000 halTick=118040 halDelta=1000 a=118 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=59 state=CURRENT valid=1 age_ms=1921 temp_c=27.34 rh_pct=56.91 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=119 als=CURRENT/68 lux_est=23.8000 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/1 ir_ov=0
+opt_diag err=OK startup=OK bus=OK lock=0 comm=0 to=0 fail=0 miss=0 skip=0 optStack=1464B
+opt_timing wait=0 held=6 held_max=2 io=0 ticks
+rtTick=119000 rtDelta=1000 halTick=119040 halDelta=1000 a=119 b=0 heapFree=24512B heapMin=24512B stackA=1680B stackB=0B fault=0
+env seq=60 state=CURRENT valid=1 age_ms=920 temp_c=27.36 rh_pct=56.96 error=NONE comm=0 failures=0 misses=0 skipped=0 envStack=1020B
+opt seq=120 als=CURRENT/67 lux_est=23.4500 sat=0 ps=CURRENT/0 obj=0 ps_ov=0 ir=CURRENT/1 ir_

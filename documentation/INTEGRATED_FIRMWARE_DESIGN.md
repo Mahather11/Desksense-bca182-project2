@@ -1,6 +1,6 @@
 # Step 2.6 integrated firmware foundation
 
-**Status** — Step 2.6E.3 is software-verified. The integrated image has a foundation health task, independent environmental and optical tasks, three snapshot queues and one I2C2 mutex. Integrated target execution remains unverified.
+**Status** — Step 2.6E.3A verifies the integrated environmental and optical workload on target over 118 seconds of post-reset observation. The integrated image has a foundation health task, independent environmental and optical tasks, three snapshot queues and one production I2C2 mutex. Contention and priority inheritance remain open. [Hardware report](../verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
 
 ## Environment
 
@@ -242,6 +242,35 @@ The 61 new host assertions and the 2,444-assertion baseline passed. All nine pro
 
 ### Target checks before concurrent I2C2 acquisition
 
-1. Verify normal cold boot and warm restart with the single optical user. Capture the startup I2C2 status, independent channel states, environmental continuity, and stack and heap minima while observing a controlled shade change and a target moving near and away. Keep the lux estimate provisional and exclude any forced electrical faults.
-2. Run the bounded RAM-only [mutex contention procedure](#later-runtime-contention-verification) in a separately authorized image. Demonstrate handoff, timeout and priority inheritance including the medium-priority witness. Check owner identity and matching acquisition and release counts.
+1. Step 2.6E.3A captured startup following the observed reset, the idle I2C2 status, independent channel response, environmental continuity, and heap and stack margins for the measured workload. Dedicated integrated cold-cycle and long-duration reliability evidence remain outside that checkpoint. [Hardware report](../verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
+2. Run Step 2.6E.3B in a separately authorized diagnostic image, following the [target contention procedure](#step-26e3b-target-contention-diagnostic-plan).
 3. Measure register-group ownership and wait times with a tick trace and wire timing if available. Compare these data with the future IMU budget for release jitter, bus wait, transfer and response. Gate concurrent optical and IMU execution on those results and separate approval. A 50-tick wait request alone provides no 100 ms deadline assurance.
+
+## Step 2.6E.3B target contention diagnostic plan
+
+Planning only. Use a separate diagnostic build profile based on `desksense_step2_integrated`. Keep the environmental, optical and health tasks and their normal production mutex, priorities, periods, and bus transactions. Add one dedicated test instance of `I2c2BusMutex` protecting a synthetic RAM counter. The test tasks perform no HAL I2C calls and control no physical pins. Enable `INCLUDE_uxTaskPriorityGet` only for the diagnostic profile so the target can record effective priorities. [FreeRTOS priority API](https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/05-uxTaskPriorityGet) · [FreeRTOS mutex semantics](https://freertos.org/Real-time-embedded-RTOS-mutexes.html)
+
+Use low owner A at priority 1, medium witness M at priority 3, and high requester B at priority 4. Use direct task notifications for deterministic ordering, bounded RAM slots for tick-stamped events and an event sequence for same-tick ordering. Use bounded waits with an explicit failure result if synchronization or an entire trial exceeds a proposed 250-tick budget. The existing health task remains the UART owner and emits the synthetic trace after the trial releases the test mutex. Avoid per-iteration allocation and report trace overflow explicitly.
+
+| Trial | Proposed target acceptance |
+|---|---|
+| Handoff and priority inheritance | A acquires before waking B. B makes M ready and requests the mutex with a 50-tick budget. A runs while B is waiting and M is ready, and logs effective priority 4 while owning the mutex. A exits the protected region before B enters it and returns to priority 1 after giving it. B succeeds within its wait budget and releases. Use trace event ordering for protected-region boundaries because B can preempt A inside give. |
+| Zero wait and bounded timeout | B first makes a zero-wait request while A owns the mutex and receives `TIMEOUT` without blocking. In the same trial or an explicitly separate run, B requests 50 ticks while A retains synthetic ownership for a controlled interval past the expiry. B returns `TIMEOUT` without entering the protected region. The kernel tick budget is 50 ticks. Record elapsed wall ticks separately and explain any excess with dispatch or interrupt latency before accepting. A remains owner until release. A later B take and release succeeds. |
+| Exclusivity and progress | At least ten complete repetitions of each trial, with no overlapping guarded activity, unauthorized ownership, unexpected errors, trace drops, deadlocks or incomplete trials. Successful acquisitions and releases balance at each trial boundary, and timeout totals match deliberately expired requests. |
+| Acquisition regression | Capture consecutive one-second health records across the trials and at least ten before and ten after. Confirm continuing environmental two-second and optical one-second snapshots, with no new communication errors, missed deadlines, skipped releases, faults or production mutex timeouts. Record stack and heap minima for the diagnostic load. |
+
+Illustrative records for the future diagnostic:
+
+```text
+mutex_diag trial=handoff event=A_ENTER effective=1 owner=A
+mutex_diag trial=handoff event=B_WAIT requested=50 witness=READY
+mutex_diag trial=handoff event=A_INHERITED effective=4 owner=A
+mutex_diag trial=handoff event=A_LEAVE_REGION
+mutex_diag trial=handoff event=B_ENTER result=OK owner=B
+mutex_diag trial=handoff event=A_RESTORED effective=1
+mutex_diag trial=timeout event=B_RESULT result=TIMEOUT requested=50 elapsed=50
+mutex_diag trial=timeout event=B_RETRY result=OK
+mutex_diag result=PASS overlap=0 trace_dropped=0 timeouts_expected=1
+```
+
+A successful diagnostic would demonstrate kernel contention and priority inheritance on this board. Compare separate target measurements of real register ownership and wait against the future IMU's 100 ms response budget before enabling simultaneous hardware I2C2 acquisition.

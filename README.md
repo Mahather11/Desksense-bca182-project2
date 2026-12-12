@@ -2,7 +2,7 @@
 
 **DeskSense: An IoT-Based Study Workspace Condition Monitoring and Control System Using STM32F407 and FreeRTOS**
 
-> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated environmental and optical acquisition is software-verified. Target integration and remaining Phase 2 peripherals are pending.
+> **Phase 1 diagnostic foundation complete. Phase 2 environmental measurement milestone passed.** The isolated RT-Spark diagnostic acquired temperature and humidity across a manual reset and a continuous 121.896-second measurement segment. Integrated environmental and optical acquisition passed the Step 2.6E.3A hardware checkpoint. Shared-I2C2 contention and remaining Phase 2 peripherals are pending.
 
 ## Project overview
 
@@ -33,7 +33,9 @@ The intended data path is onboard sensors → STM32 acquisition and processing �
 
 ## Current development status
 
-Step 2.6E.3 added the integrated AP3216C task with bounded I2C2 ownership and independent ALS, proximity and IR validity. All 2,505 host checks and nine builds passed. Physical contention and integrated acquisition still require target evidence. [Step 2.6E.3 verification evidence](verification/evidence/phase2-step2.6e3-optical-task-build.txt)
+Step 2.6E.3A passed the integrated hardware checkpoint. The owner’s verified ST-LINK upload and reset capture show 119 consecutive health records over 118 seconds. Environmental and optical readings were valid in the counted records with no reported faults, sensor communication errors or deadline misses. The next target checkpoint is mutex contention and priority inheritance. [Hardware report](verification/PHASE2_STEP2.6E3A_HARDWARE_REPORT.md)
+
+Step 2.6E.3 added the integrated AP3216C task with bounded I2C2 ownership and independent ALS, proximity and IR validity. All 2,505 host checks and nine builds passed. Integrated hardware response and continuity subsequently passed Step 2.6E.3A. Target mutex contention and priority inheritance remain pending. [Step 2.6E.3 verification evidence](verification/evidence/phase2-step2.6e3-optical-task-build.txt)
 
 Step 2.6E.2 added the integrated environmental acquisition task on the independent PE0/PE1 software I2C bus. The candidate AHT driver publishes valid or invalid readings through the typed snapshot queue. All 2,444 host checks and nine builds passed. Integrated target operation remains unverified. [Step 2.6E.2 verification evidence](verification/evidence/phase2-step2.6e2-environmental-task-build.txt)
 

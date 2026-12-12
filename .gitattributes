@@ -2,3 +2,7 @@
 verification/evidence/phase2-step2.2-hardware-serial.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
 verification/evidence/phase2-step2.2-environment-response.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
 verification/evidence/phase2-step2.2-environmental-driver-build.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Preserve the original encodings and line endings of the Step 2.6E.3A terminal captures.
+verification/evidence/phase2-step2.6e3a-integrated-upload.txt -text
+verification/evidence/phase2-step2.6e3a-integrated-serial.log -text whitespace=-blank-at-eol,cr-at-eol
