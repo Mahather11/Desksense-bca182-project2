@@ -32,21 +32,24 @@ This roadmap is based on the architect-reviewed summary of the eight-page assign
 - **Step 1.5 verification:** Created a project-owned ZGT6 board manifest, PlatformIO STM32Cube environment, HAL clock/initialization foundation, startup/linker selection, and successful initial/clean compile evidence. No upload target was executed.
 - **Step 1.6 verification:** Added a compile-only FreeRTOS V10.3.1 GCC ARM_CM4F bootstrap, two periodic diagnostic tasks, hooks, and TIM6 HAL timebase; initial and clean builds passed. No upload or physical execution occurred. See FREERTOS_DESIGN.md and verification/evidence/phase1-step1.6-freertos-build.txt.
 - **Step 1.7 verification:** Added compile-only active-low PF12/PF11 LED control, USART1 PA9/PA10 diagnostics, startup clock/version banner, periodic runtime telemetry, and hardware-independent formatter/tick-wrap tests. Initial/clean builds and 13 checks passed; no upload or physical execution occurred. See FREERTOS_DESIGN.md and verification/evidence/phase1-step1.7-led-uart-build.txt.
-- **Step 1.8 preparation:** Manual LED/UART hardware procedure and exact PlatformIO upload/COM5 monitor commands are documented in verification/PHASE1_STEP1.8_HARDWARE_TEST.md. Procedure not executed; hardware verification remains pending.
-- **Completion gate:** Human-reviewed requirements and schematic pin mapping; board details and toolchain compatibility remain subject to physical verification; no unresolved target assumptions may become implementation claims.
-- **Current status:** Phase 1, Steps 1.2B-1.7 documentation/software work is complete. The target configuration compiles; Step 1.8 physical validation and board-specific behavior remain pending.
+- **Step 1.8 hardware verification:** User-reported upload, LED operation, and USART capture are documented in `verification/PHASE1_STEP1.8_HARDWARE_TEST.md`; the raw capture provides runtime records. Upload transcript, exact board markings, measured LED cadence, and broad peripheral behavior are not established.
+- **Step 1.9 final review:** Completed documentation review, target build, host tests, and analysis of the earlier raw log.
+- **Step 1.9A final evidence validation:** The new capture passed startup-to-120-second diagnostic continuity; the current target build and 13 host checks were reproduced. Phase 1 is closed for the defined diagnostic-foundation scope only. See `verification/PHASE1_FINAL_REPORT.md`.
+- **Completion gate:** Diagnostic foundation is complete. Assignment-wide hardware/application requirements remain in the traceability matrix and later phase gates; unresolved physical facts are not promoted to implementation claims.
+- **Current status:** Phase 1 diagnostic foundation is complete. Physical board markings, independent clock/LED measurements, and broader application behavior remain limitations or later requirements. Phase 2 has not started.
 
 ## Phase 2 — Onboard hardware integration
 
 - **Objective:** Integrate the MCU, FreeRTOS port, fitted sensors, and relevant onboard peripherals.
-- **Dependencies:** Phase 1 gate; confirmed board target, hardware inventory, official pin/interface documentation, and approved implementation scope.
+- **Dependencies:** Completed Phase 1 diagnostic foundation; separately authorized Phase 2 scope; confirm model-specific hardware evidence before selecting each driver.
 - **Sequential tasks:**
-  1. Establish STM32Cube HAL/LL project build and verified FreeRTOS portable layer without Arduino.
-  2. Bring up and independently test each identified fitted sensor.
-  3. Demonstrate AHT10 temperature/humidity, AP3216C light/proximity, and ICM20608 acceleration/gyroscope.
-  4. Define and test a meaningful motion event.
-  5. Integrate relevant onboard inputs, indicators, communications, and storage with actual pin mapping from sources.
-  6. Define local control behavior and priority.
+  1. Resolve U8 identity before driver selection: schematic labels AHT21 while the assignment requires AHT10. Confirm the physical marking or other reliable model-specific evidence and protocol compatibility.
+  2. Preserve connection facts for investigation: 7-bit address `0x38`, software I2C SCL `PE0`, SDA `PE1`. The shared address alone does not identify the model.
+  3. Establish the STM32Cube HAL/LL build and verified FreeRTOS portable layer without Arduino.
+  4. Select and test a temperature/humidity driver only after model compatibility is confirmed; then bring up AP3216C light/proximity and ICM20608 acceleration/gyroscope.
+  5. Define and test a meaningful motion event.
+  6. Integrate relevant onboard inputs, indicators, communications, and storage using source-verified mappings.
+  7. Define local control behavior and priority.
 - **Requirement IDs:** REQ-01, REQ-03–REQ-11, REQ-15, REQ-18.
 - **Expected deliverables:** Buildable firmware foundation, sensor/peripheral test records, verified mapping, and hardware evidence.
 - **Verification:** Build and targeted software checks plus separate physical tests for each fitted component; retain real readings/evidence.

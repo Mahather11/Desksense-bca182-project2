@@ -1,6 +1,6 @@
 # Development environment verification
 
-**Audit status:** Phase 1 Steps 1.4-1.7 software validation completed. Step 1.7 adds compile-only LED/UART diagnostics and host formatter tests; no upload or physical-board execution occurred. Original Step 1.4 and Step 1.6 observations remain historical where later build evidence supersedes them.
+**Audit status:** Steps 1.4-1.7 software validation completed. Step 1.8 was run by the user with limited diagnostic hardware evidence; Step 1.9 reviewed the stored UART capture and reproduced the target build and host tests. COM5 enumeration is user-provided. SWD/upload transcript and exact physical board markings remain unverified in repository evidence.
 
 ## 1. Verified local tools
 
@@ -14,7 +14,7 @@
 | STM32CubeF4 framework | framework-stm32cubef4 1.28.3 | Verified |
 | ARM GNU toolchain | toolchain-gccarmnoneeabi 1.70201.0 | Verified |
 | OpenOCD | tool-openocd 3.1200.7 | Verified |
-| ST-LINK support | OpenOCD ST-Link target support is installed; COM5 ST-Link Virtual COM Port enumeration was user-provided and is now verified | Virtual COM enumeration verified; SWD target communication pending |
+| ST-LINK support | OpenOCD ST-Link target support is installed; COM5 VCP enumeration and diagnostic serial output are user-provided; no SWD/upload transcript was captured | Virtual COM enumeration verified; SWD target communication pending |
 
 Standalone `pio` and `platformio` executables are not available on `PATH`. `python -m platformio` is the verified invocation method.
 
@@ -51,11 +51,11 @@ The following installed manifests are not equivalent to RT-Spark and must not be
 
 The most suitable baseline for analysis is `black_f407zg` only because it matches ZGT6, 1 MB Flash, and an ST STM32F407 target. It is a different board. It must not be assumed compatible with HW1.1 clocking, pin routing, ST-LINK connection, RAM use, or peripherals. A future custom manifest would need to be separately approved and validated.
 
-No `platformio.ini` or custom board manifest was created.
+At the initial Step 1.4 audit, no `platformio.ini` or custom board manifest had been created. Step 1.5 later added the project-owned `desksense_hw11` environment and manifest; Step 1.9 reproduced its build successfully.
 
 ## 4. Proposed target manifest strategy
 
-This plan is for a future authorized implementation step.
+Historical Step 1.4 proposal; it was superseded by the Step 1.5 project-owned manifest and build. Physical board revision and broad hardware compatibility still require confirmation.
 
 1. Confirm the exact physical board revision and MCU marking.
 2. Prefer a validated custom board manifest for RT-Spark HW1.1 if no exact manifest is supplied.
@@ -141,7 +141,7 @@ The previous read-only Windows PnP scan found no ST-LINK or virtual COM device. 
 
 No COM ports were reported by the earlier `GetPortNames()` or pySerial checks. COM5 is now recorded from the user's actual `python -m platformio device list` output.
 
-COM5 confirms virtual COM enumeration. It does not confirm SWD debugger communication with the target MCU, board revision, firmware execution, or sensor/peripheral operation.
+COM5 enumeration alone confirms only the virtual COM port. The separate user-provided serial capture demonstrates diagnostic firmware output; neither item independently confirms the exact board revision, and an SWD/upload transcript is absent. Sensor/peripheral operation remains untested.
 
 ## 8. Remaining hardware uncertainties
 
@@ -176,9 +176,9 @@ The following read-only commands were run:
 - `python -m platformio --version`: 6.2.0.
 - `python -m platformio system info`: PlatformIO 6.2.0, Python 3.14.0, Windows 11, three platforms, 19 tools.
 - `python -m platformio pkg list --global`: listed ststm32 and STM32Cube/toolchain/debug packages.
-- `python -m platformio device list`: completed with no devices.
+- Earlier `python -m platformio device list`: completed with no devices; later user-provided output reports COM5 and is the current enumeration evidence.
 - `python -m platformio boards stm32f407`: listed ZGT6 baselines and generic candidates; no RT-Spark/Spark-1 manifest.
-- Windows PnP and serial enumeration: no ST-LINK, STM32 virtual COM, or COM port detected.
+- Earlier Windows PnP and serial enumeration reported no ST-LINK/COM port; this historical result was superseded by the user-provided COM5 VCP enumeration and later serial capture.
 - python -m platformio run -e desksense_hw11: Step 1.6 clean rebuild passed; details in verification/evidence/phase1-step1.6-freertos-build.txt.
 - python -m platformio run -t clean -e desksense_hw11: completed before the Step 1.6 clean rebuild.
 - git diff --check: final result recorded in the task handoff.
@@ -271,4 +271,14 @@ Commands and results:
 
 Task A retains its 192-word stack. Task B uses 384 words (1,536 bytes), an increase of 768 bytes from Step 1.6 for formatting and UART diagnostics. The FreeRTOS heap remains 16,384 bytes. Runtime heap and stack margins are unknown until hardware execution.
 
-No upload, flash, erase, reset, debug probe, or COM5 access was performed. Follow `verification/PHASE1_STEP1.8_HARDWARE_TEST.md` only after the physical hardware test is separately authorized.
+During Step 1.7 software validation, no upload, flash, erase, reset, debug probe, or COM5 access was performed. The user later reported running the Step 1.8 procedure; its evidence and limitations are recorded in `verification/PHASE1_STEP1.8_HARDWARE_TEST.md` and `verification/PHASE1_FINAL_REPORT.md`.
+
+## 15. Step 1.9 final review and reproduced verification
+
+Read-only review used the committed project configuration and existing user-provided capture. No USB enumeration, COM5 access, debugger probe, reset, upload, erase, flash, dependency installation, or source-code change was performed during Step 1.9.
+
+- `python -m platformio run -e desksense_hw11`: PASS; target STM32F407ZGT6, STM32CubeF4 1.28.3, FreeRTOS 10.3.1 GCC ARM_CM4F; RAM 17,308 / 131,072 bytes; Flash 12,200 / 1,048,576 bytes.
+- Documented GCC host test: PASS, `diagnostic_status: 13 checks passed`.
+- ELF inspection: ARM EABI hard-float, VFPv4-D16 and VFP-register argument convention; Reset_Handler/SystemInit, FreeRTOS SVC/PendSV/SysTick, and TIM6_DAC_IRQHandler symbols present. The CMSIS startup template declares Reset_Handler weak, as supplied by the framework.
+- `platformio.ini` selects `upload_protocol = stlink`; the custom manifest lists ST-LINK among supported protocols. This is a configuration check only, not a new SWD/upload test.
+- The raw serial file has 368 parsed records and SHA-256 `4c41c2d8033a6d4c5e1a20ecd9095bf658d39538abdf533954da809a7cf59e23`. Its count differs from the supplied summary of 320. Details and limitations are in `verification/PHASE1_FINAL_REPORT.md`.

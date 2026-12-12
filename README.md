@@ -2,7 +2,7 @@
 
 **DeskSense: An IoT-Based Study Workspace Condition Monitoring and Control System Using STM32F407 and FreeRTOS**
 
-> **Development status: UNDER DEVELOPMENT.** Phase 1 Step 1.7 adds compile-verified active-low LED and USART1 diagnostics to the STM32Cube/FreeRTOS bootstrap. No board upload or physical runtime verification has occurred. Sensor drivers, Wi-Fi/MQTT, backend services, and dashboards remain unimplemented.
+> **Development status: Phase 1 diagnostic foundation complete; project remains under development.** Step 1.9A validated a new user-provided boot-continuity capture with one startup banner and 120 consecutive one-second records through the 120-second runtime mark. The target build and 13 host checks pass. This closes only the diagnostic foundation; physical board markings, measured LED cadence, independent clock accuracy, sensors, Wi-Fi/MQTT, backend services, dashboards, and later full-system reliability remain unverified or unimplemented.
 
 ## Project overview
 
@@ -16,7 +16,7 @@ Study-space conditions and device state can be difficult to observe over time or
 
 The proposed system will acquire data from the board's fitted sensors, process it in concurrent FreeRTOS tasks, and communicate telemetry and validated control requests over onboard Wi-Fi and MQTT. A backend is planned to persist time-series data in InfluxDB, with Grafana for current and historical visualization. Local inputs and remote commands will share an explicitly documented control-priority policy, and acknowledgments will report actual output state.
 
-The end-to-end sensing, communications, backend, and dashboard system remains a design intention. The compile-only STM32Cube and FreeRTOS bootstrap is implemented in software but has not been run on a board. Schematic revision HW1.1 mappings are documented from the architect-reviewed reference; board wiring and pin behavior still require physical confirmation.
+The end-to-end sensing, communications, backend, and dashboard system remains a design intention. The STM32Cube/FreeRTOS diagnostic bootstrap has been run on the board according to user-provided evidence; no application-level sensing or communications behavior is claimed. Schematic revision HW1.1 mappings are documented from the architect-reviewed reference; exact physical board identity and most wiring/peripheral behavior still require confirmation.
 
 ## Required platform and planned tools
 
@@ -25,7 +25,7 @@ The end-to-end sensing, communications, backend, and dashboard system remains a 
 - STM32Cube HAL/LL; FreeRTOS with a correctly configured portable layer.
 - No Arduino framework.
 - Onboard Wi-Fi, MQTT, InfluxDB, and Grafana are required by the supplied project brief.
-- VS Code 1.150.0, Python 3.14.0, and PlatformIO Core 6.2.0 are available. The desksense_hw11 STM32Cube/FreeRTOS configuration and Step 1.7 LED/UART diagnostics build for the STM32F407ZGT6 target manifest; hardware execution remains unverified. See DEVELOPMENT_ENVIRONMENT.md and SOURCES.md.
+- VS Code 1.150.0, Python 3.14.0, and PlatformIO Core 6.2.0 are available. The desksense_hw11 STM32Cube/FreeRTOS configuration and Step 1.7 LED/UART diagnostics build for the STM32F407ZGT6 target manifest; limited diagnostic runtime evidence is available from user-provided captures. See DEVELOPMENT_ENVIRONMENT.md and SOURCES.md.
 
 ## High-level architecture
 
@@ -33,7 +33,7 @@ The intended data path is onboard sensors â†’ STM32 acquisition and processing â
 
 ## Current development status
 
-Phase 0 repository creation, Step 1.2B requirements reconciliation, Step 1.3 schematic mapping, Step 1.4 environment verification, Step 1.5 STM32Cube foundation, Step 1.6 FreeRTOS bootstrap, and Step 1.7 compile-only LED/UART diagnostics are complete in software. COM5 virtual COM enumeration is verified; SWD communication, scheduler execution, UART output, and LED behavior remain unverified. No board upload, reset, or flash occurred.
+Phase 1 is complete for its defined diagnostic-foundation scope. The new Step 1.9A capture contains one startup banner followed by 120 consecutive records at one-second intervals, ending at `rtTick=120000`; the prior capture remains preserved and its counts are historical. The `desksense_hw11` build and 13 host formatter/tick checks pass. Broader assignment requirements remain open: physical board identity, independent clock accuracy, measured LED timing, sensor/application behavior, and later full-system testing. Phase 2 has not started.
 
 ## Documentation
 
@@ -48,12 +48,13 @@ Phase 0 repository creation, Step 1.2B requirements reconciliation, Step 1.3 sch
 - [Sources and dependency acknowledgments](documentation/SOURCES.md)
 - [Verification matrix](verification/VERIFICATION.md)
 - [Development environment audit](documentation/DEVELOPMENT_ENVIRONMENT.md)
-- [Step 1.8 LED/UART hardware test procedure](verification/PHASE1_STEP1.8_HARDWARE_TEST.md)
+- [Step 1.8 LED/UART hardware test procedure and evidence](verification/PHASE1_STEP1.8_HARDWARE_TEST.md)
+- [Phase 1 final review](verification/PHASE1_FINAL_REPORT.md)
 - [Persistent Copilot instructions](.github/copilot-instructions.md)
 
 ## Pending setup and verification
 
-1. Review the Step 1.7 compile evidence and Step 1.8 hardware procedure; hardware validation requires separate authorization.
-2. Identify the physical board revision and confirm fitted components and pin mappings.
-3. Resolve the AHT10/AHT21 discrepancy and RW007 firmware/boot/protocol uncertainties.
-4. Continue later implementation phases only after explicit authorization.
+1. Retain the limitations that the original upload transcript and physical board/MCU markings are unavailable; the banner reports the configured target only.
+2. Full-system 30-minute reliability belongs to Phase 6 and is not a blocker to diagnostic-foundation closure.
+3. The first Phase 2 sensor milestone is resolving U8 AHT10/AHT21 identity and compatibility before driver selection.
+4. Phase 2 remains unstarted and requires separate authorization.

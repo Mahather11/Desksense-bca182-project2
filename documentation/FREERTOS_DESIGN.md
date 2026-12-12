@@ -1,6 +1,6 @@
 # FreeRTOS diagnostic bootstrap and Step 1.7 integration
 
-**Current status:** Step 1.7 adds compile-only LED/UART diagnostics to the Step 1.6 scheduler. The Step 1.6 sections below retain the original configuration and memory report as history; the Step 1.7 addendum supersedes the task-stack and current memory figures. No board upload or physical runtime verification has occurred.
+**Current status:** Steps 1.7-1.9A are build/host-verified, and the new user-provided continuity capture validates diagnostic runtime through 120 seconds after startup. Hardware behavior beyond the diagnostic tasks remains unverified.
 
 ## Reproducible source selection
 
@@ -55,7 +55,7 @@ main() checks HAL_Init(), the 168 MHz system-clock status, HAL TIM6 timebase ini
 | diag1000 | 1000 ms | 1 | 192 words / 768 bytes | vTaskDelayUntil() and increment g_diagTask1000msCount |
 | Idle task | Kernel-managed | 0 | 128 words / 512 bytes | FreeRTOS idle processing |
 
-Task stacks and TCBs are dynamically allocated from the 16 KiB FreeRTOS heap when the scheduler starts. The configured task stack capacity totals 2,048 bytes (two 768-byte diagnostic stacks plus the 512-byte idle stack), before TCBs, allocator metadata, and runtime call depth. Stack high-water marks and remaining FreeRTOS heap are not available from compile/link evidence and must be measured on hardware.
+Task stacks and TCBs are dynamically allocated from the 16 KiB FreeRTOS heap when the scheduler starts. The configured task stack capacity totals 2,048 bytes (two 768-byte diagnostic stacks plus the 512-byte idle stack), before TCBs, allocator metadata, and runtime call depth. Compile/link evidence does not provide stack high-water marks or runtime heap values; the subsequent Step 1.8 measurements are recorded in the runtime evidence section below.
 
 Fault codes cover HAL initialization, system clock, HAL timebase, task creation, scheduler return, allocation failure, stack overflow, and assertion. Fault details are debugger-visible globals. The fail-stop path disables interrupts and loops; there is no reset, watchdog, UART logging, or peripheral action in this bootstrap.
 
@@ -79,7 +79,7 @@ These are static build estimates. They do not establish runtime free heap or sta
 
 ## Verification boundary and next measurement
 
-Compile/link verification confirmed the target ABI, selected kernel/port symbols, startup vector handlers, HAL timebase handler, and successful initial/clean builds. It did not run on the physical RT-Spark board. A separately authorized hardware test would need to inspect startup fault state, scheduler progress counters, task stack high-water marks, FreeRTOS free heap, and HAL/RTOS tick progression while confirming no peripherals are disturbed.
+Step 1.7 compile/link verification confirmed the target ABI, selected kernel/port symbols, startup vector handlers, HAL timebase handler, and successful initial/clean builds; compile/link alone did not execute on the physical board. The user-provided Step 1.8 capture later recorded task counters, stack high-water marks, FreeRTOS heap, and HAL/RTOS tick deltas for this diagnostic image only. It does not establish peripheral integration or application-task behavior.
 
 ## Step 1.7 current diagnostic implementation
 
@@ -91,7 +91,7 @@ The application still uses two periodic FreeRTOS tasks and the existing TIM6 HAL
 | diag1000 | 1000 ms | 1 | 384 words / 1,536 bytes | `vTaskDelayUntil()`, toggle blue, snapshot counters/clock ticks/free heap/task high-water marks, format one bounded UART record |
 | Idle task | Kernel-managed | 0 | 128 words / 512 bytes | FreeRTOS idle processing |
 
-Task B's stack increased by 192 words (768 bytes) from Step 1.6 to allow bounded status formatting and UART polling. The two application stacks total 2,304 bytes; with the idle stack, configured task-stack capacity is 2,816 bytes, before TCBs, allocator metadata, and runtime call depth. Tasks and TCBs are dynamically allocated from the unchanged 16 KiB FreeRTOS heap. Runtime free/minimum heap and stack high-water values are emitted for measurement, but remain unknown until the board is run.
+Task B's stack increased by 192 words (768 bytes) from Step 1.6 to allow bounded status formatting and UART polling. The two application stacks total 2,304 bytes; with the idle stack, configured task-stack capacity is 2,816 bytes, before TCBs, allocator metadata, and runtime call depth. Tasks and TCBs are dynamically allocated from the unchanged 16 KiB FreeRTOS heap. Runtime free/minimum heap and stack high-water values are emitted; values from the subsequent user-provided Step 1.8 run are recorded below.
 
 The startup banner reports project/step, MCU, CubeF4/HAL/FreeRTOS versions, configured HSE/PLL values, active clock source/status, SYSCLK/HCLK/APB1/APB2, HAL TIM6 1 ms and FreeRTOS tick rates. Task records include RTOS/HAL tick values and wrap-safe unsigned deltas, task counts, current/minimum FreeRTOS heap, task stack high-water marks converted from words to bytes, and fault code.
 
@@ -99,4 +99,21 @@ USART1 uses 115200 baud, 8 data bits, no parity, one stop bit, and no flow contr
 
 Current clean-build report: PlatformIO RAM 17,308 / 131,072 bytes and Flash 12,200 / 1,048,576 bytes. The FreeRTOS heap configuration remains 16,384 bytes. Task B adds 768 bytes of stack capacity relative to Step 1.6; actual heap margin and task stack margin are not established by compilation. See `verification/evidence/phase1-step1.7-led-uart-build.txt` for ELF sections, binary size, ABI, handler, and test results.
 
-The formatter and unsigned tick-delta helper are hardware-independent and are covered by 13 host checks, including 32-bit wraparound. The manual test procedure is `verification/PHASE1_STEP1.8_HARDWARE_TEST.md`; it has not been run. Do not infer physical LED polarity, UART routing, oscillator operation, scheduler execution, or runtime memory margin from these software results.
+The formatter and unsigned tick-delta helper are hardware-independent and are covered by 13 host checks, including 32-bit wraparound. The manual procedure at `verification/PHASE1_STEP1.8_HARDWARE_TEST.md` was later run by the user; its limited evidence and remaining gaps are documented there. Do not infer independent clock accuracy or unmeasured LED timing from build results or firmware-reported fields.
+
+## Earlier Step 1.8 capture reviewed in Step 1.9 (historical capture)
+
+The stored UART capture contains 368 valid one-second records. All records report `rtDelta=1000`, `halDelta=1000`, and `fault=0`; the task counters satisfy `b=rtTick/1000` and `a=4*b-1`. Reported `heapFree` and `heapMin` are 13,240 bytes in every record, against the configured 16,384-byte FreeRTOS heap (3,144 bytes reported allocated/in use; approximately 80.8% reported free). `stackA` is 660 bytes in all records. `stackB` is 712 bytes in all but the startup sample, which reports 1,100 bytes; the 712-byte minimum high-water reading is 46.4% of Task B's configured 1,536-byte stack. These are diagnostic-task measurements only and do not predict margin after adding application tasks or drivers.
+
+The longest contiguous run in the raw file is 220 records from RT tick 27,000 to 246,000, spanning 219 seconds. The file-derived 368-record count differs from the supplied 320-record summary; the raw file was used as primary evidence. A two-record gap at ticks 247/248 is a capture gap and is not evidence of device packet loss. The capture includes one banner before the final 1,000-tick segment; the separate decrease from tick 261,000 to 5,000 has no captured banner at that boundary and is not assigned a reset cause.
+
+The observed `rtDelta`/`halDelta` fields are firmware-reported tick deltas; they do not independently measure oscillator accuracy or physical clock frequency.
+
+
+## Step 1.9A boot-continuity evidence
+
+The new capture contains 126 lines: one pre-banner record from the earlier runtime, one startup banner, 120 post-banner records, and a close marker. The continuity segment runs from `rtTick=1000` through `rtTick=120000`: 119 seconds between first and last samples and 120 seconds from startup to the final record. All 119 adjacent RTOS/HAL intervals are 1,000 ms; no record is missing.
+
+Task A ranges 3-479 and advances by 4 per record; Task B ranges 1-120 and advances by 1. `heapFree` and `heapMin` remain 13,240 bytes (80.8% of the configured 16,384-byte heap). `stackA` remains 660 bytes free of 768 configured. `stackB` is 1,100 bytes at the first sample and 712 bytes free thereafter, of 1,536 configured. All fault codes are zero. These measurements apply only to the current diagnostic tasks.
+
+The banner reports PLL/status OK, SYSCLK/HCLK 168 MHz, APB1 42 MHz, APB2 84 MHz, HAL TIM6 at 1 ms, and FreeRTOS at 1,000 Hz. These are firmware-reported configuration/status values, not independent oscillator measurements. The prior pre-banner record is excluded; no reset or gap occurs in the post-banner segment.

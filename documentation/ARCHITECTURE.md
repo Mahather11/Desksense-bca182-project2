@@ -1,11 +1,11 @@
 # Proposed system architecture
 
-**Status:** Original system architecture proposal with a compile-only Phase 1 Step 1.7 diagnostic bootstrap. The HAL clock foundation, two periodic tasks, active-low LED outputs, and USART1 diagnostics build for the custom target manifest. No board upload, scheduler execution, physical LED/UART behavior, sensor driver, or application behavior has been verified.
+**Status:** Original system architecture proposal. The Step 1.7 diagnostic image was later reported run on the board; Step 1.9 reviewed its saved USART capture and reproduced the build/tests. This evidence covers only two periodic diagnostic tasks, LEDs, and UART. Sensors, application tasks, networking, and the proposed system remain unimplemented or unverified.
 
 ## Design boundaries
 
 - The RT-Spark Spark-1 STM32F407ZGT6 is the specified target in the supplied project brief.
-- STM32Cube HAL/LL and the FreeRTOS V10.3.1 GCC ARM_CM4F port are compile-configured; scheduler/runtime behavior is unverified on hardware. Arduino is excluded.
+- STM32Cube HAL/LL and the FreeRTOS V10.3.1 GCC ARM_CM4F port compile for the target. The Step 1.8 log shows diagnostic task and tick progress on hardware; broader scheduler stress and application-task runtime behavior remain unverified. Arduino is excluded.
 - Sensor and peripheral interfaces, onboard Wi-Fi details, broker, topic schema, task timing, output list, and backend service mechanism are **PROVISIONAL / UNVERIFIED**.
 - The architecture is original project planning and does not reuse LabSentinel code, identifiers, dashboard layout, or documentation.
 
@@ -230,8 +230,8 @@ flowchart LR
 
 ## USART1 diagnostics
 
-Step 1.7 configures USART1 on PA9 TX and PA10 RX, alternate function 7, with 115200 baud, 8 data bits, no parity, one stop bit, and no hardware flow control. The mapping and AF are listed in the official [STM32F407 datasheet](https://www.st.com/resource/en/datasheet/stm32f407ze.pdf#page=57). A bounded polling API caps transmissions at 384 bytes and 50 ms; Task B sends one compact record per second. This diagnostic path is intended only for the startup banner and Task B; physical routing through ST-LINK remains unverified.
+Step 1.7 configures USART1 on PA9 TX and PA10 RX, alternate function 7, with 115200 baud, 8 data bits, no parity, one stop bit, and no hardware flow control. The mapping and AF are listed in the official [STM32F407 datasheet](https://www.st.com/resource/en/datasheet/stm32f407ze.pdf#page=57). A user-provided Step 1.8 capture contains the startup banner and periodic records received through the reported COM5 ST-Link Virtual COM Port. The source and runtime evidence support the diagnostic UART path; exact board markings, original upload transcript, and direct electrical measurements remain unavailable.
 
 The Step 1.7 tasks own only the documented active-low red PF12 and blue PF11 LED outputs. Red toggles every 250 ms and blue every 1000 ms. Both pins are preloaded OFF before output mode. Fatal handling selects red ON/blue OFF when GPIOF was initialized. No sensor, Wi-Fi, or application logic is implemented by these diagnostic outputs.
 
-COM5 is now enumerated as an ST-Link Virtual COM Port at USB VID:PID `0483:374B`; this only verifies virtual COM enumeration. It does not verify SWD target communication or firmware execution.
+COM5 is user-reported as an ST-Link Virtual COM Port at USB VID:PID `0483:374B`. Enumeration alone verifies only the VCP; the separate serial capture demonstrates diagnostic output. Exact board markings and an SWD/upload transcript remain unrecorded.
